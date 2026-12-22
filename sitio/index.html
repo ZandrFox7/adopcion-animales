@@ -3,34 +3,8 @@
 <title>Animales en adopción</title>
 <meta name="claude:search" content="Listado de perros y gatos en adopción en Perú, con foto, sexo, tamaño y enlace a la ficha original. Se busca por texto y se filtra por especie, sexo y tamaño. Diseño sencillo de tarjetas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1a1a1a,#f0f0f0);--dim:light-dark(#595959,#b0b0b0);--line:light-dark(#d4d4d4,#444);--soft:light-dark(#f2f2f2,#262626);--link:light-dark(#0b57b7,#8ab8ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1200px;margin:auto;padding:24px 16px 48px}
-h1{margin:0;font-size:32px;line-height:1.1}
-.dim{color:var(--dim);font-size:14px}
-form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;margin:20px 0 12px;align-items:end}
-label{display:grid;gap:4px;font-size:14px}
-input,select,button{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
-button{cursor:pointer;background:var(--soft)}
-:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-li button{display:block;height:100%;padding:0;text-align:left;overflow:hidden;background:var(--bg)}
-li img,.nofoto{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%;background:var(--soft)}
-.nofoto{display:grid;place-items:center;color:var(--dim)}
-li b,li span.dim{display:block;padding:0 12px}li b{padding-top:10px;font-size:18px}li span.dim{padding-bottom:12px}
-dialog{width:min(640px,calc(100% - 24px));max-height:90vh;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#0009}
-dialog img{display:block;width:100%;max-height:50vh;object-fit:contain;background:var(--soft);border-radius:8px}
-dialog img[hidden]{display:none}
-dialog h2{margin:16px 0 8px}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 16px;margin:0}dt{color:var(--dim)}dd{margin:0}
-#d-texto{white-space:pre-line}
-a{color:var(--link)}#d-url{display:inline-block;padding:10px 0;font-weight:600}
-@media(max-width:760px){form{grid-template-columns:1fr 1fr}form label:first-child{grid-column:1/-1}ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-</style></head><body><main>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/estilos.css"></head><body><main>
 <h1>Animales en adopción</h1>
 <p class="dim" id="fecha">Cargando…</p>
 <form id="filtros">
@@ -44,49 +18,4 @@ a{color:var(--link)}#d-url{display:inline-block;padding:10px 0;font-weight:600}
 <ul id="lista"></ul>
 </main>
 <dialog id="ficha" aria-labelledby="d-nombre"><img id="d-foto" alt=""><h2 id="d-nombre"></h2><dl id="d-datos"></dl><p id="d-texto"></p><p><a id="d-url" target="_blank" rel="noopener">Ver la ficha y postular en WUF</a></p><button id="cerrar" type="button">Cerrar</button></dialog>
-<script>
-{
-const $=i=>document.getElementById(i), ids=['q','especie','sexo','tamano'];
-const plano=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const nodo=(tag,texto,clase)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(clase)e.className=clase;return e};
-const mayus=t=>t?t[0].toUpperCase()+t.slice(1):'';
-const CAMPOS={especie:'Especie',sexo:'Sexo',tamano:'Tamaño',edad_publicada:'Edad publicada',nacimiento:'Nacimiento',actividad:'Actividad',salud:'Salud',vacunas:'Vacunas',esterilizacion:'Esterilización',personalidad:'Personalidad',compatibilidad:'Compatibilidad',llegada_albergue:'Llegó al albergue',fuente:'Publicado por'};
-let animales=[];
-function abrir(a){
-  $('d-nombre').textContent=a.nombre;$('d-texto').textContent=a.descripcion;
-  $('d-foto').hidden=!a.foto;if(a.foto)$('d-foto').src=a.foto;$('d-foto').alt='Foto de '+a.nombre;
-  $('d-datos').replaceChildren(...Object.entries(CAMPOS).filter(([k])=>a[k]).flatMap(([k,n])=>[nodo('dt',n),nodo('dd',mayus(a[k]))]));
-  if(a.url.startsWith('https://'))$('d-url').href=a.url;
-  $('ficha').showModal();$('ficha').scrollTop=0;
-}
-function dibujar(){
-  const q=plano($('q').value.trim()),e=$('especie').value,s=$('sexo').value,t=$('tamano').value;
-  const r=animales.filter(a=>(!e||a.especie===e)&&(!s||a.sexo===s)&&(!t||a.tamanos.includes(t))&&(!q||a.buscar.includes(q)));
-  $('cuenta').textContent=r.length?`${r.length} de ${animales.length} animales`:'Ningún animal coincide. Prueba quitando algún filtro.';
-  $('lista').replaceChildren(...r.map(a=>{
-    const li=nodo('li'),b=nodo('button');b.type='button';
-    if(a.foto){const i=nodo('img');i.src=a.foto;i.alt='';i.loading='lazy';b.append(i)}else b.append(nodo('span','Sin foto','nofoto'));
-    b.append(nodo('b',a.nombre),nodo('span',[mayus(a.especie),a.sexo,a.tamano].filter(Boolean).join(' · '),'dim'));
-    b.addEventListener('click',()=>abrir(a));li.append(b);return li}));
-}
-async function iniciar(d){
-  ids.forEach(i=>{if(d&&d[i])$(i).value=d[i]});
-  try{
-    const r=await fetch('animales.json');if(!r.ok)throw Error(r.status);
-    const j=await r.json();
-    animales=j.animales.map(a=>({...a,buscar:plano([a.nombre,a.descripcion,a.personalidad,a.compatibilidad,a.salud].join(' '))}));
-    $('fecha').textContent='Fuente: WUF (Perú). Actualizado el '+new Date(j.actualizado).toLocaleString('es-PE',{timeZone:'America/Lima',dateStyle:'long',timeStyle:'short'});
-    dibujar();
-  }catch(e){$('fecha').textContent='No se pudo cargar la lista. Recarga la página.'}
-}
-$('filtros').addEventListener('input',dibujar);
-$('filtros').addEventListener('submit',e=>e.preventDefault());
-$('filtros').addEventListener('reset',()=>setTimeout(dibujar));
-$('cerrar').addEventListener('click',()=>$('ficha').close());
-$('ficha').addEventListener('click',e=>{if(e.target===$('ficha'))$('ficha').close()});
-addEventListener('claude:export',e=>e.detail.setRows('#lista',animales.map(a=>({Nombre:a.nombre,Especie:a.especie,Sexo:a.sexo||'',Tamaño:a.tamano||'',Ficha:a.url}))));
-const hot=window.claude?.hot;
-hot?.snapshot?.(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));
-hot?.ready?hot.ready(iniciar):iniciar(hot?.data);
-}
-</script></body></html>
+<script type="module" src="js/controlador.js"></script></body></html>
