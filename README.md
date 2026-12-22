@@ -6,6 +6,9 @@ Reúne perros y gatos en adopción en Perú y los muestra en una página con bus
 |---|---|---|
 | [WUF](https://www.wuf.pe/adoptawuf) | Scraping | Los que figuran como disponibles |
 | [Voz Animal](https://www.vozanimalperu.com/adopta) | Scraping | Todo su listado |
+| [Ángeles Peludos](https://angelespeludos.org/peludos/) | Scraping | Todo su listado |
+| [Fundación Vako](https://www.fundacionvako.com/adopciones) (Trujillo) | Scraping | Todo su listado |
+| [Callejeritos sin hogar](https://callejeritossinhogar.com/adopta/) | Scraping | Todo su listado: solo nombre y foto |
 | [Wukta](https://wukta.com/adopta/) | API | Avisos de Perú "en adopción", del último año |
 
 Si una fuente falla, se conservan sus datos anteriores y las demás se actualizan igual.

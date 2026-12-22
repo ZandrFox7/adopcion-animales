@@ -23,7 +23,7 @@ export class Animales {
   filtrar({ q = '', especie = '', sexo = '', tamano = '', fuente = '' }) {
     const texto = plano(q.trim());
     return this.lista.filter(a =>
-      (!especie || a.especie === especie) &&
+      (!especie || (a.especie || 'sin-dato') === especie) &&
       (!sexo || a.sexo === sexo) &&
       (!fuente || a.fuente === fuente) &&
       (!tamano || a.tamanos.includes(tamano)) &&

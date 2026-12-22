@@ -2,6 +2,6 @@
 
 Para sumar un sitio nuevo, crea su módulo aquí y agrégalo a FUENTES.
 """
-from . import vozanimal, wuf, wukta
+from . import angelespeludos, callejeritos, vako, vozanimal, wuf, wukta
 
-FUENTES = [wuf, vozanimal, wukta]
+FUENTES = [wuf, vozanimal, angelespeludos, vako, callejeritos, wukta]

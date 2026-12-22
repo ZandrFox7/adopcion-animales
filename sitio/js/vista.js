@@ -40,6 +40,10 @@ function tarjeta(animal, alAbrir) {
 // Quien publica por su cuenta a veces olvida retirar el aviso: mejor decir de cuándo es.
 function avisoDeFecha({ publicado }) {
   if (!publicado) return '';
+  if (publicado.length === 7) { // solo se sabe el mes
+    const mes = new Date(`${publicado}-15T12:00:00`).toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
+    return `Foto publicada en ${mes}. Confirma que siga disponible.`;
+  }
   const fecha = new Date(`${publicado}T12:00:00`)
     .toLocaleDateString('es-PE', { dateStyle: 'long' });
   return `Aviso publicado el ${fecha}. Confirma que siga disponible.`;
