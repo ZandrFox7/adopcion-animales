@@ -16,7 +16,10 @@ class Cliente:
         self.sesion.headers["User-Agent"] = AGENTE
         self.robots = None
         robots = RobotFileParser()
-        robots.parse(self.texto(base + "/robots.txt").splitlines())
+        try:
+            robots.parse(self.texto(base + "/robots.txt").splitlines())
+        except requests.HTTPError:
+            robots.parse([])  # sin robots.txt, el sitio no pone restricciones
         self.robots = robots
 
     def texto(self, url):
@@ -39,6 +42,4 @@ class Cliente:
         time.sleep(min(self.pausa, 0.2))
         r = self.sesion.get(url, timeout=60)
         r.raise_for_status()
-        if not r.content.startswith((b"\xff\xd8", b"\x89PNG")):
-            raise ValueError("la foto no es JPEG ni PNG")
         return r.content

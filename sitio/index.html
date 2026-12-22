@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Animales en adopción</title>
-<meta name="claude:search" content="Listado de perros y gatos en adopción en Perú, con foto, sexo, tamaño y enlace a la ficha original. Se busca por texto y se filtra por especie, sexo y tamaño. Diseño sencillo de tarjetas.">
+<meta name="claude:search" content="Listado de perros y gatos en adopción en Perú, con foto, sexo, tamaño y enlace a la ficha original. Se busca por texto y se filtra por especie, sexo, tamaño y quién publica. Incluye formas de ayudar a los albergues. Diseño sencillo de tarjetas.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="css/estilos.css"></head><body><main>
@@ -12,10 +12,14 @@
 <label>Especie<select id="especie"><option value="">Todas</option><option value="perro">Perros</option><option value="gato">Gatos</option></select></label>
 <label>Sexo<select id="sexo"><option value="">Todos</option><option>Hembra</option><option>Macho</option></select></label>
 <label>Tamaño<select id="tamano"><option value="">Todos</option><option value="pequeño">Pequeño</option><option value="mediano">Mediano</option><option value="grande">Grande</option></select></label>
+<label>Publicado por<select id="fuente"><option value="">Todos</option></select></label>
 <button type="reset">Limpiar</button>
 </form>
 <p id="cuenta" role="status"></p>
 <ul id="lista"></ul>
+<section id="ayudar"><h2>¿No puedes adoptar? También puedes ayudar</h2>
+<p>Voz Animal: <a href="https://www.vozanimalperu.com/apadrina" target="_blank" rel="noopener">apadrinar</a>, <a href="https://www.vozanimalperu.com/voluntariado" target="_blank" rel="noopener">ser voluntario</a> o <a href="https://www.vozanimalperu.com/donaciones" target="_blank" rel="noopener">donar</a>.</p>
+<p>WUF: <a href="https://www.wuf.pe/clubwuf" target="_blank" rel="noopener">apadrinar con Club WUF</a>.</p></section>
 </main>
-<dialog id="ficha" aria-labelledby="d-nombre"><img id="d-foto" alt=""><h2 id="d-nombre"></h2><dl id="d-datos"></dl><p id="d-texto"></p><p><a id="d-url" target="_blank" rel="noopener">Ver la ficha y postular en WUF</a></p><button id="cerrar" type="button">Cerrar</button></dialog>
+<dialog id="ficha" aria-labelledby="d-nombre"><img id="d-foto" alt=""><h2 id="d-nombre"></h2><dl id="d-datos"></dl><p id="d-texto"></p><p id="d-aviso" class="dim"></p><p class="acciones"><a id="d-url" target="_blank" rel="noopener"></a><a id="d-compartir" target="_blank" rel="noopener">Compartir por WhatsApp</a></p><button id="cerrar" type="button">Cerrar</button></dialog>
 <script type="module" src="js/controlador.js"></script></body></html>

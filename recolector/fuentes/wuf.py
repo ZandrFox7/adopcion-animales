@@ -7,8 +7,9 @@ from urllib.parse import quote
 import requests
 from bs4 import BeautifulSoup
 
-from ..modelo import normalizar_tamano, sin_tildes
+from ..modelo import nuevo_animal, sin_tildes
 
+NOMBRE = "WUF"
 BASE = "https://www.wuf.pe"
 LISTADOS = {"perro": "/adoptawuf", "gato": "/adoptamiau"}
 POR_PAGINA = 15
@@ -65,7 +66,6 @@ def leer_ficha(html):
             ficha[campo] = valor.strip()
         elif linea:
             descripcion.append(linea)
-    ficha["tamanos"] = normalizar_tamano(ficha["tamano"])
     ficha["descripcion"] = "\n".join(descripcion)
     imagenes = datos.get("image") or []
     if isinstance(imagenes, dict):
@@ -110,6 +110,6 @@ def leer(cliente, anteriores, limite=None):
                 resultado.append(anteriores[f"wuf:{slug}"])
             continue
         nombre = t["nombre"].title() if t["nombre"].isupper() and len(t["nombre"]) > 3 else t["nombre"]
-        resultado.append({"id": f"wuf:{slug}", "nombre": nombre, "especie": t["especie"],
-                          **ficha, "url": url, "fuente": "WUF", "pais": "PE"})
+        resultado.append(nuevo_animal(id=f"wuf:{slug}", nombre=nombre, especie=t["especie"],
+                                      url=url, fuente=NOMBRE, **ficha))
     return resultado, fallas

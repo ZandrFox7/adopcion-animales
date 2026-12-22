@@ -1,6 +1,14 @@
 # Animales en adopción
 
-Lee los perros y gatos en adopción publicados por [WUF](https://www.wuf.pe/adoptawuf) (Perú) y los muestra en una página con buscador y filtros. No usa base de datos: todo queda en un archivo JSON.
+Reúne perros y gatos en adopción en Perú y los muestra en una página con buscador y filtros. No usa base de datos: todo queda en un archivo JSON.
+
+| Fuente | Cómo se lee | Qué se toma |
+|---|---|---|
+| [WUF](https://www.wuf.pe/adoptawuf) | Scraping | Los que figuran como disponibles |
+| [Voz Animal](https://www.vozanimalperu.com/adopta) | Scraping | Todo su listado |
+| [Wukta](https://wukta.com/adopta/) | API | Avisos de Perú "en adopción", del último año |
+
+Si una fuente falla, se conservan sus datos anteriores y las demás se actualizan igual.
 
 ## Usarlo en tu computadora
 
@@ -12,7 +20,7 @@ python actualizar.py
 python -m http.server -d sitio
 ```
 
-Luego abre http://localhost:8000. La lectura tarda unos 3 minutos, porque espera un segundo entre pedidos para no cargar el sitio de WUF.
+Luego abre http://localhost:8000. La lectura tarda unos 3 minutos, porque espera un segundo entre pedidos para no cargar los sitios.
 
 ## Organización (MVC)
 
@@ -22,14 +30,14 @@ Luego abre http://localhost:8000. La lectura tarda unos 3 minutos, porque espera
 | Vista | No tiene: su salida es `sitio/animales.json` | `sitio/index.html`, `sitio/css/estilos.css`, `sitio/js/vista.js` |
 | Controlador | `recolector/controlador.py` | `sitio/js/controlador.js` |
 
-`recolector/fuentes/wuf.py` sabe leer WUF y `recolector/cliente.py` hace las descargas.
+`recolector/fuentes/` tiene un archivo por sitio y `recolector/cliente.py` hace las descargas. Para sumar un sitio, crea su archivo y agrégalo a `FUENTES` en `recolector/fuentes/__init__.py`.
 
 **Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y `sitio/index.html`. Conserva los `id` del HTML, porque `vista.js` los usa.
 
 ## GitHub Pages
 
-`.github/workflows/pagina.yml` lee WUF cada día a las 5:42 a. m. (hora de Lima) y publica la página. También la publica cuando subes cambios a `main`, reutilizando los datos del día.
+`.github/workflows/pagina.yml` lee las fuentes cada día a las 5:42 a. m. (hora de Lima) y publica la página. También la publica cuando subes cambios a `main`, reutilizando los datos del día.
 
 Para activarlo: **Settings > Pages > Source > GitHub Actions**. Luego, en **Actions**, ejecuta "Actualizar y publicar la página" con **Run workflow**. Con GitHub Free el repositorio debe ser público.
 
-Los datos y las fotos no se guardan en el repositorio, porque cambian a diario y pertenecen a WUF y a sus fotógrafos. Pide permiso antes de difundir la página.
+Los datos y las fotos no se guardan en el repositorio, porque cambian a diario y pertenecen a los albergues, a sus fotógrafos y a quienes publican. Pide permiso antes de difundir la página.

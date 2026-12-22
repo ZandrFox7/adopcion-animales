@@ -1,10 +1,15 @@
 """Modelo: cómo son los datos y cómo se guardan (un JSON y una carpeta de fotos)."""
 import hashlib
+import io
 import json
 import os
 import re
 import unicodedata
 from datetime import datetime, timezone
+
+from PIL import Image, ImageOps
+
+LADO_FOTO = 480
 
 
 def sin_tildes(texto):
@@ -17,6 +22,40 @@ def normalizar_tamano(texto):
     t = sin_tildes(texto or "")
     grupos = {"pequeño": "pequen|chic", "mediano": "median", "grande": "grande"}
     return [nombre for nombre, patron in grupos.items() if re.search(patron, t)]
+
+
+def nuevo_animal(**datos):
+    """Un animal con todos sus campos; los que la fuente no publica quedan en None."""
+    animal = dict.fromkeys((
+        "id", "nombre", "especie", "sexo", "tamano", "peso", "edad_publicada", "nacimiento",
+        "llegada_albergue", "actividad", "salud", "vacunas", "esterilizacion", "personalidad",
+        "compatibilidad", "ciudad", "publicado", "descripcion", "fotos", "url", "fuente"))
+    desconocidos = datos.keys() - animal.keys()
+    if desconocidos:
+        raise TypeError(f"campos desconocidos: {desconocidos}")
+    animal.update(datos)
+    animal["descripcion"] = quitar_contactos(animal["descripcion"] or "")
+    animal["fotos"] = animal["fotos"] or []
+    animal["tamanos"] = normalizar_tamano(animal["tamano"])
+    return animal
+
+
+def quitar_contactos(texto):
+    """Los teléfonos y correos de personas se consultan en la ficha original, no se copian."""
+    texto = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "(ver ficha original)", texto)
+    return re.sub(r"(?:\+?51[\s-]?)?\b9\d{2}[\s-]?\d{3}[\s-]?\d{3}\b", "(ver ficha original)", texto)
+
+
+def reducir_foto(contenido):
+    """Convierte la foto a un JPEG pequeño, sin los metadatos del original."""
+    try:
+        foto = ImageOps.exif_transpose(Image.open(io.BytesIO(contenido))).convert("RGB")
+    except (OSError, Image.DecompressionBombError) as e:
+        raise ValueError(f"no se pudo leer la foto: {e}") from e
+    foto.thumbnail((LADO_FOTO, LADO_FOTO))
+    salida = io.BytesIO()
+    foto.save(salida, "JPEG", quality=78)
+    return salida.getvalue()
 
 
 class Repositorio:
@@ -52,12 +91,11 @@ class Repositorio:
             if not animal["fotos"]:
                 continue
             original = animal["fotos"][0]
-            nombre = hashlib.sha1(original.encode()).hexdigest()[:8]
-            nombre += ".png" if original.lower().endswith(".png") else ".jpg"
+            nombre = hashlib.sha1(original.encode()).hexdigest()[:8] + ".jpg"
             destino = os.path.join(carpeta, nombre)
             if not os.path.exists(destino):
                 try:
-                    contenido = descargar(original)
+                    contenido = reducir_foto(descargar(animal))
                 except (OSError, ValueError) as e:
                     fallas.append(f"foto de {animal['nombre']}: {e}")
                     continue

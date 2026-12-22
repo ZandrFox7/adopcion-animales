@@ -1,24 +1,42 @@
-"""Controlador: pide los animales a la fuente y se los entrega al modelo."""
+"""Controlador: pide los animales a cada fuente y se los entrega al modelo."""
 from .cliente import Cliente
-from .fuentes import wuf
+from .fuentes import FUENTES
 from .modelo import Repositorio
 
 
 def actualizar(carpeta, limite=None, pausa=1.0):
     repositorio = Repositorio(carpeta)
     anteriores = repositorio.cargar()
-    cliente = Cliente(wuf.BASE, pausa)
+    animales, fallas, descargas, leidas = [], [], {}, 0
 
-    animales, fallas = wuf.leer(cliente, anteriores, limite)
-    if not animales:
-        raise RuntimeError("No se obtuvo ningún animal; no se tocó el archivo anterior.")
-    nuevas, borradas = repositorio.guardar_fotos(
-        animales, lambda url: cliente.foto(wuf.miniatura(url)), fallas)
+    for fuente in FUENTES:
+        try:
+            cliente = Cliente(fuente.BASE, pausa)
+            nuevos, avisos = fuente.leer(cliente, anteriores, limite)
+        except Exception as e:  # si un sitio falla, los demás se actualizan igual
+            fallas.append(f"{fuente.NOMBRE}: {e}; se conservan sus datos anteriores")
+            animales += [a for a in anteriores.values() if a["fuente"] == fuente.NOMBRE]
+            continue
+        leidas += 1
+        animales += nuevos
+        fallas += avisos
+        descargas[fuente.NOMBRE] = (cliente, fuente)
+    if not leidas or not animales:
+        raise RuntimeError("No se pudo leer ninguna fuente; no se tocó el archivo anterior. " + " | ".join(fallas))
+
+    def descargar(animal):
+        if animal["fuente"] not in descargas:
+            raise ValueError("su fuente no respondió")
+        cliente, fuente = descargas[animal["fuente"]]
+        return cliente.foto(fuente.miniatura(animal["fotos"][0]))
+
+    nuevas, borradas = repositorio.guardar_fotos(animales, descargar, fallas)
     repositorio.guardar(animales, fallas)
 
     ids = {x["id"] for x in animales}
     return {
         "Animales": len(animales),
+        "Por fuente": {f.NOMBRE: sum(a["fuente"] == f.NOMBRE for a in animales) for f in FUENTES},
         "Nuevos": [x["nombre"] for x in animales if x["id"] not in anteriores],
         "Ya no están": [x["nombre"] for i, x in anteriores.items() if i not in ids],
         "Fotos nuevas": nuevas,

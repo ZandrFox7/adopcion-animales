@@ -33,10 +33,10 @@ jobs:
           path: |
             sitio/animales.json
             sitio/fotos
-          key: datos-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: datos-
+          key: datos-${{ hashFiles('recolector/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: datos-${{ hashFiles('recolector/**') }}-
 
-      # Al subir cambios de diseño se reutilizan los datos del día, sin volver a leer WUF.
+      # Al subir cambios de diseño se reutilizan los datos del día, sin volver a leer las fuentes.
       - name: Leer los animales
         if: github.event_name != 'push' || hashFiles('sitio/animales.json') == ''
         run: |

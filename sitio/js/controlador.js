@@ -9,7 +9,6 @@ function refrescar() {
 }
 
 async function iniciar(filtrosGuardados) {
-  vista.ponerFiltros(filtrosGuardados);
   try {
     await modelo.cargar();
   } catch (e) {
@@ -17,7 +16,9 @@ async function iniciar(filtrosGuardados) {
     vista.mostrarError();
     return;
   }
-  vista.mostrarFecha(modelo.actualizado);
+  vista.mostrarFecha(modelo.actualizado, modelo.fuentes());
+  vista.mostrarFuentes(modelo.fuentes());
+  vista.ponerFiltros(filtrosGuardados);
   vista.alFiltrar(refrescar);
   refrescar();
 }
@@ -26,7 +27,7 @@ async function iniciar(filtrosGuardados) {
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => vista.filtros());
 addEventListener('claude:export', e => e.detail.setRows('#lista', modelo.lista.map(a => ({
-  Nombre: a.nombre, Especie: a.especie, Sexo: a.sexo || '', Tamaño: a.tamano || '', Ficha: a.url,
+  Nombre: a.nombre, Especie: a.especie, Sexo: a.sexo || '', Tamaño: a.tamano || '', Fuente: a.fuente, Ficha: a.url,
 }))));
 
 if (hot?.ready) hot.ready(iniciar);

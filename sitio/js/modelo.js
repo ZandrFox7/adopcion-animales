@@ -16,11 +16,16 @@ export class Animales {
     }));
   }
 
-  filtrar({ q = '', especie = '', sexo = '', tamano = '' }) {
+  fuentes() {
+    return [...new Set(this.lista.map(a => a.fuente))];
+  }
+
+  filtrar({ q = '', especie = '', sexo = '', tamano = '', fuente = '' }) {
     const texto = plano(q.trim());
     return this.lista.filter(a =>
       (!especie || a.especie === especie) &&
       (!sexo || a.sexo === sexo) &&
+      (!fuente || a.fuente === fuente) &&
       (!tamano || a.tamanos.includes(tamano)) &&
       (!texto || a.buscar.includes(texto)));
   }
