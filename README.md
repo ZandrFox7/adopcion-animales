@@ -20,7 +20,7 @@ python actualizar.py
 python -m http.server -d sitio
 ```
 
-Luego abre http://localhost:8000. La lectura tarda unos 3 minutos, porque espera un segundo entre pedidos para no cargar los sitios.
+Luego abre http://localhost:8000. La lectura tarda unos minutos, porque hace pausas para no cargar los sitios. WUF limita los pedidos: cada vez se lee su listado completo, pero solo 40 fichas (primero las nuevas). Las demás conservan sus datos, o se muestran con nombre y foto hasta que les toque.
 
 ## Organización (MVC)
 

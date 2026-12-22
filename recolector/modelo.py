@@ -29,7 +29,7 @@ def nuevo_animal(**datos):
     animal = dict.fromkeys((
         "id", "nombre", "especie", "sexo", "tamano", "peso", "edad_publicada", "nacimiento",
         "llegada_albergue", "actividad", "salud", "vacunas", "esterilizacion", "personalidad",
-        "compatibilidad", "ciudad", "publicado", "descripcion", "fotos", "url", "fuente"))
+        "compatibilidad", "ciudad", "publicado", "leido", "descripcion", "fotos", "url", "fuente"))
     desconocidos = datos.keys() - animal.keys()
     if desconocidos:
         raise TypeError(f"campos desconocidos: {desconocidos}")

@@ -2,17 +2,21 @@
 import json
 import math
 import re
+from datetime import date
 from urllib.parse import quote
 
 import requests
 from bs4 import BeautifulSoup
 
+from ..cliente import Saturado
 from ..modelo import nuevo_animal, sin_tildes
 
 NOMBRE = "WUF"
 BASE = "https://www.wuf.pe"
+FOTO = "https://static.wixstatic.com/media/{}/v1/fit/w_500,h_500,q_90/file.{}"
 LISTADOS = {"perro": "/adoptawuf", "gato": "/adoptamiau"}
 POR_PAGINA = 15
+FICHAS_POR_VEZ = 40  # WUF limita los pedidos: no se leen todas las fichas cada día
 
 # Nombre que usa WUF en la ficha (sin tildes ni mayúsculas) -> campo del JSON
 CAMPOS = [
@@ -31,16 +35,18 @@ CAMPOS = [
 
 
 def leer_listado(html):
-    """Devuelve (total anunciado, [{slug, nombre, disponible}])."""
+    """Devuelve (total anunciado, [{slug, nombre, disponible, fotos}])."""
     total = re.search(r'"totalCount":(\d+)', html)
     animales = []
     for tarjeta in BeautifulSoup(html, "html.parser").select('[data-hook="product-item-root"]'):
         texto = tarjeta.get_text(" ", strip=True)
         etiqueta = re.sub(r"^Galería de ", "", tarjeta.get("aria-label", ""))
+        foto = re.search(r"static\.wixstatic\.com/media/([^/\"]+?\.(\w+))/", str(tarjeta))
         animales.append({
             "slug": tarjeta["data-slug"],
             "nombre": re.sub(r"\. Adoptado$", "", etiqueta).strip(),
             "disponible": "No disponible" not in texto and "Adoptado" not in texto,
+            "fotos": [FOTO.format(foto[1], foto[2].replace("jpeg", "jpg"))] if foto else [],
         })
     return int(total.group(1)) if total else None, animales
 
@@ -79,8 +85,20 @@ def miniatura(url):
     return re.sub(r"/v1/fit/[^/]+/", "/v1/fit/w_480,h_480,q_75/", url)
 
 
+def direccion(slug):
+    return f"{BASE}/product-page/{quote(slug)}"
+
+
+def elegir_fichas(animales, anteriores):
+    """Las fichas que toca leer: primero las nuevas y luego las leídas hace más tiempo."""
+    def ultima_lectura(slug):
+        return anteriores.get(f"wuf:{slug}", {}).get("leido") or ""
+    pendientes = [s for s in animales if ultima_lectura(s) < date.today().isoformat()]
+    return sorted(pendientes, key=ultima_lectura)[:FICHAS_POR_VEZ]
+
+
 def leer(cliente, anteriores, limite=None):
-    """Lee todo WUF. Si una ficha falla, conserva la versión anterior de ese animal."""
+    """Lee el listado completo y parte de las fichas; del resto conserva lo que ya sabía."""
     animales, fallas = {}, []
     for especie, ruta in LISTADOS.items():
         total, tarjetas = leer_listado(cliente.texto(BASE + ruta))
@@ -99,17 +117,30 @@ def leer(cliente, anteriores, limite=None):
             if t["disponible"]:
                 animales[slug] = {"especie": especie, **t}
 
-    resultado = []
-    for slug, t in list(animales.items())[:limite]:
-        url = f"{BASE}/product-page/{quote(slug)}"
+    completos = {}
+    for slug in elegir_fichas(animales, anteriores)[:limite]:
+        url = direccion(slug)
         try:
-            ficha = leer_ficha(cliente.texto(url))
+            completos[slug] = leer_ficha(cliente.texto(url))
+        except Saturado as e:
+            print(f"{NOMBRE}: {e}; las fichas que faltan se leerán en la próxima actualización")
+            break
         except (requests.RequestException, ValueError) as e:
             fallas.append(f"{url}: {e}")
-            if f"wuf:{slug}" in anteriores:
-                resultado.append(anteriores[f"wuf:{slug}"])
-            continue
+
+    resultado = []
+    for slug, t in list(animales.items())[:limite]:
         nombre = t["nombre"].title() if t["nombre"].isupper() and len(t["nombre"]) > 3 else t["nombre"]
+        ficha = completos.get(slug)
+        if ficha:
+            ficha["leido"] = date.today().isoformat()
+        elif f"wuf:{slug}" in anteriores:
+            resultado.append(anteriores[f"wuf:{slug}"])
+            continue
+        else:
+            ficha = {"fotos": t["fotos"]}  # aún sin ficha: se muestra con lo que trae el listado
         resultado.append(nuevo_animal(id=f"wuf:{slug}", nombre=nombre, especie=t["especie"],
-                                      url=url, fuente=NOMBRE, **ficha))
+                                      url=direccion(slug), fuente=NOMBRE, **ficha))
+    print(f"{NOMBRE}: {len(completos)} fichas leídas hoy, "
+          f"{sum(not a.get('leido') for a in resultado)} pendientes")
     return resultado, fallas

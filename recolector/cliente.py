@@ -4,6 +4,10 @@ from urllib.robotparser import RobotFileParser
 
 import requests
 
+class Saturado(requests.RequestException):
+    """El sitio pidió bajar el ritmo (HTTP 429): hay que dejar de insistir."""
+
+
 AGENTE = "Mozilla/5.0 (compatible; adopcion-bot/0.1)"
 
 
@@ -25,8 +29,10 @@ class Cliente:
     def texto(self, url):
         if self.robots and not self.robots.can_fetch(AGENTE, url):
             raise RuntimeError(f"robots.txt no permite leer {url}")
+        espera = self.pausa
         for intento in range(3):
-            time.sleep(self.pausa * (1 + 3 * intento))
+            time.sleep(espera)
+            espera = self.pausa * (4 + 3 * intento)
             try:
                 r = self.sesion.get(url, timeout=60)
                 if r.status_code < 500 and r.status_code != 429:
@@ -34,9 +40,14 @@ class Cliente:
                     r.encoding = "utf-8"
                     return r.text
                 error = f"HTTP {r.status_code}"
+                if r.status_code == 429:
+                    pedido = r.headers.get("Retry-After", "")
+                    espera = min(int(pedido), 120) if pedido.isdigit() else 30 * (intento + 1)
             except (requests.ConnectionError, requests.Timeout) as e:
                 error = str(e)
-        raise requests.RequestException(f"{url}: {error}")
+        if error == "HTTP 429":
+            raise Saturado("el sitio pidió bajar el ritmo")
+        raise requests.RequestException(error)
 
     def foto(self, url):
         time.sleep(min(self.pausa, 0.2))

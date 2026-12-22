@@ -33,15 +33,22 @@ jobs:
           path: |
             sitio/animales.json
             sitio/fotos
-          key: datos-${{ hashFiles('recolector/**') }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: datos-${{ hashFiles('recolector/**') }}-
+            .datos-version
+          key: datos-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: datos-
 
       # Al subir cambios de diseño se reutilizan los datos del día, sin volver a leer las fuentes.
       - name: Leer los animales
-        if: github.event_name != 'push' || hashFiles('sitio/animales.json') == ''
+        env:
+          VERSION: ${{ hashFiles('recolector/**', 'actualizar.py') }}
         run: |
-          pip install -r requirements.txt
-          python actualizar.py
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(cat .datos-version 2>/dev/null)" = "$VERSION" ]; then
+            echo "Se reutilizan los datos guardados"
+            exit 0
+          fi
+          pip install -q -r requirements.txt
+          python actualizar.py --pausa 2
+          echo "$VERSION" > .datos-version
 
       - name: Ver si GitHub Pages está activado
         id: pages
