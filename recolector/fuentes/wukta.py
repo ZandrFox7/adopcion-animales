@@ -4,7 +4,6 @@ Ahí publican personas particulares. Por eso solo se toman avisos marcados "en a
 del último año, y no se copia el nombre ni el teléfono de quien publica (algunas fotos
 son afiches que sí muestran un teléfono).
 """
-import json
 from datetime import date, timedelta
 
 from bs4 import BeautifulSoup
@@ -61,7 +60,7 @@ def leer_aviso(aviso):
 def leer(cliente, anteriores, limite=None):
     avisos, pagina = [], 1
     while True:
-        tanda = json.loads(cliente.texto(API.format(pagina)))
+        tanda = cliente.json(API.format(pagina))
         avisos += tanda
         if len(tanda) < 100:
             break

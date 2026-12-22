@@ -1,4 +1,6 @@
 """Acceso a internet: descarga páginas y fotos sin sobrecargar a los sitios."""
+import json
+import re
 import time
 from urllib.robotparser import RobotFileParser
 
@@ -48,6 +50,14 @@ class Cliente:
         if error == "HTTP 429":
             raise Saturado("el sitio pidió bajar el ritmo")
         raise requests.RequestException(error)
+
+    def json(self, url):
+        texto = self.texto(url)
+        try:
+            return json.loads(texto)
+        except ValueError:
+            inicio = " ".join(re.sub(r"<(script|style).*?</\1>|<[^>]+>", " ", texto, flags=re.S).split())
+            raise ValueError(f"respondió una página en vez de datos: {inicio[:150]!r}") from None
 
     def foto(self, url):
         time.sleep(min(self.pausa, 0.2))
