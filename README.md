@@ -35,7 +35,9 @@ Luego abre http://localhost:8000. La lectura tarda unos minutos, porque hace pau
 
 `recolector/fuentes/` tiene un archivo por sitio y `recolector/cliente.py` hace las descargas. Para sumar un sitio, crea su archivo y agrégalo a `FUENTES` en `recolector/fuentes/__init__.py`.
 
-**Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y `sitio/index.html`. Conserva los `id` del HTML, porque `vista.js` los usa.
+**Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y `sitio/index.html`. Los colores están juntos al inicio del CSS. Conserva los `id` y los `data-` del HTML, porque `vista.js` los usa. Las reglas visuales están en `DESIGN.md`.
+
+Los filtros y la ficha abierta quedan en la dirección de la página, así que se puede copiar el enlace a una búsqueda o a un animal.
 
 ## GitHub Pages
 
