@@ -16,7 +16,7 @@ web
 
 Reúne en un solo lugar animales en adopción que hoy están repartidos en sitios de albergues, fundaciones y avisos, para apoyar la causa de la adopción. Funciona bien cuando alguien encuentra un animal y llega a su publicación original.
 
-**Por decidir:** si es un servicio público para difundir, un proyecto de portafolio o un aprendizaje.
+Es un servicio público real para Perú, pensado para difundirse (confirmado).
 
 ## Positioning
 
@@ -36,9 +36,8 @@ Un solo buscador para varias fuentes, actualizado una vez al día. No es un albe
 - Los datos son desiguales. Callejeritos solo da nombre y foto; Callejeritos y Ángeles Peludos no indican especie; las fichas de WUF se completan por tandas. La interfaz debe funcionar con campos vacíos.
 - Un animal puede haber sido adoptado después de la última lectura. Hay que pedir que se confirme si sigue disponible.
 - Los datos y las fotos no se guardan en el repositorio: pertenecen a quienes los publican.
-- Alcance: Perú (supuesto; zandro no lo ha confirmado).
-
-**Por decidir:** qué hacer con los avisos de particulares de Wukta, porque algunas fotos son afiches con teléfonos.
+- Alcance: Perú (confirmado).
+- Los avisos de particulares de Wukta se muestran en el listado, pero no en la portada (confirmado). Algunas de sus fotos son afiches con teléfonos.
 
 **Pendiente:** permiso de las fuentes para usar sus fotos y textos antes de difundir la página.
 
