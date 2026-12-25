@@ -31,9 +31,9 @@ function filtrar() {
 }
 
 function abrir(animal, boton) {
+  vista.mostrarFicha(animal, boton);
   if (direccion.animal()) history.replaceState(history.state, '', direccion.conAnimal(animal));
   else history.pushState({ ficha: true }, '', direccion.conAnimal(animal));
-  vista.mostrarFicha(animal, boton);
 }
 
 function cerrar() {

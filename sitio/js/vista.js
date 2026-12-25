@@ -156,8 +156,8 @@ export const vista = {
 
   // Si se filtra con la lista ya avanzada, vuelve al primer resultado.
   volverAlInicio() {
-    const tapado = form.getBoundingClientRect().bottom - $('cuenta').parentElement.getBoundingClientRect().top;
-    if (tapado > 1) scrollBy({ top: -tapado, behavior: 'instant' });
+    const falta = $('cuenta').parentElement.getBoundingClientRect().top - form.offsetHeight;
+    if (falta < -1) scrollBy({ top: falta, behavior: 'instant' });
   },
 
   // alAbrir(animal, boton) se llama al elegir un animal; alCerrar(), al salir de su ficha.
