@@ -67,7 +67,7 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Vista previa al compartir.** `sitio/compartir.png` (1200 x 630) usa solo la marca, sin fotos de los albergues.
 
-**Secciones que se abren.** Al abrir una se cierra la anterior y la página no se mueve: se reserva el alto de la respuesta más larga (`prepararDudas` en `sitio/js/vista/paginas.js`).
+**Dudas comunes.** Eran desplegables y zandro pidió rediseñarlas (2026-12-26): las respuestas miden una o dos líneas, y esconderlas dejaba huecos. Ahora están todas a la vista: la que más confunde, en un panel celeste grande con el perro y el gato del logo, y las otras cuatro en tarjetas crema. Si algún día vuelve a haber desplegables, uno abierto a la vez y sin mover la página.
 
 **Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Las que pasan el filtro y aun así se ven mal (con un pedazo del fondo, una mano o una parte cortada) se anotan en `RECORTES_MALOS`, en `sitio/js/modelo.js`. En los encabezados salen solo retratos de cerca y de pelaje claro, para que se distingan de las letras oscuras. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
 

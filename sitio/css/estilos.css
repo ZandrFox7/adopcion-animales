@@ -406,26 +406,22 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 .g-final h3{padding-bottom:12px;border-bottom:2px solid var(--vivo);font-size:1.3125rem}
 .g-final li{padding:12px 0;border-bottom:1px solid var(--linea);line-height:1.4}.g-final li:last-child{border:0}
 .sin-datos :is(.g-animal,#elegir,#paso-1 .g-acciones){display:none}.sin-datos .g-lado{height:auto;min-height:0;padding-bottom:20px}.sin-datos .g-titulo{padding-bottom:20px!important;border-radius:var(--panel)!important}
-.dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:16px clamp(28px,5vw,80px)}
 /* El mensaje se ve tal como se va a enviar */
 .mensaje{padding:clamp(18px,1.8vw,26px) clamp(18px,2vw,30px);border-radius:var(--radio) var(--radio) var(--radio) 6px;background:#fff;font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);line-height:1.4}
 .mensaje p{font-weight:700}
 .preguntar{display:grid;gap:8px;margin-top:12px}
 .preguntar li{position:relative;padding-left:22px;overflow-wrap:break-word}
 .preguntar li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--acento-grande)}
-/* Una respuesta abierta a la vez, todas del mismo alto: lo de abajo no se mueve (paginas.js mide) */
-.dudas details p{min-height:var(--respuesta,0)}
-.lista-dudas{position:relative;min-height:var(--lista,0)}
-.medida{position:absolute;inset:0 0 auto;height:0;overflow:hidden;visibility:hidden}.medida p{max-width:58ch;padding-bottom:18px}
-details{border-bottom:1px solid var(--separa)}
-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(10px,.8vw,12px) 0;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);font-weight:700;line-height:1.3;cursor:pointer;list-style:none;overflow-wrap:anywhere}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:min(2.25rem,12vw);height:min(2.25rem,12vw);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2f29' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/20px no-repeat;transition:rotate var(--t-mover) var(--calma),background-color var(--t-color)}
-[open]>summary::after{rotate:135deg;background-color:var(--vivo)}
-details p{max-width:58ch;padding-bottom:18px;color:var(--tenue)}
-:root{interpolate-size:allow-keywords}
-details::details-content{height:0;overflow:clip;transition:height .6s var(--calma),content-visibility .6s allow-discrete}
-details[open]::details-content{height:auto}
+
+/* Dudas comunes: las respuestas son cortas y están todas a la vista. La primera, en grande */
+.dudas{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr));gap:clamp(10px,1vw,16px);margin-top:clamp(16px,1.8vw,28px)}
+.dudas li{padding:clamp(18px,1.7vw,28px);border-radius:var(--radio);background:var(--papel)}
+.dudas li>i{display:grid;place-items:center;width:2.75rem;height:2.75rem;margin-bottom:14px;border-radius:var(--radio-s);background:#fff;color:var(--acento)}
+.dudas h3{font-size:1.25rem;text-wrap:balance}.dudas p{margin-top:8px;color:var(--tenue);line-height:1.45}
+.dudas li:first-child{grid-row:span 2;display:flex;flex-direction:column;align-items:start;overflow:hidden;padding:clamp(20px,2.3vw,38px) clamp(20px,2.3vw,38px) 0;border-radius:var(--panel);background:var(--tono-2)}
+.dudas li:first-child h3{font:500 min(clamp(1.625rem,1.1rem + 1.2vw,2.125rem),8vw)/1.1 var(--titular)}.dudas li:first-child p{margin:12px 0 14px;color:inherit}
+/* Del logo, solo el perro y el gato: el nombre queda fuera del recorte */
+.mascotas{align-self:center;width:min(18rem,88%);margin-top:auto;padding-top:18px;overflow:hidden}.mascotas img{height:auto;width:var(--logo,250%);max-width:none}
 
 /* Ayudar: la misma portada de Inicio, más baja, con las formas de ayudar en el lugar del buscador */
 .portada-baja .cartel{height:clamp(420px,100svh - 20rem,36rem)}
@@ -626,7 +622,6 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
   .asoma>span{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .tarjeta:is(:hover,:focus-visible) .asoma{translate:0}
   .tarjeta:is(:hover,:focus-visible) img{scale:1.05}
-  summary:hover::after{background-color:var(--vivo)}
   .autor:hover b{color:var(--vivo)}
   .indice li a:hover{color:#fff;text-decoration-color:var(--vivo)}
   #subir:hover::before{background:var(--vivo)}#subir:hover{color:var(--tinta)}#subir:hover svg{animation:trepar .9s var(--calma)}
@@ -841,9 +836,6 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 }
 @media(max-width:640px),(max-width:960px) and (min-height:521px){.portada-baja .cartel{height:auto}.portada-baja .palabra{font-size:22cqw}.portada-baja .grupo{--resto:500px + 14cqw}.portada-baja .lema{margin-bottom:20px}}
 @media(max-height:520px) and (min-width:641px){.portada-baja .cartel{height:max(250px,100svh - 9.5rem)}.portada-baja .palabra{font-size:min(20cqw,46cqh)}}
-@media(max-width:819px){
-.dudas{grid-template-columns:minmax(0,1fr)}
-}
 @media(max-width:699px){
   .accesos{padding:6px}.accesos a{padding:8px 2px}.accesos span{display:none}.accesos b{align-self:start;font-size:min(1rem,3.9vw)}.accesos i{width:3rem;height:3rem}
   .portada-baja .grupo{--resto:440px + 20cqw}
@@ -869,6 +861,9 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 @media(max-width:960px) and (min-width:861px){.guia{--guia-arriba:var(--cab)}}
 @media(max-height:520px) and (min-width:641px){.g-pasos{position:static}}
 @media(max-width:519px){.g-pasos{padding-block:6px}.g-pasos a{flex-direction:column;gap:3px;font-size:.875rem}#armar fieldset{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1099px){.dudas{grid-template-columns:repeat(2,minmax(0,1fr))}.dudas li:first-child{grid-area:auto/1/auto/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}.dudas li:first-child>:not(.mascotas){grid-column:1}.dudas li:first-child .mas{align-self:start;margin-bottom:26px}.mascotas{grid-area:1/2/span 3;align-self:end;width:min(13rem,28vw);padding:0}}
+@media(max-width:699px){.dudas{grid-template-columns:minmax(0,1fr)}.dudas li:not(:first-child){display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;padding:16px}.dudas li>i{grid-row:1/3;margin:0}.dudas li:not(:first-child) p{margin-top:4px}.dudas li:first-child :is(h3,p){grid-column:1/-1!important}.dudas li:first-child{grid-template-columns:auto minmax(0,1fr);column-gap:12px}.dudas li:first-child .mas{white-space:nowrap}.mascotas{grid-area:3/2;justify-self:end;width:min(8rem,100%)}}
+@media(max-width:365px){.mascotas{display:none}}
 /* Celular acostado: el alto es lo que falta, así que el menú vuelve a la cabecera, en una sola línea */
 @media(max-height:520px) and (min-width:641px){
   html{scroll-padding-top:68px}
