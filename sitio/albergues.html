@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="albergues">
+<head>
+<meta charset="utf-8">
+<title>Albergues | Animales en adopción</title>
+<meta name="description" content="Albergues y sitios de adopción del Perú que publican los animales de esta web.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="animales.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/modelo.js">
+<link rel="modulepreload" href="js/vista/paginas.js">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/partes.js"></script>
+</head>
+<body>
+<sitio-cargador></sitio-cargador>
+<sitio-cabecera></sitio-cabecera>
+
+<main id="contenido">
+<div class="ancho"><header class="encabezado negro">
+  <div><h1>Albergues y sitios de adopción</h1>
+  <p>Aquí reunimos lo que ellos publican. La adopción se coordina directo con cada uno.</p></div>
+  <div id="compania"></div>
+</header></div>
+
+<section class="ancho seccion" aria-label="Quiénes publican">
+  <div id="fallo" role="alert" hidden></div>
+  <ul id="albergues"></ul>
+  <div class="panel suelto">
+    <div><h2>Patitas Felices, Surco</h2>
+    <p>También tienen animales en adopción. Por ahora solo se pueden ver en su propio sitio.</p></div>
+    <a class="boton claro" href="https://www.munisurco.gob.pe/patitasfelices/" target="_blank" rel="noopener">Ir a su sitio</a>
+  </div>
+</section>
+</main>
+
+<sitio-pie></sitio-pie>
+<sitio-ficha></sitio-ficha>
+<script type="module" src="js/controlador.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="como-adoptar">
+<head>
+<meta charset="utf-8">
+<title>Cómo adoptar | Animales en adopción</title>
+<meta name="description" content="Los pasos para adoptar un perro o un gato, qué preguntar antes y respuestas a dudas comunes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="animales.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/modelo.js">
+<link rel="modulepreload" href="js/vista/paginas.js">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/partes.js"></script>
+</head>
+<body>
+<sitio-cargador></sitio-cargador>
+<sitio-cabecera></sitio-cabecera>
+
+<main id="contenido">
+<div class="ancho"><header class="encabezado naranja">
+  <div><h1>De verlo aquí a llevarlo a casa</h1>
+  <p>Tres pasos, algunas preguntas que conviene hacer y las dudas más comunes.</p></div>
+  <div id="compania"></div>
+</header></div>
+
+<section class="ancho seccion" aria-labelledby="t-pasos">
+  <h2 id="t-pasos">Los tres pasos</h2>
+  <ol class="pasos">
+    <li><h3>Elige y lee su ficha</h3><p>Mira su tamaño, su edad y su carácter, y piensa si encajan con tu casa y tu rutina.</p></li>
+    <li><h3>Entra a la publicación original</h3><p>Cada ficha te lleva al sitio de quien publicó al animal. La adopción se coordina allí, no en esta web.</p></li>
+    <li><h3>Confirma y conversa</h3><p>Pregunta si sigue disponible. Cada albergue o persona tiene su propio proceso y sus propios requisitos.</p></li>
+  </ol>
+</section>
+<section class="ancho seccion dos">
+  <div class="panel" aria-labelledby="t-preguntas">
+    <h2 id="t-preguntas">Pregunta antes de decidir</h2>
+    <ul class="preguntar">
+      <li>¿Sigue disponible?</li>
+      <li>¿Qué requisitos piden para adoptar?</li>
+      <li>¿Cómo se lleva con niños y con otros animales?</li>
+      <li>¿Está vacunado y esterilizado?</li>
+      <li>¿Necesita algún cuidado especial?</li>
+    </ul>
+  </div>
+  <div class="dudas">
+    <h2>Dudas comunes</h2>
+    <details open><summary>¿Esta web entrega a los animales?</summary><p>No. Solo reúne lo que publican albergues, fundaciones y personas. La adopción se coordina con quien publicó.</p></details>
+    <details><summary>¿Cómo sé si sigue disponible?</summary><p>Pregunta a quien lo publicó. La lista se actualiza una vez al día, así que puede haber encontrado hogar hace poco.</p></details>
+    <details><summary>¿Por qué algunas fichas tienen pocos datos?</summary><p>Mostramos solo lo que cada fuente publica. Si no indica la edad, el tamaño o la ciudad, la ficha lo dice.</p></details>
+    <details><summary>¿Qué es un aviso de más de seis meses?</summary><p>Uno que sigue publicado desde hace tiempo. Van al final de la lista, con su fecha, porque el animal quizá ya tiene casa.</p></details>
+    <details><summary>¿Cuánto cuesta adoptar?</summary><p>Lo define cada albergue o persona. Pregúntalo junto con los requisitos.</p></details>
+  </div>
+</section>
+<section class="ancho seccion"><div class="panel suelto naranja"><h2>¿Listo para conocerlos?</h2><a class="boton primario" href="animales.html"><span>Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div></section>
+</main>
+
+<sitio-pie></sitio-pie>
+<sitio-ficha></sitio-ficha>
+<script type="module" src="js/controlador.js"></script>
+</body>
+</html>
