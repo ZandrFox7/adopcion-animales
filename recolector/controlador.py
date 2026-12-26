@@ -2,6 +2,9 @@
 from .cliente import Cliente
 from .fuentes import FUENTES
 from .modelo import Repositorio
+from . import recortes
+
+RECORTES_POR_VEZ = 60
 
 
 def actualizar(carpeta, limite=None, pausa=1.0):
@@ -31,6 +34,11 @@ def actualizar(carpeta, limite=None, pausa=1.0):
         return cliente.foto(fuente.miniatura(animal["fotos"][0]))
 
     nuevas, borradas = repositorio.guardar_fotos(animales, descargar, fallas)
+    try:
+        recortador = recortes.Recortador() if recortes.disponible() else None
+        repositorio.guardar_recortes(animales, anteriores, recortador, RECORTES_POR_VEZ)
+    except Exception as e:  # la portada funciona sin recortes: no debe impedir publicar
+        fallas.append(f"recortes: {e}")
     repositorio.guardar(animales, fallas)
 
     ids = {x["id"] for x in animales}

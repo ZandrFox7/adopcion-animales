@@ -41,4 +41,4 @@ def leer(cliente, anteriores, limite=None):
 
 
 def miniatura(url):
-    return f"{BASE}/_next/image?url={quote(url, safe='')}&w=640&q=75"
+    return f"{BASE}/_next/image?url={quote(url, safe='')}&w=1080&q=75"

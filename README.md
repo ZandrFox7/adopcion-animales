@@ -25,17 +25,21 @@ python -m http.server -d sitio
 
 Luego abre http://localhost:8000. La lectura tarda unos minutos, porque hace pausas para no cargar los sitios. WUF limita los pedidos: cada vez se lee su listado completo, pero solo 40 fichas (primero las nuevas). Las demás conservan sus datos, o se muestran con nombre y foto hasta que les toque.
 
+Las siluetas recortadas de la portada son opcionales. Para crearlas, instala también `pip install -r requirements-recortes.txt` (la primera vez descarga un modelo de unos 180 MB). Sin ellas la página muestra las fotos completas. Se intentan hasta 60 por vez, así que van aumentando cada día.
+
 ## Organización (MVC)
 
 | Parte | Lectura de datos (Python) | Página (JavaScript) |
 |---|---|---|
-| Modelo | `recolector/modelo.py`: guarda el JSON y las fotos | `sitio/js/modelo.js`: carga y filtra los animales |
-| Vista | No tiene: su salida es `sitio/animales.json` | `sitio/index.html`, `sitio/css/estilos.css`, `sitio/js/vista.js` |
+| Modelo | `recolector/modelo.py`: guarda el JSON y las fotos; `recolector/recortes.py`: crea las siluetas | `sitio/js/modelo.js`: carga y filtra los animales |
+| Vista | No tiene: su salida es `sitio/animales.json` | `sitio/index.html`, `sitio/css/estilos.css`, `sitio/js/vista.js`, `sitio/js/efectos.js` |
 | Controlador | `recolector/controlador.py` | `sitio/js/controlador.js` |
 
 `recolector/fuentes/` tiene un archivo por sitio y `recolector/cliente.py` hace las descargas. Para sumar un sitio, crea su archivo y agrégalo a `FUENTES` en `recolector/fuentes/__init__.py`.
 
-**Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y `sitio/index.html`. Conserva los `id` del HTML, porque `vista.js` los usa.
+**Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y `sitio/index.html`. Los colores están juntos al inicio del CSS. Conserva los `id` y los `data-` del HTML, porque `vista.js` los usa. Las reglas visuales están en `DESIGN.md`.
+
+Los filtros y la ficha abierta quedan en la dirección de la página, así que se puede copiar el enlace a una búsqueda o a un animal.
 
 ## GitHub Pages
 

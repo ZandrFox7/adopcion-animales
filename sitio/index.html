@@ -1,27 +1,197 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8">
+<html lang="es">
+<head>
+<meta charset="utf-8">
 <title>Animales en adopción</title>
-<meta name="claude:search" content="Listado de perros y gatos en adopción en Perú, con foto, sexo, tamaño y enlace a la ficha original. Se busca por texto y se filtra por especie, sexo, tamaño y quién publica. Incluye formas de ayudar a los albergues. Diseño sencillo de tarjetas.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Perros y gatos en adopción en Perú, reunidos de albergues y sitios de adopción.">
+<meta name="claude:search" content="Sitio de adopción de perros y gatos en Perú. Portada con siluetas recortadas de animales reales delante de la palabra ADÓPTAME, tarjetas de las que se asoman, entrada por etapa de vida, buscador con filtros por especie, edad, tamaño, sexo, ciudad y quién publica, y una ficha por animal con enlace a la publicación original. Los avisos de más de seis meses van al final con su fecha. Explica cómo adoptar y cómo ayudar. Diseño blanco, negro y naranja.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="css/estilos.css"></head><body><main>
-<h1>Animales en adopción</h1>
-<p class="dim" id="fecha">Cargando…</p>
-<form id="filtros">
-<label>Buscar<input id="q" type="search" placeholder="Nombre o palabra, por ejemplo: niños"></label>
-<label>Especie<select id="especie"><option value="">Todas</option><option value="perro">Perros</option><option value="gato">Gatos</option><option value="sin-dato">No indicada</option></select></label>
-<label>Sexo<select id="sexo"><option value="">Todos</option><option>Hembra</option><option>Macho</option></select></label>
-<label>Tamaño<select id="tamano"><option value="">Todos</option><option value="pequeño">Pequeño</option><option value="mediano">Mediano</option><option value="grande">Grande</option></select></label>
-<label>Publicado por<select id="fuente"><option value="">Todos</option></select></label>
-<button type="reset">Limpiar</button>
-</form>
-<p id="cuenta" role="status"></p>
-<ul id="lista"></ul>
-<section id="ayudar"><h2>¿No puedes adoptar? También puedes ayudar</h2>
-<p>Voz Animal: <a href="https://www.vozanimalperu.com/apadrina" target="_blank" rel="noopener">apadrinar</a>, <a href="https://www.vozanimalperu.com/voluntariado" target="_blank" rel="noopener">ser voluntario</a> o <a href="https://www.vozanimalperu.com/donaciones" target="_blank" rel="noopener">donar</a>.</p>
-<p>WUF: <a href="https://www.wuf.pe/clubwuf" target="_blank" rel="noopener">apadrinar con Club WUF</a>.</p>
-<p>Callejeritos sin hogar: <a href="https://callejeritossinhogar.com/apadrina-un-callejerito/" target="_blank" rel="noopener">apadrinar</a>. Ángeles Peludos: <a href="https://angelespeludos.org/donaciones/" target="_blank" rel="noopener">donar</a>. Fundación Vako: <a href="https://www.fundacionvako.com/#ayudar" target="_blank" rel="noopener">ayudar</a>.</p>
-<p>La Municipalidad de Surco también tiene animales en adopción en su página <a href="https://www.munisurco.gob.pe/patitasfelices/" target="_blank" rel="noopener">Patitas Felices</a>.</p></section>
+<meta name="theme-color" content="#f1f1ef">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipografia/archivo-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<a class="saltar" href="#animales">Ir a los animales</a>
+
+<header id="cabecera">
+  <a class="marca" href="#inicio"><img src="icono.svg" alt="" width="42" height="42"><span>Animales <b>en adopción</b></span></a>
+  <button type="button" class="menu" popovertarget="menu" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  <nav id="menu" popover aria-label="Secciones">
+    <a href="#conocelos">Conócelos</a>
+    <a href="#etapas">Etapas</a>
+    <a href="#animales">Buscar</a>
+    <a href="#como-adoptar">Cómo adoptar</a>
+    <a href="#ayudar">Ayudar</a>
+  </nav>
+  <a class="boton primario" href="#animales"><span>Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <p class="palabra" aria-hidden="true">Adóptame</p>
+  <div class="escena"><span class="sol"></span><ul id="siluetas" aria-label="Algunos de los animales en adopción"></ul></div>
+  <div class="lema">
+    <h1>Alguien ya te está <em>esperando</em></h1>
+    <p id="resumen">Perros y gatos de albergues y sitios de adopción del Perú, en un solo lugar.</p>
+    <div class="acciones">
+      <a class="boton primario" href="#animales"><span>Encontrar compañero</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+      <a class="boton claro" href="#como-adoptar">Cómo adoptar</a>
+    </div>
+  </div>
+</section>
+<ul class="franja">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg><span id="d-fuentes">Albergues y sitios de adopción</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3.5v4h-4"/><path d="M12 8v4.5l3 1.5"/></svg><span>Se actualiza cada día</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg><span>Filtra por edad, tamaño y ciudad</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4.5 4v-4H4zM8 9.5h8M8 12.5h5"/></svg><span>Hablas directo con quien publica</span></li>
+</ul>
+
+<section id="conocelos" aria-labelledby="t-hoy">
+  <div class="ancho titular aparece">
+    <h2 id="t-hoy">Hoy te presentamos <em>a ellos</em></h2>
+    <p>Cada día destacamos a otros animales de los albergues. Toca a uno para leer su historia.</p>
+    <div class="flechas">
+      <button type="button" class="icono" id="hoy-antes" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button type="button" class="icono" id="hoy-despues" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <ul class="carrusel" id="carrusel"></ul>
+</section>
+
+<section id="etapas" class="ancho" aria-labelledby="t-etapas">
+  <h2 id="t-etapas" class="aparece">¿A quién te <em>imaginas en casa?</em></h2>
+  <div class="puertas" id="puertas"></div>
+</section>
+
+<section id="cifras" class="ancho" aria-labelledby="t-cifras">
+  <h2 id="t-cifras" class="aparece">Todos buscan <em>lo mismo</em></h2>
+  <dl id="numeros"></dl>
+</section>
+
+<div class="banda" aria-hidden="true"><p>Una casa <em>para cada uno</em></p></div>
+
+<section id="animales" aria-label="Buscar animales">
+  <div class="ancho cabezal aparece">
+    <h2>Encuentra a <em>tu compañero</em></h2>
+    <p>Mira las fotos y filtra por lo que va contigo. Los avisos más antiguos están al final, con su fecha.</p>
+  </div>
+  <div class="ancho buscador">
+    <form id="filtros" popover role="search" aria-label="Filtros">
+      <div class="f-cabeza"><h2>Filtros</h2>
+        <button type="button" class="icono" popovertarget="filtros" popovertargetaction="hide" aria-label="Cerrar filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div id="grupos"></div>
+      <button type="button" class="boton primario" id="ver-panel" popovertarget="filtros" popovertargetaction="hide">Ver animales</button>
+    </form>
+    <div id="resultados">
+      <div class="barra">
+        <label class="busqueda"><span class="oculto">Buscar por nombre o palabra</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          <input name="q" type="search" form="filtros" placeholder="Nombre o palabra" autocomplete="off"></label>
+        <button type="button" class="boton claro" id="abrir-filtros" popovertarget="filtros">Filtros <span id="activos"></span></button>
+      </div>
+      <p id="retirado" role="status" hidden>El animal de ese enlace ya no está publicado. Puede que haya encontrado hogar. Aquí tienes a los demás.</p>
+      <h3 id="cuenta" role="status" tabindex="-1">Cargando animales…</h3>
+      <div id="elegidos"></div>
+      <div id="sin-datos"></div>
+      <ul id="lista" aria-busy="true"></ul>
+      <div id="vacio" hidden></div>
+      <button type="button" class="boton claro" id="mas" hidden></button>
+    </div>
+  </div>
+</section>
+
+<section id="como-adoptar">
+  <div class="ancho">
+    <h2 class="corchetes aparece"><span>De verlo aquí</span> <em>a llevarlo a casa</em></h2>
+    <div class="guia">
+      <ol class="pasos">
+        <li class="aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9.5" cy="10" r="2"/><path d="m5 18 4.5-4 3 2.5 3-3.5 4 4"/></svg><div><h3>Elige y lee su ficha</h3><p>Mira su tamaño, su edad y su carácter, y piensa si encajan con tu casa y tu rutina.</p></div></li>
+        <li class="aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></svg><div><h3>Entra a la publicación original</h3><p>Cada ficha te lleva al sitio de quien publicó al animal. La adopción se coordina allí, no en esta página.</p></div></li>
+        <li class="aparece"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11h-9l-4.5 4v-4H4zM8 9.5h8M8 12.5h5"/></svg><div><h3>Confirma y conversa</h3><p>Cada albergue o persona tiene su propio proceso y sus propios requisitos.</p></div></li>
+      </ol>
+      <div class="medallon" id="medallon"></div>
+      <div class="lista-preguntas aparece">
+        <h3>Pregunta antes de decidir</h3>
+        <ul>
+          <li>¿Sigue disponible?</li>
+          <li>¿Qué requisitos piden para adoptar?</li>
+          <li>¿Cómo se lleva con niños y con otros animales?</li>
+          <li>¿Está vacunado y esterilizado?</li>
+          <li>¿Necesita algún cuidado especial?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ayudar">
+  <div class="ancho">
+    <div class="aliado" id="aliado"></div>
+    <div class="ayuda-texto">
+      <h2 class="aparece">¿No puedes adoptar? <em>También puedes ayudar</em></h2>
+      <p class="aparece">Apadrinar, donar o dar tu tiempo también ayuda a quienes los cuidan.</p>
+      <ul class="ayudas">
+        <li><h3>Voz Animal</h3><p><a href="https://www.vozanimalperu.com/apadrina" target="_blank" rel="noopener">Apadrinar</a> <a href="https://www.vozanimalperu.com/voluntariado" target="_blank" rel="noopener">Ser voluntario</a> <a href="https://www.vozanimalperu.com/donaciones" target="_blank" rel="noopener">Donar</a></p></li>
+        <li><h3>WUF</h3><p><a href="https://www.wuf.pe/clubwuf" target="_blank" rel="noopener">Apadrinar con Club WUF</a></p></li>
+        <li><h3>Callejeritos sin hogar</h3><p><a href="https://callejeritossinhogar.com/apadrina-un-callejerito/" target="_blank" rel="noopener">Apadrinar</a></p></li>
+        <li><h3>Ángeles Peludos</h3><p><a href="https://angelespeludos.org/donaciones/" target="_blank" rel="noopener">Donar</a></p></li>
+        <li><h3>Fundación Vako</h3><p><a href="https://www.fundacionvako.com/#ayudar" target="_blank" rel="noopener">Ayudar</a></p></li>
+        <li><h3>Patitas Felices, Surco</h3><p><a href="https://www.munisurco.gob.pe/patitasfelices/" target="_blank" rel="noopener">Ver más animales en adopción</a></p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="ancho">
+    <div><h2>¿Listo para <em>conocerlos?</em></h2>
+    <p>Empieza mirando. Una foto puede ser el comienzo.</p>
+    <a class="boton primario" href="#animales"><span>Ver todos los animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
+    <div class="invitado" id="invitado"></div>
+  </div>
+</section>
 </main>
-<dialog id="ficha" aria-labelledby="d-nombre"><img id="d-foto" alt=""><h2 id="d-nombre"></h2><dl id="d-datos"></dl><p id="d-texto"></p><p id="d-aviso" class="dim"></p><p class="acciones"><a id="d-url" target="_blank" rel="noopener"></a><a id="d-compartir" target="_blank" rel="noopener">Compartir por WhatsApp</a></p><button id="cerrar" type="button">Cerrar</button></dialog>
-<script type="module" src="js/controlador.js"></script></body></html>
+
+<footer>
+  <div class="ancho">
+    <div><a class="marca" href="#inicio"><img src="icono.svg" alt="" width="42" height="42"><span>Animales <b>en adopción</b></span></a>
+      <p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
+    <nav aria-label="Pie de página"><h2>Secciones</h2><a href="#conocelos">Conócelos</a><a href="#animales">Buscar animales</a><a href="#como-adoptar">Cómo adoptar</a><a href="#ayudar">Ayudar</a></nav>
+    <div><h2>De dónde vienen</h2><p id="origenes"></p></div>
+    <div><h2>Última actualización</h2><p id="fecha"></p></div>
+  </div>
+</footer>
+
+<dialog id="ficha" aria-labelledby="d-nombre">
+  <div class="d-barra">
+    <button type="button" class="icono" id="anterior" aria-label="Animal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <button type="button" class="icono" id="siguiente" aria-label="Animal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    <button type="button" class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="d-foto"><img id="d-foto" alt=""><p id="d-sinfoto" hidden>Sin foto</p></div>
+  <div class="d-info">
+    <h2 id="d-nombre" tabindex="-1"></h2>
+    <p id="d-origen"></p>
+    <dl id="d-claves"></dl>
+    <p id="d-aviso"></p>
+    <p id="d-texto"></p>
+    <a id="d-fotos" target="_blank" rel="noopener"></a>
+    <h3>Pregunta antes de decidir</h3>
+    <ul class="preguntas">
+      <li>¿Sigue disponible?</li>
+      <li>¿Qué requisitos piden para adoptar?</li>
+      <li>¿Cómo se lleva con niños y con otros animales?</li>
+    </ul>
+    <dl id="d-datos"></dl>
+    <div id="d-otros"><h3>También podrían encajar contigo</h3><ul id="parecidos"></ul></div>
+    <div class="d-acciones">
+      <a class="boton primario" id="d-url" target="_blank" rel="noopener"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+      <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">Compartir</a>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="js/controlador.js"></script>
+</body>
+</html>

@@ -81,8 +81,8 @@ def leer_ficha(html):
 
 
 def miniatura(url):
-    """Dirección de la misma foto en tamaño pequeño."""
-    return re.sub(r"/v1/fit/[^/]+/", "/v1/fit/w_480,h_480,q_75/", url)
+    """Dirección de la misma foto en el tamaño que se usa en la ficha."""
+    return re.sub(r"/v1/fit/[^/]+/", "/v1/fit/w_960,h_960,q_75/", url)
 
 
 def direccion(slug):

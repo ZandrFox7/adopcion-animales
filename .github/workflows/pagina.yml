@@ -17,7 +17,7 @@ concurrency:
 jobs:
   preparar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     outputs:
       pages: ${{ steps.pages.outputs.activo }}
     steps:
@@ -37,16 +37,23 @@ jobs:
           key: datos-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: datos-
 
+      # Modelo que recorta las siluetas de la portada.
+      - uses: actions/cache@v6
+        with:
+          path: ~/.u2net
+          key: u2net-isnet-general-use
+
       # Al subir cambios de diseño se reutilizan los datos del día, sin volver a leer las fuentes.
       - name: Leer los animales
         env:
-          VERSION: ${{ hashFiles('recolector/**', 'actualizar.py') }}
+          VERSION: ${{ hashFiles('recolector/**', 'actualizar.py', 'requirements-recortes.txt') }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "$(cat .datos-version 2>/dev/null)" = "$VERSION" ]; then
             echo "Se reutilizan los datos guardados"
             exit 0
           fi
           pip install -q -r requirements.txt
+          pip install -q -r requirements-recortes.txt || echo "Sin recortes: la portada usará las fotos completas"
           python actualizar.py --pausa 2
           echo "$VERSION" > .datos-version
 

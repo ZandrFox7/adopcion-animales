@@ -9,7 +9,8 @@ from datetime import datetime, timezone
 
 from PIL import Image, ImageOps
 
-LADO_FOTO = 480
+LADO_FOTO = 480  # para el listado
+LADO_GRANDE = 960  # para la ficha
 
 
 def sin_tildes(texto):
@@ -47,15 +48,18 @@ def quitar_contactos(texto):
 
 
 def reducir_foto(contenido):
-    """Convierte la foto a un JPEG pequeño, sin los metadatos del original."""
+    """Devuelve la foto en dos JPEG, para el listado y para la ficha, sin los metadatos del original."""
     try:
         foto = ImageOps.exif_transpose(Image.open(io.BytesIO(contenido))).convert("RGB")
     except (OSError, Image.DecompressionBombError) as e:
         raise ValueError(f"no se pudo leer la foto: {e}") from e
-    foto.thumbnail((LADO_FOTO, LADO_FOTO))
-    salida = io.BytesIO()
-    foto.save(salida, "JPEG", quality=78)
-    return salida.getvalue()
+    tamanos = []
+    for lado in (LADO_GRANDE, LADO_FOTO):
+        foto.thumbnail((lado, lado))
+        salida = io.BytesIO()
+        foto.save(salida, "JPEG", quality=78)
+        tamanos.insert(0, salida.getvalue())
+    return tamanos
 
 
 class Repositorio:
@@ -82,27 +86,61 @@ class Repositorio:
         os.replace(temporal, self.archivo)
 
     def guardar_fotos(self, animales, descargar, fallas):
-        """Baja una miniatura por animal; solo las que faltan, y borra las que ya no se usan."""
+        """Baja una foto por animal, en dos tamaños; solo las que faltan, y borra las que ya no se usan."""
         carpeta = os.path.join(self.carpeta, "fotos")
         os.makedirs(carpeta, exist_ok=True)
         antes, usadas = set(os.listdir(carpeta)), set()
         for animal in animales:
-            animal["foto"] = None
+            animal["foto"] = animal["foto_grande"] = animal["proporcion"] = None
             if not animal["fotos"]:
                 continue
-            original = animal["fotos"][0]
-            nombre = hashlib.sha1(original.encode()).hexdigest()[:8] + ".jpg"
-            destino = os.path.join(carpeta, nombre)
-            if not os.path.exists(destino):
+            clave = hashlib.sha1(animal["fotos"][0].encode()).hexdigest()[:8]
+            chica, grande = f"{clave}.jpg", f"{clave}-g.jpg"
+            if not {chica, grande} <= antes | usadas:
                 try:
-                    contenido = reducir_foto(descargar(animal))
+                    contenidos = reducir_foto(descargar(animal))
                 except (OSError, ValueError) as e:
                     fallas.append(f"foto de {animal['nombre']}: {e}")
-                    continue
-                with open(destino, "wb") as f:
-                    f.write(contenido)
-            usadas.add(nombre)
-            animal["foto"] = f"fotos/{nombre}"
+                    if chica not in antes:
+                        continue
+                    contenidos = []  # se conserva la chica que ya había
+                for nombre, contenido in zip((chica, grande), contenidos):
+                    with open(os.path.join(carpeta, nombre), "wb") as f:
+                        f.write(contenido)
+                    usadas.add(nombre)
+            usadas |= {chica, grande} & (antes | usadas) | {f"{clave}-r.webp"} & antes
+            animal["foto"] = f"fotos/{chica}"
+            animal["foto_grande"] = f"fotos/{grande}" if grande in usadas else None
+            with Image.open(os.path.join(carpeta, chica)) as foto:
+                animal["proporcion"] = round(foto.width / foto.height, 3)
         for nombre in antes - usadas:
             os.remove(os.path.join(carpeta, nombre))
         return sorted(usadas - antes), sorted(antes - usadas)
+
+    def guardar_recortes(self, animales, anteriores, recortador, maximo):
+        """Recorta la silueta de animales de albergues para la portada, unos pocos por vez.
+
+        animal["recorte"] queda en None si aún no se intentó y en False si no salió limpio.
+        """
+        intentos = 0
+        for animal in animales:
+            previo = anteriores.get(animal["id"], {})
+            animal["recorte"] = previo.get("recorte") if previo.get("foto") == animal["foto"] else None
+            if animal["recorte"] and not os.path.exists(os.path.join(self.carpeta, animal["recorte"]["foto"])):
+                animal["recorte"] = None
+        # En Wukta publican particulares: sus animales no van en la portada.
+        aptos = [a for a in animales if a["foto_grande"] and a["especie"] and a["descripcion"]
+                 and a["fuente"] != "Wukta" and a["recorte"] is None]
+        aptos.sort(key=lambda a: a["fuente"] != "Voz Animal")  # sus fotos de estudio dan los mejores recortes
+        for animal in aptos[:maximo if recortador else 0]:
+            intentos += 1
+            resultado = recortador.recortar(os.path.join(self.carpeta, animal["foto_grande"]))
+            if not resultado:
+                animal["recorte"] = False
+                continue
+            contenido, medidas = resultado
+            nombre = animal["foto"].replace(".jpg", "-r.webp")
+            with open(os.path.join(self.carpeta, nombre), "wb") as f:
+                f.write(contenido)
+            animal["recorte"] = {"foto": nombre, **medidas}
+        return intentos
