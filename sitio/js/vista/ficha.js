@@ -1,5 +1,5 @@
 // Vista: la ficha de un animal, que se abre encima de cualquier página.
-import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir } from './piezas.js';
+import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar } from './piezas.js';
 
 const CAMPOS = {
   peso: 'Peso', nacimiento: 'Nacimiento', actividad: 'Actividad', salud: 'Salud', vacunas: 'Vacunas',
@@ -41,6 +41,7 @@ function ponerFoto(animal) {
 function llenarFicha(animal, parecidos) {
   abierto = animal;
   ponerFoto(animal);
+  ponerGuardar($('d-guardar'), animal);
   $('d-nombre').textContent = $('d-corto').textContent = animal.nombre;
   // Los nombres largos van en letra más chica, para no partir palabras.
   $('d-nombre').style.setProperty('--largo', Math.max(...animal.nombre.split(/\s+/).map(p => p.length), animal.nombre.length / 2, 5));

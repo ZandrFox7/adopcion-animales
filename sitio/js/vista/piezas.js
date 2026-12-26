@@ -8,6 +8,24 @@ let alAbrir = () => {};
 export const alElegir = accion => { alAbrir = accion; };
 export const abrir = (animal, boton) => alAbrir(animal, boton);
 
+// El corazón que guarda a un animal. Quién está guardado lo sabe el controlador.
+let favoritos = { tiene: () => false, alternar() {} };
+export const conGuardados = quienes => { favoritos = quienes; };
+export function ponerGuardar(boton, animal) {
+  boton.dataset.guardar = animal.id;
+  boton.ariaLabel = `Guardar a ${animal.nombre}`;
+  boton.setAttribute('aria-pressed', favoritos.tiene(animal.id));
+  boton.onclick = () => favoritos.alternar(animal);
+}
+// Un mismo animal puede estar en la lista y en la ficha: sus corazones cambian juntos.
+export function mostrarGuardados(cuantosHay) {
+  for (const b of document.querySelectorAll('[data-guardar]')) b.setAttribute('aria-pressed', favoritos.tiene(b.dataset.guardar));
+  const enlaceArriba = $('favoritos');
+  if (cuantosHay) enlaceArriba.dataset.hay = cuantosHay;
+  else delete enlaceArriba.dataset.hay;
+  enlaceArriba.ariaLabel = `Guardados: ${cuantosHay}`;
+}
+
 // Siempre textContent: los textos vienen de otro sitio y nunca deben tratarse como HTML.
 export function nodo(etiqueta, texto, clase) {
   const e = document.createElement(etiqueta);
@@ -88,9 +106,12 @@ export function retrato(animal) {
   return li;
 }
 
+const CORAZON = 'M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z';
+const LUGAR = 'M12 21s-7-5.800-7-11.200a7 7 0 0 1 14 0C19 15.200 12 21 12 21ZM9.500 9.800a2.500 2.500 0 1 0 5 0 2.500 2.500 0 1 0-5 0';
+
 export function tarjeta(animal) {
-  const li = nodo('li'), boton = botonNuevo('', 'tarjeta', () => abrir(animal, boton));
-  const marco = nodo('span', '', 'marco'), pie = nodo('span', '', 'pie'), datos = nodo('span', '', 'rasgos');
+  const li = nodo('li', '', 'animal'), boton = botonNuevo('', 'tarjeta', () => abrir(animal, boton));
+  const marco = nodo('span', '', 'marco'), pie = nodo('span', '', 'pie'), origen = nodo('span', '', 'origen');
   marco.append(foto(animal));
   // Asoma al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
   // El lector de pantalla la salta, para decir primero el nombre: el texto completo está en la ficha.
@@ -99,12 +120,19 @@ export function tarjeta(animal) {
   asoma.ariaHidden = 'true';
   marco.append(asoma);
   if (animal.antiguo) marco.append(nodo('span', `${tipoDeFecha(animal)}: ${mesDe(animal.publicado, 'short')}`, 'antiguo'));
-  const rasgos = [animal.edad?.texto, animal.sexo, animal.tamano].filter(Boolean);
-  datos.append(...(rasgos.length ? rasgos : ['Edad sin indicar']).map(r => nodo('span', mayus(r))));
-  pie.append(nodo('b', animal.nombre), datos,
-    nodo('span', [animal.fuente, animal.ciudad].filter(Boolean).join(', '), 'origen'));
+  const rasgos = [animal.edad?.texto, animal.sexo, animal.tamano].filter(Boolean).join(', ').toLowerCase();
+  origen.append(nodo('span', animal.fuente));
+  if (animal.ciudad) {
+    const ciudad = nodo('span', animal.ciudad, 'ciudad');
+    ciudad.prepend(icono(LUGAR));
+    origen.append(ciudad);
+  }
+  pie.append(nodo('b', animal.nombre), nodo('span', mayus(rasgos) || 'Edad sin indicar', 'datos'), origen);
   boton.append(marco, pie);
-  li.append(boton);
+  const corazon = botonNuevo('', 'guardar');
+  corazon.append(icono(CORAZON).firstChild);
+  ponerGuardar(corazon, animal);
+  li.append(boton, corazon);
   return li;
 }
 

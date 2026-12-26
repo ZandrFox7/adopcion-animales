@@ -26,6 +26,12 @@ typography:
 
 **Pie.** Cierra la página con el siguiente paso en grande: ver animales o, si la persona ya está en el listado, cómo adoptar. Por eso ninguna página termina con otro aviso igual. Sobre el borde se apoyan las mascotas del logo, que se mueven solo al pasar el cursor. Debajo van las secciones, búsquedas directas y quiénes publican, con la cantidad del día. En fondo negro el logo usa solo las letras (`letras.svg`), porque el gato es negro.
 
+**Crédito.** Zandro quiere que se note que la web fue creada por [toca.pe](https://toca.pe/): es el último bloque del pie en todas las páginas, una banda blanca de lado a lado con el nombre en grande y la flecha naranja. El botón de volver arriba se aparta para no taparla.
+
+**Animales.** Una sola barra: Todos, Perros y Gatos a la vista, y un botón por cada filtro. El botón muestra lo elegido en negro, con una × para quitarlo; sus opciones flotan sobre la lista, sin empujarla, y solo hay un filtro abierto a la vez. El resultado se dice en una frase ("12 perras pequeñas en Lima"). La lista carga por tandas de filas completas con "Ver más", se puede ordenar por edad o por nombre, y los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
+
+**Secciones que se abren.** Al abrir una se cierra la anterior y la página no se mueve: se reserva el alto de la respuesta más larga (`prepararDudas` en `sitio/js/vista/paginas.js`).
+
 **Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Las que pasan el filtro y aun así se ven mal (con un pedazo del fondo, una mano o una parte cortada) se anotan en `RECORTES_MALOS`, en `sitio/js/modelo.js`. En los encabezados salen solo retratos de cerca y de pelaje claro, porque dos de los fondos son negros. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
 
 **Formas.** Paneles de 28 px de radio, tarjetas de 20 px con la foto en su propio marco de 14 px, y botones de 12 px con la flecha en un cuadro naranja. Datos, filtros y menú, en forma de píldora. Sin bordes en las tarjetas; la única sombra fija es la del buscador de Inicio, que va montado sobre el panel naranja.
@@ -48,7 +54,7 @@ typography:
 
 - **Más de 1700 px:** crecen juntos el ancho útil (`--tope`), la letra y los botones. Por eso las medidas de los controles van en `rem`.
 - **Menos de 1180 px:** la cabecera deja de mostrar el buscador.
-- **Menos de 1080 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista.
+- **Menos de 960 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista.
 - **Menos de 860 px (tablet en vertical):** menú abajo, portada en columna con el titular a la izquierda y los botones a la derecha, buscador que se queda arriba al bajar y ficha como hoja centrada. Las secciones siguen en columnas.
 - **Menos de 700 px:** las secciones pasan a una columna y las fotos del listado a dos.
 - **Menos de 520 px (celular):** ficha a pantalla completa y especies con el número en un segundo renglón, para que quepan las cuatro.
