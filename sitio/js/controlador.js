@@ -112,7 +112,12 @@ const paginas = {
   },
 
   albergues: () => vista.mostrarAlbergues(modelo.porFuente()),
-  'como-adoptar': ({ guia }) => vista.mostrarPasos(guia),
+  'como-adoptar'({ guia, casa }) {
+    const [antes, ...otros] = modelo.algunos({}, 3, [guia, ...casa]);
+    vista.mostrarSiluetas(casa);
+    vista.mostrarPasos(guia, otros);
+    vista.mostrarFotoAntes(antes);
+  },
   ayudar({ ayuda }) {
     const [a, b, c, d, e, ...fotos] = modelo.algunos({}, 8, ayuda);
     vista.mostrarSiluetas(ayuda);
@@ -122,7 +127,7 @@ const paginas = {
 };
 
 // Las páginas con un animal en el encabezado, en el orden de "compania".
-const CON_COMPANIA = ['albergues', 'como-adoptar'];
+const CON_COMPANIA = ['albergues'];
 
 // Anota a los animales de los otros encabezados y trae sus fotos, para que ya estén al cambiar de página.
 function adelantar(compania) {
@@ -140,7 +145,7 @@ function adelantar(compania) {
 async function iniciar() {
   avance(1);
   vista.prepararDudas();
-  vista.prepararCopia();
+  vista.prepararMensaje();
   try {
     await modelo.cargar();
   } catch (e) {

@@ -126,24 +126,42 @@ export function mostrarAlbergues(fuentes) {
   }));
 }
 
-// Cómo adoptar: cada paso se ilustra con un animal del día. Es un dibujo de lo que se verá, no un botón.
-export function mostrarPasos(animal) {
-  const [ficha, salida, mensaje] = document.querySelectorAll('.muestrario');
-  const tarjeta = nodo('div', '', 'mini'), datos = nodo('p');
-  datos.append(nodo('b', animal.nombre), nodo('span', mayus([animal.edad?.texto, animal.sexo?.toLowerCase()].filter(Boolean).join(', '))));
-  tarjeta.append(foto(animal), datos);
-  ficha.append(tarjeta);
+// Cómo adoptar: cada paso se ilustra con animales del día. Es un dibujo de lo que se verá, no un botón.
+export function mostrarPasos(animal, otros) {
+  const [ficha, salida, charla] = document.querySelectorAll('.muestrario');
+  const mini = a => {
+    const tarjeta = nodo('div', '', 'mini'), datos = nodo('p');
+    datos.append(nodo('b', a.nombre), nodo('span', mayus(a.edad?.texto || a.sexo || a.fuente)));
+    tarjeta.append(foto(a), datos);
+    return tarjeta;
+  };
+  ficha.append(...[otros[0], animal, otros[1]].filter(Boolean).map(mini));
   const ventana = nodo('div', '', 'ventana'), boton = nodo('p', '', 'boton primario');
   boton.append(nodo('span', `Ver a ${animal.nombre} en ${animal.fuente}`), icono('M13 5h6v6M19 5l-9 9M17 14v5H5V7h5'));
   ventana.append(nodo('small', new URL(animal.url).host), boton);
   salida.append(ventana);
-  mensaje.append(nodo('p', `Hola, vi a ${animal.nombre}. ¿Sigue disponible?`, 'globo'), nodo('p', '', 'globo escribe'));
+  charla.append(nodo('p', `Hola, vi a ${animal.nombre}. ¿Sigue disponible?`, 'globo'), nodo('p', '', 'globo escribe'));
 }
 
-export function prepararCopia() {
-  $('copiar')?.addEventListener('click', e => copiar(
-    `${document.querySelector('.mensaje p').textContent}\n${[...document.querySelectorAll('.preguntar li')].map(li => `- ${li.textContent}`).join('\n')}`,
+export function mostrarFotoAntes(animal) {
+  if (animal) $('foto-antes').append(foto(animal, { grande: true }));
+}
+
+// El mensaje se arma con lo que se marca y se ve tal como se va a copiar.
+export function prepararMensaje() {
+  const form = $('armar');
+  if (!form) return;
+  const escribir = () => {
+    const datos = new FormData(form), nombre = datos.get('nombre').trim(), preguntas = datos.getAll('pregunta'), lista = nodo('ul', '', 'preguntar');
+    lista.append(...preguntas.map(p => nodo('li', p)));
+    $('mensaje').replaceChildren(nodo('p', `Hola${nombre ? `, vi a ${nombre} y` : ','} me interesa adoptar.${preguntas.length ? ' Quisiera saber:' : ''}`), ...(preguntas.length ? [lista] : []));
+  };
+  form.addEventListener('input', escribir);
+  form.addEventListener('submit', e => e.preventDefault());
+  $('copiar').addEventListener('click', e => copiar(
+    [$('mensaje').firstChild.textContent, ...[...document.querySelectorAll('#mensaje li')].map(li => `- ${li.textContent}`)].join('\n'),
     e.currentTarget));
+  escribir();
 }
 
 // Ayudar: animales del listado, cada uno con su botón para enviarlo por WhatsApp.

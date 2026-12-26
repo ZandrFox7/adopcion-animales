@@ -186,25 +186,18 @@ export class Animales {
     // Los hermanos de camada son casi iguales: a los lados van dos de distinto pelaje.
     const distinto = a => deCuerpo(a) && Math.abs(a.recorte.claridad - lado.recorte?.claridad) > 25;
     const portada = [lado, centro, tomar(distinto)].filter(Boolean);
-    // En Hoy tampoco van juntos dos hermanos casi iguales.
-    const variados = cantidad => {
-      const grupo = [];
-      while (grupo.length < cantidad && quedan.length) {
-        grupo.push(tomar(a => a.recorte && grupo.every(o => Math.abs(a.recorte.claridad - o.recorte?.claridad) > 12)));
-      }
-      return grupo;
-    };
     // compania: quienes acompañan los encabezados de las otras páginas. También claros.
-    const compania = [tomar(retrato), tomar(retrato)];
-    const deHoy = variados(5);
+    const compania = [tomar(retrato)];
     // guia: quien ilustra los pasos para adoptar.
     const guia = tomar(a => a.recorte && !a.recorte.cortado_abajo);
-    // ayuda: los tres de la portada de Ayudar, siempre con silueta y el de primer plano al centro.
+    // Los tres de la portada de Ayudar y los de Cómo adoptar: siempre con silueta y el de primer plano al centro.
     const angosto = a => a.recorte && a.recorte.proporcion < 0.8;
-    const medio = tomar(quedan.some(retrato) ? retrato : a => angosto(a) && a.recorte.cortado_abajo);
-    const alLado = () => tomar(quedan.some(deCuerpo) ? deCuerpo : angosto);
-    const ayuda = [alLado(), medio, alLado()].filter(a => a?.recorte);
-    return { portada, compania, hoy: deHoy, guia, ayuda };
+    const trio = () => {
+      const medio = tomar(quedan.some(retrato) ? retrato : a => angosto(a) && a.recorte.cortado_abajo);
+      const alLado = () => tomar(quedan.some(deCuerpo) ? deCuerpo : angosto);
+      return [alLado(), medio, alLado()].filter(a => a?.recorte);
+    };
+    return { portada, compania, guia, ayuda: trio(), casa: trio() };
   }
 
   // Algunos de un grupo para mostrar en Inicio: de albergues y sin repetir a los de la portada. Cambian cada día.

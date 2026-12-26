@@ -93,7 +93,7 @@ function esperar(elementos, tipo) {
 
 function alBajar() {
   esperar(todos('main h2, .invita h2').filter(h => !h.closest('.albergue, #resultados')), 'titulo');
-  esperar(todos('.sendero ol li, .formas>li, #fuentes li, .albergue, .pasos li, .mensaje, details, .tambien, .pareja .boton'), 'bloque');
+  esperar(todos('.sendero ol li, .formas>li, #fuentes li, .albergue, .pasos li, .mensaje, details, .tambien, .pensarlo li, .p-foto'), 'bloque');
 }
 
 // Las tarjetas entran escalonadas, también al filtrar o al pedir más.
