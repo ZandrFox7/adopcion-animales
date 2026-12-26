@@ -1,25 +1,25 @@
 ---
 name: Animales en adopción
 colors:
-  amarillo: "#ffc72c"
-  ciruela: "#2b1638"
+  cielo: "#8fcbf7"
+  carmin: "#c4123c"
+  noche: "#0a1c2e"
   fondo: "#ffffff"
-  suave: "#f4eff7"
-  tenue: "#66566f"
+  suave: "#e6f3fd"
+  tenue: "#4b6072"
 typography:
-  titulos: Gabarito
-  texto: Figtree
+  familia: Mona Sans
 ---
 # Diseño
 
-**Idea.** Una lámina escolar: fotos en cuadrícula con el nombre debajo, sobre un campo de color plano. Las fotos de los animales son lo principal y el resto se aparta.
+**Idea.** Un explorador a dos paneles. A la izquierda queda fija la ficha de un animal; a la derecha, el muro de fotos con sus filtros. Elegir otra foto cambia la ficha sin tapar la lista, así se pueden comparar animales. En pantallas de menos de 1024 px la ficha se abre a pantalla completa.
 
-**Color.** Amarillo en la portada, en la acción principal y para marcar lo elegido. Ciruela para el texto, los botones sobre amarillo y el cierre. El listado va sobre fondo blanco, o ciruela muy oscuro si el dispositivo usa modo oscuro. El amarillo nunca se usa como texto sobre blanco, porque no se lee.
+**Color.** Azul cielo para la ficha, porque hace resaltar los pelajes marrones, negros y naranjas. Carmín solo para la acción principal, la foto elegida y la sección "Cómo adoptar". Azul noche para el texto y las advertencias. El muro va sobre blanco, o azul noche en modo oscuro; la ficha no cambia de color.
 
-**Tipografía.** Gabarito en títulos y nombres de animales, Figtree en lo demás. Ambas se sirven desde `sitio/tipografia/`.
+**Tipografía.** Mona Sans, servida desde `sitio/tipografia/`. Ancha y muy pesada en títulos y nombres de animales; normal en lo demás.
 
-**Formas.** Fotos 4:5 con esquinas de 4 px, controles de 6 px y 48 px de alto. Sin tarjetas con borde ni sombras en el listado; la única sombra es la de la ficha.
+**Formas.** Las fotos conservan su proporción (entre 0,62 y 1,5) en filas de igual alto. Fotos con esquinas de 8 px, listas de filtros de 10 px, botones en forma de píldora. Sin tarjetas con borde ni sombras en el muro.
 
-**Movimiento.** Uno solo: la foto elegida crece hasta su ficha. Se desactiva si la persona pide menos movimiento.
+**Movimiento.** Uno solo: la foto elegida crece hasta la ficha. Se desactiva si la persona pide menos movimiento.
 
-**Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original. La portada no usa avisos de particulares (Wukta), porque algunas fotos son afiches con teléfonos. No se inventan cifras ni requisitos.
+**Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original. Lo que la fuente no publica se dice ("No indica"). Los avisos de más de seis meses van al final, con su mes sobre la foto. El animal que se muestra al entrar es siempre de un albergue, nunca de un aviso de particulares (Wukta), porque algunas fotos son afiches con teléfonos; por eso esas fotos se ven enteras en la ficha. No se inventan cifras ni requisitos.

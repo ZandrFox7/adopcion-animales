@@ -21,18 +21,25 @@ const direccion = {
 };
 
 function dibujar() {
-  vista.mostrarLista(modelo.filtrar(vista.filtros()), modelo.lista.length);
+  const filtros = vista.filtros(), animales = modelo.filtrar(filtros);
+  vista.mostrarLista(animales, modelo.lista.length, (campo, valor) => modelo.contar(filtros, campo, valor));
+  return animales;
 }
 
 function filtrar() {
-  dibujar();
+  const animales = dibujar();
   vista.volverAlInicio();
   direccion.guardarFiltros(vista.filtros());
+  // La ficha fija acompaña a la lista: si su animal ya no está entre los resultados, pasa al primero.
+  if (vista.enPanel() && animales.length && !vista.muestraUnoDe(animales)) {
+    vista.mostrarFicha(animales.find(a => !a.particular) || animales[0]);
+    history.replaceState(null, '', direccion.sinAnimal());
+  }
 }
 
 function abrir(animal, boton) {
   vista.mostrarFicha(animal, boton);
-  if (direccion.animal()) history.replaceState(history.state, '', direccion.conAnimal(animal));
+  if (vista.enPanel() || direccion.animal()) history.replaceState(history.state, '', direccion.conAnimal(animal));
   else history.pushState({ ficha: true }, '', direccion.conAnimal(animal));
 }
 
@@ -42,10 +49,21 @@ function cerrar() {
   else history.replaceState(null, '', direccion.sinAnimal());
 }
 
+// Sin un animal elegido, la ficha fija muestra al del día o al primero de la búsqueda.
+function mostrarPrimero() {
+  const animales = modelo.filtrar(vista.filtros()), delDia = modelo.delDia();
+  const animal = animales.includes(delDia) ? delDia : animales.find(a => !a.particular) || animales[0] || delDia;
+  vista.mostrarFicha(animal);
+}
+
 function seguirDireccion() {
   const animal = direccion.animal();
   if (animal) vista.mostrarFicha(animal);
+  else if (vista.enPanel()) {
+    if (!vista.fichaVisible()) mostrarPrimero(); // ir a otra sección no cambia de animal
+  }
   else vista.cerrarFicha();
+  vista.mostrarRetirado(!animal && location.hash.startsWith('#animal='));
 }
 
 async function iniciar(filtrosGuardados) {
@@ -59,22 +77,22 @@ async function iniciar(filtrosGuardados) {
   }
   const fuentes = modelo.fuentes();
   vista.mostrarFecha(modelo.actualizado, fuentes);
-  vista.mostrarFuentes(fuentes);
-  vista.mostrarCuentas(modelo.porEspecie());
+  vista.mostrarOpciones({ fuente: fuentes, ciudad: modelo.ciudades() });
   vista.ponerFiltros(filtrosGuardados || direccion.filtros());
   vista.alFiltrar(filtrar);
   vista.alElegir(abrir, cerrar);
-  vista.mostrarDestacados(modelo.destacados(5));
+  vista.mostrarResumen(modelo.lista.length, fuentes.length);
   dibujar();
   seguirDireccion();
   addEventListener('popstate', seguirDireccion);
+  vista.alCambiarDeModo(seguirDireccion);
 }
 
 // Solo en claude.ai: conserva los filtros al actualizarse la página y permite exportar la lista.
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => vista.filtros());
 addEventListener('claude:export', e => e.detail.setRows('#lista', modelo.lista.map(a => ({
-  Nombre: a.nombre, Especie: a.especie, Sexo: a.sexo || '', Tamaño: a.tamano || '', Fuente: a.fuente, Ficha: a.url,
+  Nombre: a.nombre, Especie: a.especie, Edad: a.edad?.texto || '', Sexo: a.sexo || '', Tamaño: a.tamano || '', Ciudad: a.ciudad || '', Fuente: a.fuente, Ficha: a.url,
 }))));
 
 if (hot?.ready) hot.ready(iniciar);

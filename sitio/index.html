@@ -4,74 +4,107 @@
 <meta charset="utf-8">
 <title>Animales en adopción</title>
 <meta name="description" content="Perros y gatos en adopción en Perú, reunidos de albergues y sitios de adopción.">
-<meta name="claude:search" content="Listado de perros y gatos en adopción en Perú, con foto, sexo, tamaño y enlace a la ficha original. Se busca por texto y se filtra por especie, sexo, tamaño y quién publica. Explica cómo adoptar e incluye formas de ayudar a los albergues. Diseño amarillo y ciruela con cuadrícula de fotos.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:search" content="Explorador de perros y gatos en adopción en Perú: a un lado, la ficha del animal elegido con foto grande, edad, tamaño, sexo y ciudad; al otro, un muro de fotos con filtros por especie, edad, tamaño, sexo, ciudad y quién publica. En el celular la ficha se abre a pantalla completa. Los avisos de más de seis meses van al final con su fecha. Explica cómo adoptar y cómo ayudar. Diseño azul cielo y carmín.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffc72c">
+<meta name="theme-color" content="#8fcbf7">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="preload" href="tipografia/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipografia/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 <a class="saltar" href="#animales">Ir a los animales</a>
-
-<header class="portada">
-  <div class="ancho cabecera">
-    <a class="marca" href="#inicio">Animales en adopción</a>
-    <nav aria-label="Secciones">
-      <a href="#animales">Animales</a>
-      <a href="#como-adoptar">Cómo adoptar</a>
-      <a href="#ayudar">Ayudar</a>
-    </nav>
-  </div>
-  <div class="ancho presentacion" id="inicio">
-    <div class="mensaje">
-      <h1>Adopta un perro o un gato en Perú</h1>
-      <p>Reunimos en un solo lugar a los animales que publican albergues y sitios de adopción. Elige uno y contacta a quien lo publica.</p>
-      <div class="accesos">
-        <button type="button" class="boton oscuro" data-especie="perro">Ver perros <span data-cuenta="perro"></span></button>
-        <button type="button" class="boton oscuro" data-especie="gato">Ver gatos <span data-cuenta="gato"></span></button>
-      </div>
-    </div>
-    <ul class="lamina" id="destacados" aria-label="Algunos de los animales en adopción"></ul>
-  </div>
-</header>
-
 <main>
-<section id="animales" class="ancho">
-  <div class="titular">
-    <h2>Encuentra a tu compañero</h2>
-    <fieldset class="especies" id="especies">
-      <legend class="oculto">Especie</legend>
-      <label><input type="radio" name="especie" value="" form="filtros" checked><span>Todos <small data-cuenta=""></small></span></label>
-      <label><input type="radio" name="especie" value="perro" form="filtros"><span>Perros <small data-cuenta="perro"></small></span></label>
-      <label><input type="radio" name="especie" value="gato" form="filtros"><span>Gatos <small data-cuenta="gato"></small></span></label>
-      <label id="sin-especie" hidden><input type="radio" name="especie" value="sin-dato" form="filtros"><span>Sin indicar <small data-cuenta="sin-dato"></small></span></label>
-    </fieldset>
-  </div>
+<div class="explorador" id="inicio">
+  <!-- En pantallas anchas la ficha queda fija al lado de las fotos; en el celular se abre encima. -->
+  <dialog id="ficha" aria-labelledby="d-nombre">
+    <div class="d-barra">
+      <button type="button" class="icono" id="anterior" aria-label="Animal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button type="button" class="icono" id="siguiente" aria-label="Animal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+      <button type="button" class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="d-foto"><img id="d-foto" alt=""><p id="d-sinfoto" hidden>Sin foto</p></div>
+    <div class="d-cabeza">
+      <h2 id="d-nombre" tabindex="-1" aria-live="polite"></h2>
+      <p id="d-origen"></p>
+    </div>
+    <dl id="d-claves"></dl>
+    <div class="d-texto">
+      <p id="d-aviso"></p>
+      <p id="d-texto"></p>
+      <a id="d-fotos" target="_blank" rel="noopener"></a>
+      <h3>Pregunta antes de decidir</h3>
+      <ul class="preguntas">
+        <li>¿Sigue disponible?</li>
+        <li>¿Qué requisitos piden para adoptar?</li>
+        <li>¿Cómo se lleva con niños y con otros animales?</li>
+      </ul>
+      <dl id="d-datos"></dl>
+    </div>
+    <div class="d-acciones">
+      <a class="boton primario" id="d-url" target="_blank" rel="noopener"></a>
+      <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">Compartir<span> por WhatsApp</span></a>
+    </div>
+  </dialog>
 
+  <div class="columna">
+    <header>
+      <div class="cabecera">
+        <a class="marca" href="#inicio"><img src="icono.svg" alt="" width="32" height="32">Animales en adopción</a>
+        <nav aria-label="Secciones">
+          <a href="#como-adoptar">Cómo adoptar</a>
+          <a href="#ayudar">Ayudar</a>
+        </nav>
+      </div>
+      <h1><span id="total">Perros y gatos</span> buscan casa en Perú</h1>
+      <p id="resumen">Los publican albergues y sitios de adopción. Elige uno y contacta a quien lo publica.</p>
+    </header>
+
+    <section id="animales" aria-labelledby="cuenta">
   <form id="filtros" role="search">
-    <label class="busqueda"><span class="oculto">Buscar por nombre o palabra</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input name="q" type="search" placeholder="Nombre o palabra" autocomplete="off"></label>
-    <button type="button" class="boton claro" id="abrir-filtros" aria-expanded="false" aria-controls="mas-filtros">Filtros <span id="activos"></span></button>
-    <div id="mas-filtros">
-      <label><span>Sexo</span><select name="sexo"><option value="">Todos</option><option>Hembra</option><option>Macho</option></select></label>
-      <label><span>Tamaño</span><select name="tamano"><option value="">Todos</option><option value="pequeño">Pequeño</option><option value="mediano">Mediano</option><option value="grande">Grande</option></select></label>
-      <label><span>Publicado por</span><select name="fuente"><option value="">Todos</option></select></label>
+    <div class="barra">
+      <fieldset class="especies">
+        <legend class="oculto">Especie</legend>
+        <label><input type="radio" name="especie" value="" checked><span>Todos <small data-cuenta=""></small></span></label>
+        <label><input type="radio" name="especie" value="perro"><span>Perros <small data-cuenta="perro"></small></span></label>
+        <label><input type="radio" name="especie" value="gato"><span>Gatos <small data-cuenta="gato"></small></span></label>
+        <label><input type="radio" name="especie" value="sin-dato"><span>Sin especie <small data-cuenta="sin-dato"></small></span></label>
+      </fieldset>
+      <button type="button" class="boton claro" id="abrir-filtros" popovertarget="mas-filtros">Filtros <span id="activos"></span></button>
+      <div id="mas-filtros" popover aria-label="Filtros">
+        <label><span>Edad</span><select name="edad"><option value="">Todas</option><option value="menos-1">Menos de 1 año</option><option value="1-7">De 1 a 7 años</option><option value="8-mas">8 años o más</option><option value="sin-dato">Sin indicar</option></select></label>
+        <label><span>Tamaño</span><select name="tamano"><option value="">Todos</option><option value="pequeño">Pequeño</option><option value="mediano">Mediano</option><option value="grande">Grande</option></select></label>
+        <label><span>Sexo</span><select name="sexo"><option value="">Todos</option><option value="Hembra">Hembra</option><option value="Macho">Macho</option></select></label>
+        <label><span>Ciudad</span><select name="ciudad"><option value="">Todas</option><option value="sin-dato">Sin indicar</option></select></label>
+        <label><span>Publicado por</span><select name="fuente"><option value="">Todos</option></select></label>
+        <button type="button" class="boton primario" id="ver-panel" popovertarget="mas-filtros" popovertargetaction="hide">Ver animales</button>
+      </div>
+      <label class="busqueda"><span class="oculto">Buscar por nombre o palabra</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input name="q" type="search" placeholder="Nombre o palabra" autocomplete="off"></label>
     </div>
   </form>
 
-  <div class="estado"><p id="cuenta" role="status" tabindex="-1">Cargando animales…</p>
-    <button type="button" class="enlace" id="limpiar" hidden>Quitar filtros</button></div>
-  <ul id="lista" class="cuadricula" aria-busy="true"></ul>
-  <div id="vacio" class="aviso" hidden></div>
-  <button type="button" class="boton claro mas" id="mas" hidden></button>
-</section>
+      <div id="resultados">
+        <p id="retirado" role="status" hidden>El animal de ese enlace ya no está publicado. Puede que haya encontrado hogar. Aquí tienes a los demás.</p>
+        <div class="estado">
+          <h2 id="cuenta" role="status" tabindex="-1">Cargando animales…</h2>
+          <button type="button" class="enlace" id="limpiar" hidden>Quitar filtros</button>
+          <div id="sin-datos"></div>
+        </div>
+        <ul id="lista" class="muro" aria-busy="true"></ul>
+        <div id="vacio" hidden></div>
+        <button type="button" class="boton claro" id="mas" hidden></button>
+      </div>
+    </section>
+  </div>
+</div>
 
 <section id="como-adoptar">
   <div class="ancho">
-    <h2>Cómo adoptar</h2>
+    <h2>De verlo aquí a llevarlo a casa</h2>
+    <!-- La correa une los tres pasos. -->
+    <svg class="correa" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 96C80 96 120 28 210 28s90 100 190 100S560 28 640 28s110 96 210 96 120-84 210-84 110 40 200 40" vector-effect="non-scaling-stroke"/></svg>
     <ol class="pasos">
       <li><h3>Elige y lee su ficha</h3><p>Mira su tamaño, su edad y su carácter, y piensa si encajan con tu casa y tu rutina.</p></li>
       <li><h3>Entra a la publicación original</h3><p>Cada ficha te lleva al sitio de quien publicó al animal. La adopción se coordina allí, no en esta página.</p></li>
@@ -79,9 +112,7 @@
     </ol>
   </div>
 </section>
-</main>
 
-<div class="cierre">
 <section id="ayudar" class="ancho">
   <div><h2>¿No puedes adoptar? También puedes ayudar</h2>
   <p>Apadrinar, donar o dar tu tiempo también ayuda a quienes los cuidan.</p></div>
@@ -94,33 +125,13 @@
     <li><h3>Municipalidad de Surco</h3><p><a href="https://www.munisurco.gob.pe/patitasfelices/" target="_blank" rel="noopener">Más animales en adopción en Patitas Felices</a></p></li>
   </ul>
 </section>
-<footer class="ancho">
-  <p id="fecha"></p>
-  <p>Las fotos y los textos pertenecen a quienes los publican.</p>
-</footer>
-</div>
-
-<dialog id="ficha" aria-labelledby="d-nombre">
-  <div class="d-foto"><img id="d-foto" alt=""><p id="d-sinfoto" hidden>Sin foto</p></div>
-  <div class="d-info">
-    <div class="d-barra">
-      <button type="button" class="icono" id="anterior" aria-label="Animal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
-      <button type="button" class="icono" id="siguiente" aria-label="Animal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
-      <button type="button" class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </div>
-    <div class="d-texto">
-      <h2 id="d-nombre" tabindex="-1"></h2>
-      <p id="d-rasgos"></p>
-      <p id="d-aviso" class="d-aviso" hidden></p>
-      <p id="d-texto"></p>
-      <dl id="d-datos"></dl>
-    </div>
-    <div class="d-acciones">
-      <a class="boton primario" id="d-url" target="_blank" rel="noopener"></a>
-      <a class="boton claro" id="d-compartir" target="_blank" rel="noopener">Compartir por WhatsApp</a>
-    </div>
+</main>
+<footer>
+  <div class="ancho">
+    <p id="fecha"></p>
+    <p>Las fotos y los textos pertenecen a quienes los publican.</p>
   </div>
-</dialog>
+</footer>
 <script type="module" src="js/controlador.js"></script>
 </body>
 </html>
