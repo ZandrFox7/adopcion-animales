@@ -69,8 +69,10 @@ export function mostrarEntradas(datos) {
 const deFuente = fuente => `animales.html?${new URLSearchParams({ fuente })}`;
 
 export function mostrarFuentes(fuentes) {
+  const mayor = Math.max(...fuentes.map(f => f.cuantos));
   $('fuentes').replaceChildren(...fuentes.map(({ fuente, cuantos: n }) => {
     const li = nodo('li'), a = enlace(fuente, '', deFuente(fuente));
+    a.style.setProperty('--parte', n / mayor); // el largo de su barra
     a.append(nodo('small', cuantos(n)));
     li.append(a);
     return li;
