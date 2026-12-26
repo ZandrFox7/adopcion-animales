@@ -79,21 +79,20 @@
   const enlaces = lista => lista.map(([url, nombre]) => `<li><a href="${url}">${nombre}</a></li>`).join('');
   const PIE = `<footer>
   <div class="ancho">
-    <div class="invita"><h2>${pregunta}</h2>
-      <a class="boton" href="${siguiente}"><span>${texto}</span><i>${svg('M5 12h14m-6-6 6 6-6 6')}</i></a></div>
+    <div class="invita"><a href="./"><img src="logo.svg" alt="Animales en adopción, ir al inicio" width="215" height="54" loading="lazy"></a>
+      <h2>${pregunta}</h2>
+      <a class="boton primario" href="${siguiente}"><span>${texto}</span><i>${svg('M5 12h14m-6-6 6 6-6 6')}</i></a></div>
     <div class="indice">
-      <div class="firma"><a href="./" aria-label="Animales en adopción, ir al inicio"><img src="icono.svg" alt="" width="53" height="51" loading="lazy"><b>Animales <span>en adopción</span></b></a>
-        <p>Un solo lugar para conocer a los perros y gatos que buscan casa en el Perú.</p></div>
       <div><h3>Secciones</h3><ul>${enlaces(SECCIONES.map(([, url, nombre]) => [url, nombre]))}</ul></div>
       <div><h3>Buscar</h3><ul>${enlaces([['animales.html?especie=perro', 'Perros'], ['animales.html?especie=gato', 'Gatos'],
         ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más'], ['animales.html?guardados=si', 'Mis guardados']])}</ul></div>
       <div class="publican"><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
     </div>
-    <div class="base">
+  </div>
+  <div class="base"><div class="ancho">
       <a class="autor" href="https://toca.pe/" target="_blank" rel="noopener"><span>Web creada por</span><b>toca.pe</b><i>${svg('M8 16 17 7M9.500 7H17v7.500')}</i></a>
       <div class="creditos"><p id="fecha">Se actualiza cada día.</p><p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
-    </div>
-  </div>
+  </div></div>
 </footer>
 <button type="button" id="subir" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>`;
 
