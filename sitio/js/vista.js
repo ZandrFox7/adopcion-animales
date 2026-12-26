@@ -113,7 +113,10 @@ function tarjeta(animal) {
   const marco = nodo('span', '', 'marco'), pie = nodo('span', '', 'pie');
   marco.append(foto(animal));
   // Asoma al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
-  marco.append(nodo('span', extracto(animal.descripcion || 'Sin descripción publicada.', 130), 'asoma'));
+  // El lector de pantalla la salta, para decir primero el nombre: el texto completo está en la ficha.
+  const asoma = nodo('span', extracto(animal.descripcion || 'Sin descripción publicada.', 130), 'asoma');
+  asoma.ariaHidden = 'true';
+  marco.append(asoma);
   if (animal.antiguo) marco.append(nodo('span', antiguedad(animal), 'antiguo'));
   pie.append(nodo('b', animal.nombre), nodo('span', rasgos(animal) || 'Edad sin indicar'),
     nodo('span', [animal.fuente, animal.ciudad].filter(Boolean).join(', '), 'origen'), flecha());
@@ -177,7 +180,9 @@ function llenarFicha(animal, parecidos) {
   $('d-aviso').textContent = animal.antiguo ? `${antiguedad(animal)}. Tiene más de seis meses: quizá ya encontró hogar.` : '';
   $('d-claves').replaceChildren(...CLAVES.filter(([, dato]) => dato(animal)).map(([titulo, dato, dibujo]) => {
     const fila = nodo('div');
-    fila.append(icono(dibujo(animal)), nodo('dt', titulo), nodo('dd', dato(animal)));
+    const termino = nodo('dt', titulo);
+    termino.prepend(icono(dibujo(animal)));
+    fila.append(termino, nodo('dd', dato(animal)));
     return fila;
   }));
   const faltan = CLAVES.filter(([, dato]) => !dato(animal)).map(([titulo]) => titulo.toLowerCase());
@@ -323,6 +328,10 @@ export const vista = {
     if (falta < -1) scrollBy({ top: falta, behavior: 'instant' });
   },
 
+  irAResultados() {
+    $('resultados').scrollIntoView({ behavior: 'instant' });
+  },
+
   // alAbrir(animal, boton) se llama al elegir un animal; alCerrar(), al salir de su ficha.
   alElegir(abrir, cerrar) {
     alAbrir = abrir;
@@ -438,6 +447,7 @@ export const vista = {
     }
     $('activos').textContent = activos.filter(c => c !== 'q').length || '';
     $('cuenta').textContent = activos.length ? `${n} de ${cuantos(total)}` : `${cuantos(total)} buscan casa`;
+    $('cuenta-voz').textContent = $('cuenta').textContent; // el título no puede ser a la vez aviso para lectores de pantalla
     $('limpiar').hidden = !activos.length;
     $('ver-panel').textContent = n ? `Ver ${cuantos(n)}` : 'Ningún animal coincide';
     // Cada filtro puesto se puede quitar por separado.
