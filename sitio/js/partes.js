@@ -82,7 +82,8 @@
         ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más']])}</ul></div>
       <div><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
     </div>
-    <div class="creditos"><p id="fecha">Se actualiza cada día.</p><p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
+    <div class="creditos"><p id="fecha">Se actualiza cada día.</p><p>Las fotos y los textos pertenecen a quienes los publican.</p>
+      <p class="autor">Web creada por <a href="https://toca.pe/" target="_blank" rel="noopener">toca.pe</a></p></div>
   </div>
 </footer>
 <button type="button" id="subir" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>`;
