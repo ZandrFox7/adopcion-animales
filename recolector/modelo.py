@@ -108,7 +108,7 @@ class Repositorio:
                     with open(os.path.join(carpeta, nombre), "wb") as f:
                         f.write(contenido)
                     usadas.add(nombre)
-            usadas |= {chica, grande} & (antes | usadas)
+            usadas |= {chica, grande} & (antes | usadas) | {f"{clave}-r.webp"} & antes
             animal["foto"] = f"fotos/{chica}"
             animal["foto_grande"] = f"fotos/{grande}" if grande in usadas else None
             with Image.open(os.path.join(carpeta, chica)) as foto:
@@ -116,3 +116,31 @@ class Repositorio:
         for nombre in antes - usadas:
             os.remove(os.path.join(carpeta, nombre))
         return sorted(usadas - antes), sorted(antes - usadas)
+
+    def guardar_recortes(self, animales, anteriores, recortador, maximo):
+        """Recorta la silueta de animales de albergues para la portada, unos pocos por vez.
+
+        animal["recorte"] queda en None si aún no se intentó y en False si no salió limpio.
+        """
+        intentos = 0
+        for animal in animales:
+            previo = anteriores.get(animal["id"], {})
+            animal["recorte"] = previo.get("recorte") if previo.get("foto") == animal["foto"] else None
+            if animal["recorte"] and not os.path.exists(os.path.join(self.carpeta, animal["recorte"]["foto"])):
+                animal["recorte"] = None
+        # En Wukta publican particulares: sus animales no van en la portada.
+        aptos = [a for a in animales if a["foto_grande"] and a["especie"] and a["descripcion"]
+                 and a["fuente"] != "Wukta" and a["recorte"] is None]
+        aptos.sort(key=lambda a: a["fuente"] != "Voz Animal")  # sus fotos de estudio dan los mejores recortes
+        for animal in aptos[:maximo if recortador else 0]:
+            intentos += 1
+            resultado = recortador.recortar(os.path.join(self.carpeta, animal["foto_grande"]))
+            if not resultado:
+                animal["recorte"] = False
+                continue
+            contenido, medidas = resultado
+            nombre = animal["foto"].replace(".jpg", "-r.webp")
+            with open(os.path.join(self.carpeta, nombre), "wb") as f:
+                f.write(contenido)
+            animal["recorte"] = {"foto": nombre, **medidas}
+        return intentos

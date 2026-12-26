@@ -1,25 +1,29 @@
 ---
 name: Animales en adopción
 colors:
-  cielo: "#8fcbf7"
-  carmin: "#c4123c"
-  noche: "#0a1c2e"
-  fondo: "#ffffff"
-  suave: "#e6f3fd"
-  tenue: "#4b6072"
+  papel: "#f1f1ef"
+  blanco: "#ffffff"
+  negro: "#111111"
+  naranja: "#ff5714"
+  acento: "#e04300"
+  tenue: "#5d5b58"
 typography:
-  familia: Mona Sans
+  familia: Archivo
 ---
 # Diseño
 
-**Idea.** Un explorador a dos paneles. A la izquierda queda fija la ficha de un animal; a la derecha, el muro de fotos con sus filtros. Elegir otra foto cambia la ficha sin tapar la lista, así se pueden comparar animales. En pantallas de menos de 1024 px la ficha se abre a pantalla completa.
+**Idea.** Los animales son los protagonistas: salen de su foto, recortados, y se asoman por encima de tarjetas, círculos y letras enormes. La dirección viene de cuatro referencias elegidas por zandro (PawNest, Pawtify, HAUS y MindWell); se toma su lenguaje, no sus marcas, textos ni fotos.
 
-**Color.** Azul cielo para la ficha, porque hace resaltar los pelajes marrones, negros y naranjas. Carmín solo para la acción principal, la foto elegida y la sección "Cómo adoptar". Azul noche para el texto y las advertencias. El muro va sobre blanco, o azul noche en modo oscuro; la ficha no cambia de color.
+**Color.** Fondo gris muy claro, bloques blancos y negros que se alternan, y un solo color: naranja. Sobre el naranja va siempre letra negra (blanca solo en titulares grandes). Para letras naranjas sobre fondo claro se usa `--acento`, más oscuro, porque el naranja puro no se lee bien.
 
-**Tipografía.** Mona Sans, servida desde `sitio/tipografia/`. Ancha y muy pesada en títulos y nombres de animales; normal en lo demás.
+**Tipografía.** Archivo, servida desde `sitio/tipografia/`. Titulares en mayúsculas y muy gruesos, con una parte en cursiva naranja (`<em>`). Texto normal en lo demás. La palabra ADÓPTAME usa la versión estrecha.
 
-**Formas.** Las fotos conservan su proporción (entre 0,62 y 1,5) en filas de igual alto. Fotos con esquinas de 8 px, listas de filtros de 10 px, botones en forma de píldora. Sin tarjetas con borde ni sombras en el muro.
+**Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
 
-**Movimiento.** La foto elegida crece hasta la ficha. Al pasar el cursor, la foto se acerca, las demás se atenúan y asoman su tamaño, su ciudad y quién la publica; botones y filas de ayuda se llenan de color. En pantallas táctiles no hay efectos de cursor y no se pierde nada, porque todo está en la ficha. El movimiento se desactiva si la persona pide menos movimiento.
+**Formas.** Tarjetas de 18 a 22 px de radio; botones negros de 12 px con la flecha en un cuadro naranja; filtros y menú en forma de píldora. Sin sombras ni bordes en las tarjetas.
 
-**Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original. Lo que la fuente no publica se dice ("No indica"). Los avisos de más de seis meses van al final, con su mes sobre la foto. El animal que se muestra al entrar es siempre de un albergue, nunca de un aviso de particulares (Wukta), porque algunas fotos son afiches con teléfonos; por eso esas fotos se ven enteras en la ficha. No se inventan cifras ni requisitos.
+**Movimiento.** Al entrar suben la palabra, el círculo y los animales, que luego siguen un poco al cursor. Al bajar, las secciones aparecen y la frase de la banda negra cruza la pantalla. Al pasar el cursor, el animal crece, la flecha gira, las fotos en gris toman color y asoma la descripción. La foto elegida crece hasta la ficha. En pantallas táctiles no se pierde nada, y todo se desactiva si la persona pide menos movimiento.
+
+**Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original. Lo que la fuente no publica se dice ("No indica"). Los avisos de más de seis meses van al final, con su mes sobre la foto. Las cifras se cuentan en los datos del día; no se inventan cifras, testimonios ni requisitos.
+
+**Tamaños.** Menos de 1080 px: menú y filtros en paneles. Menos de 860 px: portada en columna y ficha a pantalla completa. Menos de 640 px: dos columnas de fotos y sin flechas en el carrusel, que se desliza con el dedo.

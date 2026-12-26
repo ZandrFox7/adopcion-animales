@@ -91,10 +91,42 @@ export class Animales {
     return this.lista.find(a => a.id === id);
   }
 
-  // El primero que se muestra en grande cambia cada día y es siempre de un albergue.
-  delDia(dia = Math.floor(Date.now() / 864e5)) {
-    const aptos = this.lista.filter(a => a.foto && a.descripcion && a.edad && !a.particular && !a.antiguo);
-    return aptos[dia % aptos.length] || this.lista[0];
+  // Animales que se ven fuera del listado: cambian cada día y son solo de albergues.
+  // Van primero los que tienen la silueta recortada; si faltan, se completa con fotos.
+  destacados(dia = Math.floor(Date.now() / 864e5)) {
+    const girar = lista => lista.map((_, i) => lista[(dia * 3 + i) % lista.length]);
+    const aptos = this.lista.filter(a => a.foto && a.especie && a.edad && a.descripcion.length > 60 && !a.particular && !a.antiguo);
+    let quedan = [...girar(aptos.filter(a => a.recorte)), ...girar(aptos.filter(a => !a.recorte))];
+    const tomar = (sirve = () => true) => {
+      const animal = quedan.find(sirve) || quedan[0];
+      quedan = quedan.filter(a => a !== animal);
+      return animal;
+    };
+    // Delante de las letras negras se ven mejor los de pelaje claro; al centro, uno en primer plano.
+    const claro = a => a.recorte?.claridad > 95;
+    const centro = tomar(a => claro(a) && a.recorte.cortado_abajo && a.recorte.proporcion < 0.8);
+    const deCuerpo = a => claro(a) && !a.recorte.cortado_abajo && a.recorte.proporcion < 0.7;
+    const lado = tomar(deCuerpo);
+    // Los hermanos de camada son casi iguales: a los lados van dos de distinto pelaje.
+    const distinto = a => deCuerpo(a) && Math.abs(a.recorte.claridad - lado.recorte?.claridad) > 25;
+    const portada = [lado, centro, tomar(distinto)].filter(Boolean);
+    const cerca = a => a.recorte?.cortado_abajo;
+    const medallon = tomar(cerca), aliado = tomar(cerca), invitado = tomar(cerca);
+    return { portada, medallon, aliado, invitado, carrusel: quedan.slice(0, 9) };
+  }
+
+  // Quién ilustra una entrada al buscador: de un albergue y que no salga ya más arriba.
+  representante(filtro, usados) {
+    const aptos = this.filtrar(filtro).filter(a => a.foto && a.especie && !a.particular && !a.antiguo && !usados.includes(a));
+    return aptos[Math.floor(aptos.length / 2)];
+  }
+
+  // De la misma especie y etapa; si no hay, solo de la misma especie.
+  parecidos(animal, cantidad = 4) {
+    const otros = this.lista.filter(a => a !== animal && a.foto && !a.antiguo && !a.particular && a.especie === animal.especie);
+    const cerca = otros.filter(a => a.grupoEdad === animal.grupoEdad), grupo = cerca.length >= 2 ? cerca : otros;
+    const desde = grupo.length ? this.lista.indexOf(animal) % grupo.length : 0;
+    return [...grupo.slice(desde), ...grupo.slice(0, desde)].slice(0, cantidad);
   }
 
   filtrar({ q = '', especie = '', edad = '', sexo = '', tamano = '', ciudad = '', fuente = '' }) {

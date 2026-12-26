@@ -1,16 +1,28 @@
 // Vista: dibuja la página y avisa de lo que hace la persona. No sabe de dónde salen los datos.
 const $ = id => document.getElementById(id);
-const FILTROS = ['q', 'especie', 'edad', 'sexo', 'tamano', 'ciudad', 'fuente'];
-const EN_PANEL = ['edad', 'tamano', 'sexo', 'ciudad', 'fuente'];
-const NOMBRES = { q: 'la búsqueda', especie: 'la especie', edad: 'la edad', sexo: 'el sexo', tamano: 'el tamaño', ciudad: 'la ciudad', fuente: 'quién publica' };
-const POR_TANDA = 40;
+const FILTROS = ['q', 'especie', 'edad', 'tamano', 'sexo', 'ciudad', 'fuente'];
+const GRUPOS = {
+  especie: { titulo: 'Especie', opciones: { '': 'Todas', perro: 'Perros', gato: 'Gatos', 'sin-dato': 'Sin indicar' } },
+  edad: { titulo: 'Edad', opciones: { '': 'Todas', 'menos-1': 'Menos de 1 año', '1-7': 'De 1 a 7 años', '8-mas': '8 años o más', 'sin-dato': 'Sin indicar' } },
+  tamano: { titulo: 'Tamaño', opciones: { '': 'Todos', pequeño: 'Pequeño', mediano: 'Mediano', grande: 'Grande' } },
+  sexo: { titulo: 'Sexo', opciones: { '': 'Todos', Hembra: 'Hembra', Macho: 'Macho' } },
+  ciudad: { titulo: 'Ciudad', opciones: { '': 'Todas' } },
+  fuente: { titulo: 'Publicado por', opciones: { '': 'Todos' } },
+};
+// Entradas al buscador: el filtro que ponen, sus textos y el dibujo de su icono.
+const ETAPAS = [
+  [{ edad: 'menos-1' }, 'Menos de 1 año', 'Con todo por aprender a tu lado', 'M12 20v-9M12 13c0-4-3-6-7-6 0 4 3 6 7 6ZM12 11c0-4 3-6 7-6 0 4-3 6-7 6Z'],
+  [{ edad: '1-7' }, 'De 1 a 7 años', 'Con su carácter ya formado', 'M13 3 5 14h6l-1 7 8-11h-6z'],
+  [{ edad: '8-mas' }, '8 años o más', 'Para compartir días tranquilos', 'M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z'],
+  [{ especie: 'gato' }, 'Gatos', 'También esperan a alguien', 'M5 4v9a7 7 0 0 0 14 0V4l-4 3H9zM9.500 12v.5M14.500 12v.5M12 15.500v.5'],
+];
+const POR_TANDA = 30;
 const CAMPOS = {
   peso: 'Peso', nacimiento: 'Nacimiento', actividad: 'Actividad', salud: 'Salud', vacunas: 'Vacunas',
   esterilizacion: 'Esterilización', personalidad: 'Personalidad', compatibilidad: 'Compatibilidad',
   llegada_albergue: 'Llegó al albergue', fuente: 'Publicado por',
 };
-const form = $('filtros'), ficha = $('ficha');
-const enPanel = matchMedia('(min-width: 1024px)'); // la ficha va fija al lado de las fotos
+const form = $('filtros'), ficha = $('ficha'), carrusel = $('carrusel');
 const mayus = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 const cuantos = n => `${n} ${n === 1 ? 'animal' : 'animales'}`;
 
@@ -24,31 +36,77 @@ function nodo(etiqueta, texto, clase) {
   return e;
 }
 
-function tarjeta(animal) {
-  const li = nodo('li'), boton = nodo('button'), marco = nodo('span', '', 'marco');
-  // Cada foto conserva su forma, dentro de un límite para que ninguna domine la fila.
-  li.style.setProperty('--p', Math.min(1.5, Math.max(0.62, animal.proporcion || 0.75)));
-  boton.type = 'button';
-  boton.dataset.id = animal.id;
-  if (animal.foto) {
-    const img = nodo('img');
-    img.loading = 'lazy';
-    img.alt = '';
-    img.src = animal.foto;
-    marco.append(img);
-  } else {
-    marco.append(nodo('span', 'Sin foto', 'sinfoto'));
+function botonNuevo(texto, clase, accion) {
+  const b = nodo('button', texto, clase);
+  b.type = 'button';
+  if (accion) b.addEventListener('click', accion);
+  return b;
+}
+
+function foto(animal, { grande = false, pronto = false } = {}) {
+  if (!animal.foto) return nodo('span', 'Sin foto', 'sinfoto');
+  const img = nodo('img');
+  if (!pronto) img.loading = 'lazy';
+  img.alt = '';
+  img.src = grande && animal.foto_grande || animal.foto;
+  return img;
+}
+
+function icono(dibujo) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), path = document.createElementNS(svg.namespaceURI, 'path');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  path.setAttribute('d', dibujo);
+  svg.append(path);
+  const caja = nodo('i');
+  caja.append(svg);
+  return caja;
+}
+const flecha = () => icono('M5 12h14m-6-6 6 6-6 6');
+
+// El animal sin fondo. Si no hay recorte, su foto completa: la página nunca depende de ellos.
+function silueta(animal, pronto = false) {
+  if (!animal.recorte) {
+    const img = foto(animal, { grande: true, pronto });
+    img.classList.add('sin-recorte');
+    return img;
   }
+  const img = nodo('img', '', 'silueta');
+  if (!pronto) img.loading = 'lazy';
+  img.alt = '';
+  img.src = animal.recorte.foto;
+  return img;
+}
+
+const rasgos = a => mayus([a.edad?.texto, a.sexo?.toLowerCase(), a.tamano?.toLowerCase()].filter(Boolean).join(', '));
+
+// Las primeras frases de su descripción, sin cortar palabras.
+function extracto(texto, largo) {
+  const limpio = texto.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/([^\s.,;:!?…])\s*\n+/g, '$1. ').replace(/\s+/g, ' ').trim();
+  if (limpio.length <= largo) return limpio;
+  const corte = limpio.slice(0, largo), frase = Math.max(corte.lastIndexOf('. '), corte.lastIndexOf('! '), corte.lastIndexOf('? '));
+  return frase > largo * 0.4 ? corte.slice(0, frase + 1) : `${corte.slice(0, corte.lastIndexOf(' ')).replace(/[\s.,;:]+$/, '')}…`;
+}
+
+function retrato(animal) {
+  const li = nodo('li'), boton = botonNuevo('', '', () => alAbrir(animal, boton));
+  const marco = nodo('span', '', 'marco');
+  marco.append(foto(animal, { pronto: true }));
+  boton.append(marco, nodo('b', animal.nombre));
+  li.append(boton);
+  return li;
+}
+
+function tarjeta(animal) {
+  const li = nodo('li'), boton = botonNuevo('', 'tarjeta', () => alAbrir(animal, boton));
+  boton.dataset.id = animal.id;
+  const marco = nodo('span', '', 'marco'), pie = nodo('span', '', 'pie');
+  marco.append(foto(animal));
+  // Asoma al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
+  marco.append(nodo('span', extracto(animal.descripcion || 'Sin descripción publicada.', 130), 'asoma'));
   if (animal.antiguo) marco.append(nodo('span', antiguedad(animal), 'antiguo'));
-  // Asoma sobre la foto al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
-  const asoma = nodo('span', '', 'asoma');
-  asoma.append(nodo('span', [animal.tamano, animal.ciudad].filter(Boolean).join(', ') || 'Tamaño y ciudad sin indicar'),
-    nodo('span', animal.fuente));
-  marco.append(asoma);
-  const rasgos = [animal.edad?.texto, animal.sexo?.toLowerCase()].filter(Boolean).join(', ');
-  boton.append(marco, nodo('b', animal.nombre), nodo('span', mayus(rasgos) || 'Edad sin indicar', 'rasgos'));
-  if (animal === abierto && enPanel.matches) boton.setAttribute('aria-current', 'true');
-  boton.addEventListener('click', () => alAbrir(animal, boton));
+  pie.append(nodo('b', animal.nombre), nodo('span', rasgos(animal) || 'Edad sin indicar'),
+    nodo('span', [animal.fuente, animal.ciudad].filter(Boolean).join(', '), 'origen'), flecha());
+  boton.append(marco, pie);
   li.append(boton);
   return li;
 }
@@ -75,12 +133,8 @@ function separador() {
 }
 
 function agregarTanda() {
-  const nodos = visibles.slice(mostrados, mostrados + POR_TANDA).flatMap((a, i) => {
-    if (mostrados + i !== primeroAntiguo) return tarjeta(a);
-    const relleno = nodo('li', '', 'relleno'); // evita que la fila anterior se estire
-    relleno.ariaHidden = 'true';
-    return [relleno, separador(), tarjeta(a)];
-  });
+  const nodos = visibles.slice(mostrados, mostrados + POR_TANDA)
+    .flatMap((a, i) => mostrados + i === primeroAntiguo ? [separador(), tarjeta(a)] : tarjeta(a));
   $('lista').append(...nodos);
   mostrados = Math.min(mostrados + POR_TANDA, visibles.length);
   const faltan = visibles.length - mostrados;
@@ -89,9 +143,7 @@ function agregarTanda() {
   return nodos.find(n => n.querySelector('button'));
 }
 
-const botonDe = animal => $('lista').querySelector(`button[data-id="${CSS.escape(animal.id)}"]`);
-
-function llenarFicha(animal) {
+function llenarFicha(animal, parecidos) {
   abierto = animal;
   $('d-nombre').textContent = animal.nombre;
   $('d-origen').textContent = `${mayus(animal.especie) || 'Especie sin indicar'}, publicado por ${animal.fuente}`;
@@ -117,19 +169,19 @@ function llenarFicha(animal) {
     }));
   $('d-aviso').textContent = avisoDeFecha(animal);
   $('d-aviso').classList.toggle('alerta', animal.antiguo);
-  $('d-url').textContent = `${animal.particular ? 'Ver aviso' : 'Adoptar'} en ${animal.fuente}`;
+  $('d-url').firstElementChild.textContent = `${animal.particular ? 'Ver aviso' : 'Adoptar'} en ${animal.fuente}`;
   const original = animal.url.startsWith('https://') ? animal.url : '#', otras = (animal.fotos?.length || 0) - 1;
   $('d-url').href = $('d-fotos').href = original;
   $('d-fotos').hidden = otras < 1;
   $('d-fotos').textContent = `${otras} ${otras === 1 ? 'foto' : 'fotos'} más en ${animal.fuente}`;
   $('d-compartir').href = 'https://wa.me/?text=' +
     encodeURIComponent(`${animal.nombre} busca un hogar. Mira su ficha: ${animal.url}`);
+  $('d-otros').hidden = !parecidos.length;
+  $('parecidos').replaceChildren(...parecidos.map(retrato));
   const i = visibles.indexOf(animal);
   $('anterior').disabled = i <= 0;
   $('siguiente').disabled = i < 0 || i >= visibles.length - 1;
-  ficha.scrollTop = ficha.querySelector('.d-texto').scrollTop = 0;
-  $('lista').querySelector('[aria-current]')?.removeAttribute('aria-current');
-  if (enPanel.matches) botonDe(animal)?.setAttribute('aria-current', 'true');
+  ficha.scrollTop = ficha.querySelector('.d-info').scrollTop = 0;
 }
 
 // La foto elegida crece hasta la ficha, en los navegadores que lo permiten.
@@ -150,9 +202,12 @@ function conTransicion(imagen, cambio) {
 
 function vecino(paso) {
   const siguiente = visibles[visibles.indexOf(abierto) + paso];
-  if (!siguiente) return;
-  alAbrir(siguiente);
-  if (enPanel.matches) botonDe(siguiente)?.scrollIntoView({ block: 'nearest' });
+  if (siguiente) alAbrir(siguiente);
+}
+
+function moverCarrusel(paso) {
+  const ancho = carrusel.children[1].offsetLeft - carrusel.children[0].offsetLeft;
+  carrusel.scrollBy({ left: paso * ancho, behavior: 'smooth' });
 }
 
 export const vista = {
@@ -164,42 +219,45 @@ export const vista = {
   ponerFiltros(valores = {}) {
     for (const f of FILTROS) {
       if (valores[f] === undefined) continue;
-      form.elements[f].value = valores[f];
-      if (form.elements[f].value !== valores[f]) form.elements[f].value = ''; // un valor que ya no existe
+      if (f === 'q') form.elements.q.value = valores.q;
+      else for (const r of form.querySelectorAll(`[name=${f}]`)) r.checked = r.value === (valores[f] in GRUPOS[f].opciones ? valores[f] : '');
     }
   },
 
-  // Agrega a las listas los valores que dependen de los datos, antes de "Sin indicar".
-  mostrarOpciones(porCampo) {
-    for (const [campo, valores] of Object.entries(porCampo)) {
-      for (const lista of [form.elements[campo]]) {
-        const final = lista.querySelector('[value=sin-dato]');
-        for (const v of valores) {
-          lista.insertBefore(new Option(v, v), final);
-        }
-      }
-    }
-    for (const o of form.querySelectorAll('option')) o.dataset.texto = o.textContent;
+  // Dibuja los filtros. Las ciudades y las fuentes dependen de los datos.
+  mostrarOpciones({ ciudad, fuente }) {
+    for (const c of ciudad) GRUPOS.ciudad.opciones[c] = c;
+    GRUPOS.ciudad.opciones['sin-dato'] = 'Sin indicar';
+    for (const f of fuente) GRUPOS.fuente.opciones[f] = f;
+    $('grupos').replaceChildren(...Object.entries(GRUPOS).map(([campo, { titulo, opciones }]) => {
+      const grupo = nodo('fieldset');
+      grupo.append(nodo('legend', titulo), ...Object.entries(opciones).map(([valor, texto]) => {
+        const label = nodo('label'), radio = nodo('input'), caja = nodo('span', texto);
+        Object.assign(radio, { type: 'radio', name: campo, value: valor, checked: !valor });
+        if (valor) caja.append(nodo('small'));
+        label.append(radio, caja);
+        return label;
+      }));
+      return grupo;
+    }));
   },
 
   alFiltrar(accion) {
-    form.addEventListener('input', accion);
+    $('animales').addEventListener('input', accion);
     form.addEventListener('submit', e => { e.preventDefault(); document.activeElement.blur(); });
     const poner = valores => { this.ponerFiltros(valores); accion(); $('cuenta').focus({ preventScroll: true }); };
-    const limpiar = () => poner(Object.fromEntries(FILTROS.map(f => [f, ''])));
-    $('limpiar').addEventListener('click', limpiar);
-    for (const zona of [$('vacio'), $('sin-datos')]) {
+    for (const zona of [$('vacio'), $('sin-datos'), $('elegidos')]) {
       zona.addEventListener('click', e => {
         const boton = e.target.closest('button');
         if (boton?.dataset.campo) poner({ [boton.dataset.campo]: boton.dataset.valor });
-        else if (boton) limpiar();
+        else if (boton) poner(Object.fromEntries(FILTROS.map(f => [f, ''])));
       });
     }
   },
 
   // Si se filtra con la lista ya avanzada, vuelve al primer resultado.
   volverAlInicio() {
-    const falta = $('resultados').getBoundingClientRect().top - form.offsetHeight;
+    const falta = $('resultados').getBoundingClientRect().top - 80;
     if (falta < -1) scrollBy({ top: falta, behavior: 'instant' });
   },
 
@@ -210,13 +268,75 @@ export const vista = {
   },
 
   mostrarFecha(fecha, fuentes) {
-    const cuando = fecha.toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'long', timeStyle: 'short' });
-    $('fecha').textContent = `Animales publicados por ${fuentes.join(', ')}. Actualizado el ${cuando}`;
+    $('fecha').textContent = mayus(fecha.toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'long', timeStyle: 'short' }));
+    $('origenes').textContent = `${fuentes.join(', ')}.`;
   },
 
-  mostrarResumen(total, fuentes) {
-    $('total').textContent = cuantos(total);
-    $('resumen').textContent = `Los publican ${fuentes} albergues y sitios de adopción. Elige uno y contacta a quien lo publica.`;
+  // Portada: tres siluetas delante de la palabra; la más grande, al centro.
+  mostrarPortada(animales, total, fuentes) {
+    $('siluetas').replaceChildren(...animales.map(a => {
+      const li = nodo('li'), boton = botonNuevo('', '', () => alAbrir(a, boton));
+      boton.append(silueta(a, true), nodo('b', a.nombre));
+      li.append(boton);
+      return li;
+    }));
+    $('resumen').textContent = `${cuantos(total)} de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
+    $('d-fuentes').textContent = `${fuentes} albergues y sitios de adopción`;
+  },
+
+  mostrarCarrusel(animales) {
+    carrusel.replaceChildren(...animales.map(a => {
+      const li = nodo('li'), boton = botonNuevo('', 'asomado', () => alAbrir(a, boton));
+      const figura = nodo('span', '', 'figura'), texto = nodo('span', '', 'texto');
+      figura.append(silueta(a));
+      texto.append(nodo('b', a.nombre), nodo('span', rasgos(a)), flecha());
+      boton.append(figura, texto);
+      li.append(boton);
+      return li;
+    }));
+    const limites = () => {
+      $('hoy-antes').disabled = carrusel.scrollLeft < 8;
+      $('hoy-despues').disabled = carrusel.scrollLeft > carrusel.scrollWidth - carrusel.clientWidth - 8;
+    };
+    carrusel.addEventListener('scroll', limites, { passive: true });
+    limites();
+  },
+
+  // Siluetas sueltas que acompañan a otras secciones.
+  mostrarCompania(lugares) {
+    for (const [lugar, animal] of Object.entries(lugares)) {
+      if (!animal) continue;
+      const boton = botonNuevo('', '', () => alAbrir(animal, boton));
+      boton.append(silueta(animal), nodo('b', `Conoce a ${animal.nombre}`));
+      $(lugar).replaceChildren(boton);
+    }
+  },
+
+  // datos(filtro) da cuántos animales hay y cuál los representa.
+  mostrarEtapas(datos, accion) {
+    $('puertas').replaceChildren(...ETAPAS.map(([filtro, titulo, frase, dibujo]) => {
+      const { cuantos: n, animal } = datos(filtro);
+      const boton = botonNuevo('', 'puerta aparece', () => {
+        this.ponerFiltros({ ...Object.fromEntries(FILTROS.map(f => [f, ''])), ...filtro });
+        accion();
+        $('animales').scrollIntoView();
+        $('cuenta').focus({ preventScroll: true });
+      });
+      const texto = nodo('span');
+      texto.append(icono(dibujo), nodo('b', titulo), nodo('span', frase), nodo('span', `Ver ${cuantos(n)}`, 'ver'));
+      if (animal) boton.append(foto(animal, { grande: true }));
+      boton.append(texto);
+      return boton;
+    }));
+  },
+
+  // Solo cifras contadas en los datos del día.
+  mostrarCifras(cifras) {
+    $('numeros').replaceChildren(...cifras.map(([numero, texto]) => {
+      const caja = nodo('div', '', 'aparece');
+      caja.append(nodo('dt', texto), nodo('dd', String(numero)));
+      return caja;
+    }));
   },
 
   mostrarRetirado(si) {
@@ -225,18 +345,16 @@ export const vista = {
   },
 
   mostrarCarga() {
-    $('lista').replaceChildren(...Array.from({ length: 10 }, () => nodo('li', '', 'espera')));
+    $('lista').replaceChildren(...Array.from({ length: 6 }, () => nodo('li', '', 'espera')));
   },
 
   mostrarError(reintentar) {
+    document.body.classList.add('sin-datos');
     $('cuenta').textContent = '';
     $('lista').replaceChildren();
     $('lista').removeAttribute('aria-busy');
-    const boton = nodo('button', 'Intentar de nuevo', 'boton claro');
-    boton.type = 'button';
-    boton.addEventListener('click', reintentar);
     $('vacio').replaceChildren(nodo('h3', 'No se pudo cargar la lista'),
-      nodo('p', 'Revisa tu conexión a internet y vuelve a intentarlo.'), boton);
+      nodo('p', 'Revisa tu conexión a internet y vuelve a intentarlo.'), botonNuevo('Intentar de nuevo', 'boton claro', reintentar));
     $('vacio').hidden = false;
   },
 
@@ -247,11 +365,21 @@ export const vista = {
     primeroAntiguo = animales.findIndex(a => a.antiguo);
     const f = this.filtros(), n = animales.length;
     const activos = FILTROS.filter(c => f[c]);
-    this.mostrarConteos(f, contar);
-    $('activos').textContent = EN_PANEL.filter(c => f[c]).length || '';
-    $('cuenta').textContent = activos.length ? `${n} de ${cuantos(total)}` : 'Todos los animales';
+    const nombre = c => c === 'q' ? `“${f.q}”` : f[c] === 'sin-dato' ? `${GRUPOS[c].titulo} sin indicar` : GRUPOS[c].opciones[f[c]];
+    for (const radio of form.querySelectorAll('input[type=radio]')) {
+      const c = radio.value && contar(radio.name, radio.value);
+      if (radio.value) radio.nextElementSibling.lastChild.textContent = c;
+      radio.disabled = c === 0 && !radio.checked;
+    }
+    $('activos').textContent = activos.filter(c => c !== 'q').length || '';
+    $('cuenta').textContent = activos.length ? `${n} de ${cuantos(total)}` : `${cuantos(total)} buscan casa`;
     $('ver-panel').textContent = n ? `Ver ${cuantos(n)}` : 'Ningún animal coincide';
-    $('limpiar').hidden = !activos.length || !n;
+    // Cada filtro puesto se puede quitar por separado.
+    $('elegidos').replaceChildren(...activos.map(c => {
+      const b = this.botonDeFiltro(nombre(c), c, '', 'elegido');
+      b.ariaLabel = `Quitar ${nombre(c)}`;
+      return b;
+    }), ...(activos.length > 1 ? [botonNuevo('Quitar todos', 'enlace')] : []));
     // No indicar la ciudad o la edad no es no cumplir: se avisa cuántos quedan fuera por eso.
     $('sin-datos').replaceChildren(...['ciudad', 'edad'].filter(c => f[c] && f[c] !== 'sin-dato').flatMap(c => {
       const otros = contar(c, 'sin-dato');
@@ -264,83 +392,48 @@ export const vista = {
     $('lista').replaceChildren();
     $('vacio').hidden = !!n;
     if (!n) {
-      const salidas = activos.map(c => [c, contar(c, '')]).filter(([, cuantosQuedan]) => cuantosQuedan)
-        .map(([c, quedan]) => this.botonDeFiltro(`Quitar ${NOMBRES[c]} (${cuantos(quedan)})`, c, '', 'boton claro'));
-      const todos = nodo('button', 'Quitar todos los filtros', 'boton claro');
-      todos.type = 'button';
+      const salidas = activos.map(c => [c, contar(c, '')]).filter(([, quedan]) => quedan)
+        .map(([c, quedan]) => this.botonDeFiltro(`Quitar ${nombre(c)} (${cuantos(quedan)})`, c, '', 'boton claro'));
       $('vacio').replaceChildren(nodo('h3', 'Ningún animal cumple todo a la vez'),
         nodo('p', salidas.length ? 'Quita uno de estos filtros para volver a ver animales.' : 'Prueba con otra palabra o quita los filtros.'),
-        ...salidas, todos);
+        ...salidas, botonNuevo('Quitar todos los filtros', 'boton claro'));
     }
     agregarTanda();
   },
 
   botonDeFiltro(texto, campo, valor, clase) {
-    const boton = nodo('button', texto, clase);
-    boton.type = 'button';
+    const boton = botonNuevo(texto, clase);
     Object.assign(boton.dataset, { campo, valor });
     return boton;
   },
 
-  mostrarConteos(f, contar) {
-    for (const lista of form.querySelectorAll('select')) {
-      lista.classList.toggle('activo', !!lista.value);
-      for (const o of lista.options) {
-        if (!o.value) continue;
-        const n = contar(lista.name, o.value);
-        o.textContent = o.selected ? o.dataset.texto : `${o.dataset.texto} (${n})`;
-        o.disabled = !n && !o.selected;
-      }
-    }
-    for (const e of form.querySelectorAll('[data-cuenta]')) e.textContent = contar('especie', e.dataset.cuenta);
-  },
-
-  // Dice si la ficha está fija al lado de las fotos y si muestra a uno de estos animales.
-  enPanel: () => enPanel.matches,
-  fichaVisible: () => ficha.open,
-  muestraUnoDe: animales => animales.includes(abierto),
-
-  mostrarFicha(animal, boton) {
-    const foto = animal.foto && boton?.querySelector('img');
-    if (enPanel.matches) {
-      ficha.setAttribute('open', ''); // sin showModal: acompaña a la lista y no toma el foco
-      conTransicion(foto, () => llenarFicha(animal));
-      return;
-    }
+  mostrarFicha(animal, parecidos, origen) {
     if (ficha.open) {
-      llenarFicha(animal);
+      llenarFicha(animal, parecidos);
       $('d-nombre').focus();
       return;
     }
-    conTransicion(foto, () => {
-      llenarFicha(animal);
+    conTransicion(animal.foto && origen?.querySelector('img'), () => {
+      llenarFicha(animal, parecidos);
       ficha.showModal();
       $('d-nombre').focus();
     });
   },
 
   cerrarFicha() {
-    if (ficha.open && !enPanel.matches) ficha.close();
-  },
-
-  // Al girar o agrandar la pantalla, la ficha pasa de estar encima a estar al lado, o al revés.
-  alCambiarDeModo(accion) {
-    enPanel.addEventListener('change', () => {
-      if (ficha.matches(':modal')) ficha.close();
-      ficha.removeAttribute('open');
-      accion();
-    });
+    if (ficha.open) ficha.close();
   },
 };
 
-$('mas').addEventListener('click', () => {
-  agregarTanda().querySelector('button').focus({ preventScroll: true });
-});
+$('mas').addEventListener('click', () => agregarTanda()?.querySelector('button').focus({ preventScroll: true }));
+$('hoy-antes').addEventListener('click', () => moverCarrusel(-1));
+$('hoy-despues').addEventListener('click', () => moverCarrusel(1));
+$('menu').addEventListener('click', e => { if (e.target.closest('a') && $('menu').matches(':popover-open')) $('menu').hidePopover(); });
 $('anterior').addEventListener('click', () => vecino(-1));
 $('siguiente').addEventListener('click', () => vecino(1));
 $('cerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
-ficha.addEventListener('close', () => { if (!enPanel.matches) { abierto = null; alCerrar(); } });
+ficha.addEventListener('close', () => { abierto = null; alCerrar(); });
 ficha.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') vecino(-1);
   if (e.key === 'ArrowRight') vecino(1);
