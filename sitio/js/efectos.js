@@ -64,15 +64,14 @@ function menu() {
   });
 }
 
-// Cómo llega cada cosa al bajar: los títulos salen de su línea, las fotos se destapan y lo demás sube.
+// Cómo llega cada cosa al bajar: los títulos salen de su línea y lo demás sube.
 const LLEGADAS = {
   titulo: [{ clipPath: 'inset(0 0 100%)', translate: '0 70%' }, { clipPath: 'inset(0 0 -20%)', translate: 'none' }],
-  foto: [{ clipPath: 'inset(100% 0 0 round 20px)' }, { clipPath: 'inset(0 round 20px)' }],
   bloque: [{ opacity: 0, translate: '0 64px' }, { opacity: 1, translate: 'none' }],
   asomo: [{ translate: '0 100%' }, { translate: 'none' }],
 };
 const llegar = (e, turno = 0, tipo = e.dataset.llegada) => e.animate(LLEGADAS[tipo],
-  { duration: tipo === 'foto' ? 1200 : 1000, delay: turno * 80, easing: SUAVE, fill: 'backwards' });
+  { duration: 1000, delay: turno * 80, easing: SUAVE, fill: 'backwards' });
 
 const vigilante = new IntersectionObserver(avisos => {
   const listos = avisos.filter(a => a.isIntersecting).map(a => a.target);
@@ -95,12 +94,11 @@ function esperar(elementos, tipo) {
 function alBajar() {
   esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.albergue, .ayudas, #resultados')), 'titulo');
   esperar(todos('.asomados svg'), 'asomo');
-  esperar(todos('#entradas li'), 'foto');
-  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .preguntar li, details, .ayudas > li, .tambien .boton, .pareja .boton'), 'bloque');
+  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .mensaje, details, .ayudas > li, .tambien, .pareja .boton'), 'bloque');
   esperar(todos('#difundir .figura'), 'asomo');
 }
 
-// Animales: las tarjetas entran escalonadas, también al filtrar o al pedir más.
+// Las tarjetas entran escalonadas, también al filtrar o al pedir más.
 function listado(lista) {
   esperar([...lista.children], 'bloque');
   new MutationObserver(cambios => {
@@ -133,6 +131,6 @@ export function animar() {
   menu();
   alBajar();
   document.querySelector('.cartel')?.classList.add('lista');
-  if ($('lista')) listado($('lista'));
-  if (conCursor.matches) todos('.cartel, .tablado, .encabezado > .ancho').forEach(e => seguirCursor(e));
+  for (const lista of todos('.tarjetas')) listado(lista);
+  if (conCursor.matches) todos('.cartel, .encabezado > .ancho').forEach(e => seguirCursor(e));
 }

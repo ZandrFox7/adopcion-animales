@@ -1,8 +1,8 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
 
-// Entradas al buscador: el filtro que ponen y su texto. La primera empieza abierta.
-const ENTRADAS = [
+// Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
+const GRUPOS = [
   ['edad=menos-1', 'Menos de 1 año'],
   ['edad=1-7', 'De 1 a 7 años'],
   ['edad=8-mas', '8 años o más'],
@@ -48,17 +48,25 @@ export function prepararBusqueda(ciudades, contar) {
   mirar();
 }
 
-// datos(filtro) da cuántos animales hay y cuál los representa.
-export function mostrarEntradas(datos) {
-  $('entradas').replaceChildren(...ENTRADAS.map(([filtro, titulo]) => {
-    const { cuantos: n, animal } = datos(Object.fromEntries(new URLSearchParams(filtro)));
-    const li = nodo('li'), a = enlace('', 'entrada', `animales.html?${filtro}`), texto = nodo('span');
-    texto.append(nodo('b', titulo), nodo('small', cuantos(n)));
-    if (animal) a.append(foto(animal, { grande: true }));
-    a.append(texto, flecha());
+// Inicio: se elige un grupo y debajo cambian sus animales. Usa las mismas tarjetas que el listado.
+// datos(filtro) da cuántos hay y algunos de ellos.
+export function mostrarGrupos(datos) {
+  const caja = $('grupos-inicio');
+  const elegir = (filtro, titulo) => {
+    const { total, animales } = datos(Object.fromEntries(new URLSearchParams(filtro)));
+    const li = nodo('li', '', 'ver-grupo'), a = enlace('', '', `animales.html?${filtro}`);
+    a.append(nodo('b', `Ver los ${total}`), nodo('span', titulo), flecha());
     li.append(a);
-    return li;
+    $('conoce').replaceChildren(...animales.map(tarjeta), li);
+  };
+  caja.append(...GRUPOS.map(([filtro, titulo], i) => {
+    const label = nodo('label'), radio = nodo('input');
+    Object.assign(radio, { type: 'radio', name: 'grupo', value: filtro, checked: !i });
+    radio.addEventListener('change', () => elegir(filtro, titulo));
+    label.append(radio, nodo('span', titulo));
+    return label;
   }));
+  elegir(...GRUPOS[0]);
 }
 
 const deFuente = fuente => `animales.html?${new URLSearchParams({ fuente })}`;
@@ -69,7 +77,7 @@ export function mostrarFuentes(fuentes) {
     // Las fotos de particulares no van en Inicio: en su lugar se dice qué son.
     if (particular) caras.append(nodo('span', 'Avisos de personas'));
     else caras.append(...muestra.slice(0, 3).map(animal => foto(animal)));
-    a.append(nodo('b', fuente), nodo('small', cuantos(n)), caras, flecha());
+    a.append(nodo('b', fuente), nodo('small', cuantos(n)), caras);
     li.append(a);
     return li;
   }));
@@ -90,14 +98,14 @@ export function mostrarAlbergues(fuentes) {
       lugar.prepend(icono(LUGAR));
       quien.append(lugar);
     }
-    if (particular) quien.append(nodo('p', 'Avisos de personas que buscan casa para un animal. Contactas a quien publicó.', 'nota'));
+    if (particular) quien.append(nodo('p', 'Aquí publican personas, no un albergue.', 'nota'));
     fotos.append(...muestra.map(retrato));
     const ver = enlace('', 'boton primario', deFuente(fuente)), fuera = enlace('Su sitio', 'boton claro', sitio);
     ver.append(nodo('span', `Ver ${cuantos(n)}`), flecha());
     Object.assign(fuera, { target: '_blank', rel: 'noopener', ariaLabel: `Su sitio: ${fuente}` });
     acciones.append(ver, fuera);
     quien.append(acciones);
-    li.append(quien, fotos);
+    li.append(fotos, quien);
     return li;
   }));
 }
@@ -118,7 +126,7 @@ export function mostrarPasos(animal) {
 
 export function prepararCopia() {
   $('copiar')?.addEventListener('click', e => copiar(
-    `Hola, me interesa adoptar. Quisiera saber:\n${[...document.querySelectorAll('.preguntar li')].map(li => `- ${li.textContent}`).join('\n')}`,
+    `${document.querySelector('.mensaje p').textContent}\n${[...document.querySelectorAll('.preguntar li')].map(li => `- ${li.textContent}`).join('\n')}`,
     e.currentTarget));
 }
 

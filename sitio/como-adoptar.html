@@ -15,7 +15,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipografia/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipografia/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="animales.json" as="fetch" crossorigin>
 <link rel="modulepreload" href="js/controlador.js">
 <link rel="modulepreload" href="js/modelo.js">
@@ -36,31 +37,32 @@
 <header class="encabezado tono"><div class="ancho">
   <h1>Cómo adoptar</h1>
   <sitio-compania id="compania"></sitio-compania>
-  <div class="bajada"><p>De verlo aquí a llevarlo a casa: tres pasos, las preguntas que conviene hacer y las dudas más comunes.</p></div>
+  <div class="bajada"><p>De verlo aquí a llevarlo a casa: tres pasos, un mensaje listo para enviar y las dudas más comunes.</p></div>
 </div></header>
 
 <section class="franja" aria-labelledby="t-pasos">
   <div class="ancho">
     <div class="titular"><h2 id="t-pasos">Los tres pasos</h2></div>
     <ol class="pasos">
-      <li><div class="muestrario" aria-hidden="true"></div><div><h3>Elige y lee su ficha</h3><p>Mira su tamaño, su edad y su carácter, y piensa si encajan con tu casa y tu rutina.</p></div></li>
-      <li><div class="muestrario" aria-hidden="true"></div><div><h3>Entra a la publicación original</h3><p>Cada ficha te lleva al sitio de quien publicó al animal. La adopción se coordina allí, no en esta web.</p></div></li>
-      <li><div class="muestrario" aria-hidden="true"></div><div><h3>Confirma y conversa</h3><p>Pregunta si sigue disponible. Cada albergue o persona tiene su propio proceso y sus propios requisitos.</p></div></li>
+      <li><div class="muestrario" aria-hidden="true"></div><div><h3>Elige</h3><p>Mira su foto, su tamaño, su edad y su carácter, y piensa si encajan con tu casa y tu rutina.</p></div></li>
+      <li><div class="muestrario" aria-hidden="true"></div><div><h3>Escribe a quien publicó</h3><p>El botón de cada ficha te lleva a su página. La adopción se coordina allí, no en esta web.</p></div></li>
+      <li><div class="muestrario" aria-hidden="true"></div><div><h3>Conversa y adopta</h3><p>Pregunta si sigue disponible y qué piden. Cada albergue o persona tiene su propio proceso.</p></div></li>
     </ol>
   </div>
 </section>
 
 <section class="franja blanca" aria-label="Preguntas y dudas">
   <div class="ancho pareja">
-    <div><h2 id="t-preguntas">Pregunta antes de decidir</h2>
+    <div><h2 id="t-preguntas">Un mensaje listo para enviar</h2>
+      <div class="mensaje"><p>Hola, me interesa adoptar. Quisiera saber:</p>
       <ul class="preguntar">
         <li>¿Sigue disponible?</li>
         <li>¿Qué requisitos piden para adoptar?</li>
         <li>¿Cómo se lleva con niños y con otros animales?</li>
         <li>¿Está vacunado y esterilizado?</li>
         <li>¿Necesita algún cuidado especial?</li>
-      </ul>
-      <button type="button" class="boton primario" id="copiar"><span role="status">Copiar las preguntas</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></i></button></div>
+      </ul></div>
+      <button type="button" class="boton primario" id="copiar"><span role="status">Copiar el mensaje</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></i></button></div>
     <div class="dudas"><h2 id="t-dudas">Dudas comunes</h2>
       <div class="lista-dudas">
       <details name="dudas" open><summary>¿Esta web entrega a los animales?</summary><p>No. Solo reúne lo que publican albergues, fundaciones y personas. La adopción se coordina con quien publicó.</p></details>

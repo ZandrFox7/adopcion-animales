@@ -15,7 +15,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipografia/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="tipografia/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="animales.json" as="fetch" crossorigin>
 <link rel="modulepreload" href="js/controlador.js">
 <link rel="modulepreload" href="js/modelo.js">
@@ -39,7 +40,9 @@
   <label class="busqueda"><span class="oculto">Buscar por nombre, ciudad o carácter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 11a6.500 6.500 0 1 0 13 0 6.500 6.500 0 1 0-13 0M16 16l4.500 4.500"/></svg>
     <input name="q" type="search" form="filtros" placeholder="Nombre, ciudad o carácter" autocomplete="off" enterkeyhint="search"></label>
 </div></div>
-<div class="barra"><div class="ancho">
+<div class="ancho buscador">
+<div class="barra">
+  <div class="b-cabeza"><h2>Filtros</h2><button type="button" class="enlace" id="quitar-todos" hidden>Quitar todos</button></div>
   <div id="especies"></div>
   <form id="filtros" popover role="search" aria-label="Filtros">
     <div class="f-cabeza"><h2>Filtros</h2>
@@ -51,10 +54,9 @@
     </div>
     <input type="hidden" name="guardados">
   </form>
-  <button type="button" class="enlace" id="quitar-todos" hidden>Quitar filtros</button>
   <button type="button" class="boton primario" id="abrir-filtros" popovertarget="filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M19 8h1M4 16h1M11 16h9M13 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 16a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><span>Filtros</span> <b id="activos"></b></button>
-</div></div>
-<div class="ancho" id="resultados">
+</div>
+<div id="resultados">
   <p id="retirado" role="status" hidden>El animal de ese enlace ya no está publicado. Puede que haya encontrado hogar. Aquí tienes a los demás.</p>
   <div class="resumen">
     <h2 id="cuenta" tabindex="-1">Cargando animales…</h2>
@@ -66,10 +68,11 @@
   </div>
   <div id="elegidos"></div>
   <p id="idos" hidden></p>
-  <ul id="lista" aria-busy="true"><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li></ul>
+  <ul id="lista" class="tarjetas" aria-busy="true"><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li></ul>
   <div id="vacio" hidden></div>
   <div id="mas" hidden><p id="van"></p><progress id="avance" aria-hidden="true"></progress><button type="button" class="boton primario"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></i></button></div>
   <div id="sin-datos"></div>
+</div>
 </div>
 </main>
 

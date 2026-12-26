@@ -103,7 +103,7 @@ export async function copiar(texto, boton) {
   const letrero = boton.querySelector('span') || boton, antes = boton.dataset.texto ||= letrero.textContent;
   try {
     await navigator.clipboard.writeText(texto);
-    letrero.textContent = 'Listo, pégalas en tu mensaje';
+    letrero.textContent = 'Copiado, ya puedes pegarlo';
   } catch {
     letrero.textContent = 'No se pudo copiar';
   }
