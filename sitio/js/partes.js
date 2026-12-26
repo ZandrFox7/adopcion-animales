@@ -37,7 +37,8 @@
     <div><h2>De dónde vienen</h2><p id="origenes">De albergues y sitios de adopción del Perú.</p></div>
     <div><h2>Última actualización</h2><p id="fecha">Cada día.</p></div>
   </div>
-</footer>`;
+</footer>
+<button type="button" id="subir" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>`;
 
   const FICHA = `<dialog id="ficha" aria-labelledby="d-nombre">
   <div class="d-barra">

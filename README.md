@@ -45,7 +45,7 @@ La cabecera, el pie, la ficha del animal y el preloader son iguales en todas, as
 | Parte | Lectura de datos (Python) | Página (JavaScript) |
 |---|---|---|
 | Modelo | `recolector/modelo.py`: guarda el JSON y las fotos; `recolector/recortes.py`: crea las siluetas | `sitio/js/modelo.js`: carga y filtra los animales |
-| Vista | No tiene: su salida es `sitio/animales.json` | Las páginas `sitio/*.html`, `sitio/css/estilos.css`, `sitio/js/partes.js`, `sitio/js/vista/` y `sitio/js/efectos.js` |
+| Vista | No tiene: su salida es `sitio/animales.json` | Las páginas `sitio/*.html`, `sitio/css/estilos.css`, `sitio/js/partes.js`, `sitio/js/vista/`, `sitio/js/efectos.js` y `sitio/js/rueda.js` (el desplazamiento suave) |
 | Controlador | `recolector/controlador.py` | `sitio/js/controlador.js` |
 
 `recolector/fuentes/` tiene un archivo por sitio y `recolector/cliente.py` hace las descargas. Para sumar un sitio, crea su archivo y agrégalo a `FUENTES` en `recolector/fuentes/__init__.py`.

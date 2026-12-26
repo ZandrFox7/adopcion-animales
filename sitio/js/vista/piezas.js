@@ -93,7 +93,8 @@ export function tarjeta(animal) {
   marco.append(foto(animal));
   // Asoma al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
   // El lector de pantalla la salta, para decir primero el nombre: el texto completo está en la ficha.
-  const asoma = nodo('span', extracto(animal.descripcion || 'Sin descripción publicada.', 130), 'asoma');
+  const asoma = nodo('span', '', 'asoma');
+  asoma.append(nodo('span', extracto(animal.descripcion || 'Sin descripción publicada.', 130)));
   asoma.ariaHidden = 'true';
   marco.append(asoma);
   if (animal.antiguo) marco.append(nodo('span', `${tipoDeFecha(animal)}: ${mesDe(animal.publicado, 'short')}`, 'antiguo'));
