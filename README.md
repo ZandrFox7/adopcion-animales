@@ -1,6 +1,6 @@
 # Animales en adopción
 
-Reúne perros y gatos en adopción en Perú y los muestra en una página con buscador y filtros. No usa base de datos: todo queda en un archivo JSON.
+Reúne perros y gatos en adopción en Perú y los muestra en un sitio web con buscador y filtros. No usa base de datos: todo queda en un archivo JSON.
 
 | Fuente | Cómo se lee | Qué se toma |
 |---|---|---|
@@ -27,17 +27,30 @@ Luego abre http://localhost:8000. La lectura tarda unos minutos, porque hace pau
 
 Las siluetas recortadas de la portada son opcionales. Para crearlas, instala también `pip install -r requirements-recortes.txt` (la primera vez descarga un modelo de unos 180 MB). Sin ellas la página muestra las fotos completas. Se intentan hasta 60 por vez, así que van aumentando cada día.
 
+## Páginas
+
+| Página | Para qué sirve |
+|---|---|
+| `index.html` | Inicio: presenta el sitio y empieza la búsqueda |
+| `animales.html` | Buscar y filtrar entre todos los animales |
+| `albergues.html` | Quién publica y cuántos animales tiene |
+| `como-adoptar.html` | Pasos, preguntas y dudas |
+| `ayudar.html` | Apadrinar, donar, dar tiempo o compartir |
+| `404.html` | Dirección que no existe |
+
+La cabecera, el pie, la ficha del animal y el preloader son iguales en todas, así que están una sola vez, en `sitio/js/partes.js`. Para agregar una página, copia una de las que ya existen, súmala a `SECCIONES` en ese archivo y, si necesita datos, dale una función en `paginas`, dentro de `sitio/js/controlador.js`.
+
 ## Organización (MVC)
 
 | Parte | Lectura de datos (Python) | Página (JavaScript) |
 |---|---|---|
 | Modelo | `recolector/modelo.py`: guarda el JSON y las fotos; `recolector/recortes.py`: crea las siluetas | `sitio/js/modelo.js`: carga y filtra los animales |
-| Vista | No tiene: su salida es `sitio/animales.json` | `sitio/index.html`, `sitio/css/estilos.css`, `sitio/js/vista.js`, `sitio/js/efectos.js` |
+| Vista | No tiene: su salida es `sitio/animales.json` | Las páginas `sitio/*.html`, `sitio/css/estilos.css`, `sitio/js/partes.js`, `sitio/js/vista/` y `sitio/js/efectos.js` |
 | Controlador | `recolector/controlador.py` | `sitio/js/controlador.js` |
 
 `recolector/fuentes/` tiene un archivo por sitio y `recolector/cliente.py` hace las descargas. Para sumar un sitio, crea su archivo y agrégalo a `FUENTES` en `recolector/fuentes/__init__.py`.
 
-**Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y `sitio/index.html`. Los colores están juntos al inicio del CSS. Conserva los `id` y los `data-` del HTML, porque `vista.js` los usa. Las reglas visuales están en `DESIGN.md`.
+**Para cambiar el diseño** basta con editar `sitio/css/estilos.css` y las páginas. Los colores están juntos al inicio del CSS. Conserva los `id` y los `data-` del HTML, porque los archivos de `sitio/js/vista/` los usan. Las reglas visuales están en `DESIGN.md`.
 
 Los filtros y la ficha abierta quedan en la dirección de la página, así que se puede copiar el enlace a una búsqueda o a un animal.
 

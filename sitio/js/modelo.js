@@ -110,6 +110,23 @@ export class Animales {
     return [...new Set(this.lista.map(a => a.fuente))].sort((a, b) => a.localeCompare(b, 'es'));
   }
 
+  // Lo que se sabe de cada fuente, contado en los datos del día.
+  porFuente() {
+    return this.fuentes().map(fuente => {
+      const animales = this.lista.filter(a => a.fuente === fuente), especie = e => animales.filter(a => a.especie === e).length;
+      return {
+        fuente,
+        cuantos: animales.length,
+        perros: especie('perro'),
+        gatos: especie('gato'),
+        ciudades: [...new Set(animales.map(a => a.ciudad).filter(Boolean))],
+        particular: animales[0].particular,
+        sitio: new URL(animales[0].url).origin,
+        muestra: animales.filter(a => a.foto).slice(0, 4),
+      };
+    }).sort((a, b) => b.cuantos - a.cuantos);
+  }
+
   ciudades() {
     return [...new Set(this.lista.map(a => a.ciudad).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
   }
@@ -143,14 +160,17 @@ export class Animales {
     const distinto = a => deCuerpo(a) && Math.abs(a.recorte.claridad - lado.recorte?.claridad) > 25;
     const portada = [lado, centro, tomar(distinto)].filter(Boolean);
     const cerca = a => a.recorte?.cortado_abajo;
-    const medallon = tomar(cerca), aliado = tomar(cerca), invitado = tomar(cerca);
-    return { portada, medallon, aliado, invitado, carrusel: quedan.slice(0, 9) };
+    // compania: quienes acompañan los encabezados de las otras páginas.
+    const compania = [tomar(cerca), tomar(cerca), tomar(cerca)];
+    return { portada, compania, hoy: quedan.slice(0, 4) };
   }
 
-  // Quién ilustra una entrada al buscador: de un albergue y que no salga ya más arriba.
+  // Quién ilustra una entrada al buscador: de un albergue, que no salga ya más arriba
+  // y con una foto de ambiente, porque las de estudio tienen el fondo blanco.
   representante(filtro, usados) {
     const aptos = this.filtrar(filtro).filter(a => a.foto && a.especie && !a.particular && !a.antiguo && !usados.includes(a));
-    return aptos[Math.floor(aptos.length / 2)];
+    const ambiente = aptos.filter(a => !a.recorte), lista = ambiente.length ? ambiente : aptos;
+    return lista[Math.floor(lista.length / 2)];
   }
 
   // De la misma especie y etapa; si no hay, solo de la misma especie.

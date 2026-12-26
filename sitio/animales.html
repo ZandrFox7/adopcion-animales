@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-pagina="animales">
+<head>
+<meta charset="utf-8">
+<title>Buscar perros y gatos | Animales en adopción</title>
+<meta name="description" content="Busca perros y gatos en adopción en Perú por edad, tamaño, sexo, ciudad y albergue.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="animales.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/modelo.js">
+<link rel="modulepreload" href="js/vista/buscador.js">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/partes.js"></script>
+</head>
+<body>
+<sitio-cargador></sitio-cargador>
+<sitio-cabecera></sitio-cabecera>
+
+<main id="contenido">
+<div class="ancho cabezal">
+  <h1>Encuentra a tu compañero</h1>
+  <p>Mira las fotos y filtra por lo que va contigo. Los avisos más antiguos están al final, con su fecha.</p>
+</div>
+<div class="ancho herramientas">
+  <div class="barra">
+    <label class="busqueda"><span class="oculto">Buscar por nombre o palabra</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 11a6.500 6.500 0 1 0 13 0 6.500 6.500 0 1 0-13 0M16 16l4.500 4.500"/></svg>
+      <input name="q" type="search" form="filtros" placeholder="Gato, Lima…" autocomplete="off"></label>
+    <button type="button" class="boton primario" id="abrir-filtros" popovertarget="filtros">Filtros <span id="activos"></span></button>
+  </div>
+  <div id="especies"></div>
+</div>
+<div class="ancho buscador">
+  <form id="filtros" popover role="search" aria-label="Filtros">
+    <div class="f-cabeza"><h2>Filtros</h2>
+      <button type="button" class="icono" popovertarget="filtros" popovertargetaction="hide" aria-label="Cerrar filtros" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div id="grupos" class="desliza"></div>
+    <div class="f-pie">
+      <button type="button" class="boton claro" id="limpiar" hidden>Limpiar</button>
+      <button type="button" class="boton primario" id="ver-panel" popovertarget="filtros" popovertargetaction="hide">Ver animales</button>
+    </div>
+  </form>
+  <div id="resultados">
+    <p id="retirado" role="status" hidden>El animal de ese enlace ya no está publicado. Puede que haya encontrado hogar. Aquí tienes a los demás.</p>
+    <h2 id="cuenta" tabindex="-1">Cargando animales…</h2>
+    <p id="cuenta-voz" class="oculto" role="status"></p>
+    <div id="elegidos"></div>
+    <div id="sin-datos"></div>
+    <ul id="lista" aria-busy="true"><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li></ul>
+    <div id="vacio" hidden></div>
+    <nav id="paginas" aria-label="Páginas de resultados" hidden></nav>
+  </div>
+</div>
+</main>
+
+<sitio-pie></sitio-pie>
+<sitio-ficha></sitio-ficha>
+<script type="module" src="js/controlador.js"></script>
+</body>
+</html>

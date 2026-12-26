@@ -1,49 +1,33 @@
-// Controlador: une el modelo con la vista.
+// Controlador: une el modelo con la vista. Cada página del sitio tiene su función en "paginas".
 import { Animales } from './modelo.js';
-import { vista } from './vista.js';
-import { animar, cabecera } from './efectos.js';
+import { alElegir } from './vista/piezas.js';
+import { mostrarFicha, cerrarFicha, alCerrarFicha, ponerVecinos } from './vista/ficha.js';
+import * as vista from './vista/paginas.js';
+import { animar } from './efectos.js';
 
 const modelo = new Animales();
+const pagina = document.documentElement.dataset.pagina;
+const avance = huellas => document.dispatchEvent(new CustomEvent('avance', { detail: huellas }));
+const recargar = () => location.reload();
+// Se cumple cuando ya no hay un preloader delante de la página.
+const descubierta = () => new Promise(seguir => {
+  if (document.querySelector('.cargador')) document.addEventListener('descubierto', seguir, { once: true });
+  else seguir();
+});
 
-// Los filtros y la ficha abierta quedan en la dirección: se pueden compartir,
-// y el botón Atrás del celular cierra la ficha en vez de salir de la página.
+// La ficha abierta queda en la dirección: se puede compartir, y el botón Atrás
+// del celular la cierra en vez de salir de la página.
 const direccion = {
-  filtros: () => Object.fromEntries(new URLSearchParams(location.search)),
   animal() {
     const id = new URLSearchParams(location.hash.slice(1)).get('animal');
     return id && modelo.buscarPorId(id);
-  },
-  guardarFiltros(filtros) {
-    const activos = new URLSearchParams(Object.entries(filtros).filter(([, v]) => v));
-    history.replaceState(history.state, '', `${location.pathname}${activos.size ? `?${activos}` : ''}${location.hash}`);
   },
   conAnimal: animal => `${location.pathname}${location.search}#${new URLSearchParams({ animal: animal.id })}`,
   sinAnimal: () => location.pathname + location.search,
 };
 
-// Quien abre un enlace con filtros llega directo a los resultados. Al recargar o volver atrás,
-// el navegador ya recuerda en qué punto estaba.
-function llegoConFiltros() {
-  return !location.hash && Object.values(vista.filtros()).some(Boolean) &&
-    performance.getEntriesByType('navigation')[0]?.type === 'navigate';
-}
-
-function dibujar() {
-  const filtros = vista.filtros();
-  vista.mostrarLista(modelo.filtrar(filtros), modelo.lista.length, {
-    contar: (campo, valor) => modelo.contar(filtros, campo, valor),
-    sinIndicar: modelo.sinIndicar(filtros),
-  });
-}
-
-function filtrar() {
-  dibujar();
-  vista.volverAlInicio();
-  direccion.guardarFiltros(vista.filtros());
-}
-
 function abrir(animal, boton) {
-  vista.mostrarFicha(animal, modelo.parecidos(animal), boton);
+  mostrarFicha(animal, modelo.parecidos(animal), boton);
   if (direccion.animal()) history.replaceState(history.state, '', direccion.conAnimal(animal));
   else history.pushState({ ficha: true }, '', direccion.conAnimal(animal));
 }
@@ -56,56 +40,106 @@ function cerrar() {
 
 function seguirDireccion() {
   const animal = direccion.animal();
-  if (animal) vista.mostrarFicha(animal, modelo.parecidos(animal));
-  else vista.cerrarFicha();
-  vista.mostrarRetirado(!animal && location.hash.startsWith('#animal='));
+  if (animal) mostrarFicha(animal, modelo.parecidos(animal));
+  else cerrarFicha();
 }
 
-async function iniciar(filtrosGuardados) {
-  vista.mostrarCarga();
+const paginas = {
+  inicio({ portada, hoy }) {
+    const usados = [...portada, ...hoy], fuentes = modelo.porFuente();
+    vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
+    vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
+    vista.mostrarHoy(hoy);
+    vista.mostrarEntradas(filtro => {
+      const animal = modelo.representante(filtro, usados);
+      usados.push(animal);
+      return { cuantos: modelo.filtrar(filtro).length, animal };
+    });
+    vista.mostrarFuentes(fuentes);
+  },
+
+  // Los filtros y el número de página también quedan en la dirección.
+  async animales() {
+    const buscador = await import('./vista/buscador.js');
+    const leer = () => new URLSearchParams(location.search);
+    const paginaPedida = () => Math.max(1, Math.trunc(leer().get('pagina')) || 1);
+    const conFiltros = n => {
+      const datos = new URLSearchParams(Object.entries(buscador.leerFiltros()).filter(([, v]) => v));
+      if (n > 1) datos.set('pagina', n);
+      return location.pathname + (datos.size ? `?${datos}` : '');
+    };
+    const dibujar = n => {
+      const filtros = buscador.leerFiltros(), animales = modelo.filtrar(filtros);
+      const actual = Math.min(n, Math.ceil(animales.length / buscador.POR_PAGINA) || 1);
+      buscador.mostrarLista(animales, modelo.lista.length, {
+        pagina: actual,
+        direccion: conFiltros,
+        contar: (campo, valor) => modelo.contar(filtros, campo, valor),
+        sinIndicar: modelo.sinIndicar(filtros),
+      });
+      ponerVecinos(animales);
+      return actual;
+    };
+    // dibujada: la búsqueda que muestra la lista. Abrir o cerrar una ficha no la cambia.
+    let dibujada;
+    const guardar = (n, metodo = 'replaceState') => {
+      const nueva = metodo === 'pushState';
+      history[metodo](nueva ? null : history.state, '', conFiltros(n) + (nueva ? '' : location.hash));
+      dibujada = location.search;
+    };
+    buscador.mostrarOpciones({ fuente: modelo.fuentes(), ciudad: modelo.ciudades() });
+    buscador.ponerFiltros(Object.fromEntries(leer()));
+    guardar(dibujar(paginaPedida()));
+    buscador.mostrarRetirado(location.hash.startsWith('#animal=') && !direccion.animal());
+    buscador.alFiltrar(() => {
+      guardar(dibujar(1));
+      buscador.mostrarRetirado(false);
+      buscador.volverAlInicio();
+    });
+    buscador.alPaginar(n => {
+      guardar(dibujar(n), 'pushState');
+      buscador.volverAlInicio();
+    });
+    addEventListener('popstate', () => {
+      if (location.search === dibujada) return;
+      buscador.ponerFiltros({ ...Object.fromEntries(buscador.FILTROS.map(f => [f, ''])), ...Object.fromEntries(leer()) });
+      dibujar(paginaPedida());
+      dibujada = location.search;
+    });
+  },
+
+  albergues({ compania }) {
+    vista.mostrarCompania(compania[0]);
+    vista.mostrarAlbergues(modelo.porFuente());
+  },
+  'como-adoptar': ({ compania }) => vista.mostrarCompania(compania[1]),
+  ayudar: ({ compania }) => vista.mostrarCompania(compania[2]),
+};
+
+async function iniciar() {
+  avance(1);
   try {
     await modelo.cargar();
   } catch (e) {
     console.error(e);
-    vista.mostrarError(() => location.reload());
+    if (pagina === 'animales') (await import('./vista/buscador.js')).mostrarFallo(recargar);
+    else vista.mostrarFallo(recargar);
+    avance(5);
     return;
   }
-  const fuentes = modelo.fuentes();
-  vista.mostrarFecha(modelo.actualizado, fuentes);
-  vista.mostrarOpciones({ fuente: fuentes, ciudad: modelo.ciudades() });
-  vista.ponerFiltros(filtrosGuardados || direccion.filtros());
-  vista.alFiltrar(filtrar);
-  vista.alElegir(abrir, cerrar);
-  const { portada, carrusel, medallon, aliado, invitado } = modelo.destacados();
-  const usados = [...portada, ...carrusel, medallon, aliado, invitado];
-  vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
-  vista.mostrarCarrusel(carrusel);
-  vista.mostrarCompania({ medallon, aliado, invitado });
-  vista.mostrarEtapas(filtro => {
-    const animal = modelo.representante(filtro, usados);
-    usados.push(animal);
-    return { cuantos: modelo.filtrar(filtro).length, animal };
-  }, filtrar);
-  vista.mostrarCifras([
-    [modelo.lista.length, 'animales publicados hoy'],
-    [modelo.contar({}, 'especie', 'perro'), 'son perros'],
-    [modelo.contar({}, 'especie', 'gato'), 'son gatos'],
-    [fuentes.length, 'albergues y sitios reunidos'],
-  ]);
-  dibujar();
-  seguirDireccion();
-  if (llegoConFiltros()) vista.irAResultados();
+  avance(3);
+  vista.mostrarPie(modelo.actualizado, modelo.fuentes());
+  alElegir(abrir);
+  alCerrarFicha(cerrar);
+  await paginas[pagina]?.(modelo.destacados());
+  descubierta().then(seguirDireccion); // un enlace a un animal abre su ficha
   addEventListener('popstate', seguirDireccion);
+  avance(4);
   animar();
+  // El preloader espera las fotos que ya se ven, no las de más abajo.
+  const alaVista = [...document.images].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
+  await Promise.allSettled(alaVista.map(i => i.decode()));
+  avance(5);
 }
 
-// Solo en claude.ai: conserva los filtros al actualizarse la página y permite exportar la lista.
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => vista.filtros());
-addEventListener('claude:export', e => e.detail.setRows('#lista', modelo.lista.map(a => ({
-  Nombre: a.nombre, Especie: a.especie, Edad: a.edad?.texto || '', Sexo: a.sexo || '', Tamaño: a.tamano || '', Ciudad: a.ciudad || '', Fuente: a.fuente, Ficha: a.url,
-}))));
-
-cabecera(); // antes de los datos: si fallan, el menú se tiene que leer igual
-if (hot?.ready) hot.ready(iniciar);
-else iniciar();
+iniciar();

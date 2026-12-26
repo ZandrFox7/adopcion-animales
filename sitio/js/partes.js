@@ -1,0 +1,123 @@
+// Vista: lo que se repite en todas las páginas (cabecera, pie, ficha y preloader).
+// Se carga antes que el contenido, para que aparezca junto con la página y no salte después.
+(() => {
+  const raiz = document.documentElement, pagina = raiz.dataset.pagina;
+
+  // Enlaces compartidos cuando todo estaba en una sola página.
+  if (pagina === 'inicio') {
+    const nueva = { '#animales': 'animales.html', '#como-adoptar': 'como-adoptar.html', '#ayudar': 'ayudar.html' }[location.hash];
+    const busqueda = [...new URLSearchParams(location.search).keys()].some(c => ['q', 'especie', 'edad', 'tamano', 'sexo', 'ciudad', 'fuente'].includes(c));
+    if (nueva) location.replace(nueva);
+    else if (busqueda || location.hash.startsWith('#animal=')) location.replace(`animales.html${location.search}${location.hash}`);
+  }
+
+  const svg = dibujo => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dibujo}"/></svg>`;
+  const X = svg('m6 6 12 12M18 6 6 18'), LUPA = svg('M4.500 11a6.500 6.500 0 1 0 13 0 6.500 6.500 0 1 0-13 0M16 16l4.500 4.500');
+  // [página, dirección, nombre, nombre corto para la barra del celular, icono]
+  const SECCIONES = [
+    ['inicio', './', 'Inicio', 'Inicio', 'M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5.500h4V20'],
+    ['animales', 'animales.html', 'Animales', 'Animales', 'M12 12.500c-2.800 0-5.200 2.600-5.200 4.900 0 1.600 1.200 2.600 2.700 2.600 1 0 1.600-.4 2.500-.4s1.500.4 2.500.4c1.500 0 2.700-1 2.700-2.600 0-2.300-2.400-4.900-5.200-4.900ZM3 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0M7.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M13.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M17.600 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0'],
+    ['albergues', 'albergues.html', 'Albergues', 'Albergues', 'M4 20V9.500L12 4l8 5.500V20zM12 17s-3.500-2-3.500-4.500a1.900 1.900 0 0 1 3.500-1 1.900 1.900 0 0 1 3.500 1C15.500 15 12 17 12 17Z'],
+    ['como-adoptar', 'como-adoptar.html', 'Cómo adoptar', 'Adoptar', 'M9 4h6v3H9zM15 5.500h3.500V20h-13V5.500H9M8.800 12.500l2 2 4.200-4.500'],
+    ['ayudar', 'ayudar.html', 'Ayudar', 'Ayudar', 'M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z'],
+  ];
+  const marca = '<a class="marca" href="./"><img src="logo.svg" alt="Animales en adopción, ir al inicio" width="215" height="54"></a>';
+
+  const CABECERA = `<a class="saltar" href="#contenido">Ir al contenido</a>
+<header id="cabecera">${marca}
+  <nav id="menu" aria-label="Principal">${SECCIONES.map(([id, url, nombre, corto, dibujo]) =>
+    `<a href="${url}"${id === pagina ? ' aria-current="page"' : ''}>${svg(dibujo)}<span class="largo">${nombre}</span><span class="corto" aria-hidden="true">${corto}</span></a>`).join('')}</nav>
+  ${pagina === 'animales' ? '' : `<form class="busqueda" action="animales.html" role="search"><label><span class="oculto">Buscar animales</span>${LUPA}<input type="search" name="q" placeholder="Gato, Lima…" autocomplete="off"></label></form>`}
+</header>`;
+
+  const PIE = `<footer>
+  <div class="ancho">
+    <div>${marca}<p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
+    <nav aria-label="Pie de página"><h2>Secciones</h2>${SECCIONES.map(([, url, nombre]) => `<a href="${url}">${nombre}</a>`).join('')}</nav>
+    <div><h2>De dónde vienen</h2><p id="origenes">De albergues y sitios de adopción del Perú.</p></div>
+    <div><h2>Última actualización</h2><p id="fecha">Cada día.</p></div>
+  </div>
+</footer>`;
+
+  const FICHA = `<dialog id="ficha" aria-labelledby="d-nombre">
+  <div class="d-barra">
+    <button type="button" class="icono" id="anterior" aria-label="Animal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+    <button type="button" class="icono" id="siguiente" aria-label="Animal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    <p><span id="d-puesto"></span><b id="d-corto" aria-hidden="true"></b></p>
+    <button type="button" class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="d-foto"><img id="d-fondo" alt=""><img id="d-foto" alt=""><p id="d-sinfoto" hidden>Sin foto</p></div>
+  <div class="d-cuerpo desliza">
+    <h2 id="d-nombre" tabindex="-1"></h2>
+    <p id="d-origen"></p>
+    <p id="d-aviso"></p>
+    <dl id="d-claves"></dl>
+    <p id="d-falta"></p>
+    <p id="d-texto"></p>
+    <a id="d-fotos" target="_blank" rel="noopener"></a>
+    <div id="d-mas"><h3>Más datos</h3><dl id="d-datos"></dl></div>
+    <div class="preguntas"><h3>Pregunta antes de decidir</h3>
+      <ul>
+        <li>¿Sigue disponible?</li>
+        <li>¿Qué requisitos piden para adoptar?</li>
+        <li>¿Cómo se lleva con niños y con otros animales?</li>
+      </ul></div>
+    <div id="d-otros"><h3>También podrían encajar contigo</h3><ul id="parecidos"></ul></div>
+  </div>
+  <div class="d-acciones">
+    <p id="d-salida"></p>
+    <a class="boton primario" id="d-url" target="_blank" rel="noopener" aria-describedby="d-salida"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></svg></i></a>
+    <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 12v8h14v-8"/></svg><span>Compartir</span></a>
+  </div>
+</dialog>`;
+
+  // El perro y el gato del logo. La cabeza, el brazo y los ojos se mueven desde el CSS.
+  const PERSONAJES = `<svg viewBox="-10 -4 172 122" aria-hidden="true"><clipPath id="c-q"><path d="M-10-20H170V118H-10Z"/></clipPath><mask id="c-r"><path fill="#fff" d="M-20-30H190V140H-20Z"/><g transform="translate(-1 -3) rotate(9 50 60)" stroke="#000" stroke-width="8" stroke-linejoin="round"><path d="M50 16C72 16 86 31 86 53 86 75 71 88 50 88S14 75 14 53C14 31 28 16 50 16Z"/><path d="M69 19C76 12 89 14 94 25 99 37 98 52 92 59 88 63 82 61 80 55 78 46 76 35 66 26 64 24 66 21 69 19Z"/></g></mask><g clip-path="url(#c-q)"><g class="c-gato"><path fill="#191615" d="M118 78C140 78 152 96 154 124V160H82V124C84 96 96 78 118 78Z"/></g><g class="c-perro"><path fill="#ff6a1f" d="M48 76C72 76 84 94 86 124V160H6V124C8 94 22 76 48 76Z"/><path fill="#ffe7d3" d="M46 98C57 98 64 108 64 124V160H28V124C28 108 35 98 46 98Z"/></g><g mask="url(#c-r)"><g class="c-gato"><g transform="translate(74 13) rotate(7 50 56) scale(.92)"><g fill="#191615"><path stroke="#191615" stroke-width="7" stroke-linejoin="round" d="M17 50 19 17 40 28Z"/><path stroke="#191615" stroke-width="7" stroke-linejoin="round" d="M83 50 81 17 60 28Z"/><path d="M50 23C73 23 88 36 88 56 88 76 72 88 50 88S12 76 12 56C12 36 27 23 50 23Z"/></g><path fill="#ff9d6e" stroke="#ff9d6e" stroke-width="3" stroke-linejoin="round" d="M23 34 24 23.5 32 28.5ZM77 34 76 23.5 68 28.5Z"/><g class="c-ojos"><path fill="#fff" d="M22 51H44C44 59 39 63 33 63S22 59 22 51Z"/><path fill="#191615" d="M24.5 51H36.5C36.5 57 34 60.5 30.5 60.5S24.5 57 24.5 51Z"/><circle cx="28.5" cy="54.3" r="1.5" fill="#fff"/><path fill="#fff" d="M56 51H78C78 59 73 63 67 63S56 59 56 51Z"/><path fill="#191615" d="M58.5 51H70.5C70.5 57 68 60.5 64.5 60.5S58.5 57 58.5 51Z"/><circle cx="62.5" cy="54.3" r="1.5" fill="#fff"/></g><path d="M22 50.5H44M56 50.5H78" stroke="#5a5350" stroke-width="3" stroke-linecap="round"/><ellipse cx="22" cy="68" rx="5" ry="3.4" fill="#ff5714"/><ellipse cx="78" cy="68" rx="5" ry="3.4" fill="#ff5714"/><path fill="#ff9d6e" d="M45 65.5C45 64 47 63.5 50 63.5S55 64 55 65.5C55 67.7 51.8 69.8 50 69.8S45 67.7 45 65.5Z"/><path d="M44 74.5Q47 72.5 50 73.5 53 72.5 56 74.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M8 62 17 63.5M7 71 16.5 70M92 62 83 63.5M93 71 83.5 70" stroke="#8d8682" stroke-width="1.5" stroke-linecap="round"/></g></g></g><g class="c-perro"><g class="c-brazo"><path d="M80 101C100 113 124 114 142 103" fill="none" stroke="#ff6a1f" stroke-width="17" stroke-linecap="round"/><path d="M139 99 144 104M133 103 137 109" stroke="#191615" stroke-width="2" stroke-linecap="round"/></g><g class="c-cabeza"><g transform="translate(-1 -3) rotate(9 50 60)"><g fill="#ff6a1f"><path d="M50 16C72 16 86 31 86 53 86 75 71 88 50 88S14 75 14 53C14 31 28 16 50 16Z"/></g><path fill="#ffe7d3" d="M57 38C62 31 74 31 80 39 86 48 84 62 78 68 72 72 64 66 60 60 55 53 54 45 57 38Z"/><path fill="#ffe7d3" d="M50 53C54 53 56 56 60 58.5 66 61.5 69 66 69 71.5 69 81 60 87.5 50 87.5S31 81 31 71.5C31 66 34 61.5 40 58.5 44 56 46 53 50 53Z"/><path fill="#191615"  d="M31 19C24 12 11 14 6 25 1 37 2 52 8 59 12 63 18 61 20 55 22 46 24 35 34 26 36 24 34 21 31 19Z"/><path fill="#191615"  d="M69 19C76 12 89 14 94 25 99 37 98 52 92 59 88 63 82 61 80 55 78 46 76 35 66 26 64 24 66 21 69 19Z"/><path d="M27.5 51Q34.5 40.25 41.5 51" fill="none" stroke="#191615" stroke-width="3.6" stroke-linecap="round"/><path d="M58.5 51Q65.5 40.25 72.5 51" fill="none" stroke="#191615" stroke-width="3.6" stroke-linecap="round"/><ellipse cx="25" cy="62" rx="5" ry="3.6" fill="#ff9d6e"/><ellipse cx="75" cy="62" rx="5" ry="3.6" fill="#ff9d6e"/><path fill="#7a1f12" d="M37 69.5C42 73 47 73 50 70 53 73 58 73 63 69.5 63.5 79 58 85 50 85S36.5 79 37 69.5Z"/><path fill="#ff7f7f" d="M50 76C55 76 58 78.5 57.7 81.5 55.5 84 53 85 50 85S44.5 84 42.3 81.5C42 78.5 45 76 50 76Z"/><path d="M36 68.8C41.5 73.8 47.5 73.5 50 69.5 52.5 73.5 58.5 73.8 64 68.8" fill="none" stroke="#191615" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/><path fill="#191615" d="M41.5 62C41.5 58.7 45.5 57.5 50 57.5S58.5 58.7 58.5 62C58.5 66.3 54 69.7 50 69.7S41.5 66.3 41.5 62Z"/><ellipse cx="47" cy="61" rx="2.5" ry="1.3" fill="#fff" opacity=".85"/></g></g></g></g></svg>`;
+  const HUELLA = '<svg viewBox="0 0 24 24"><path d="M12 11.500c-3 0-5.600 2.800-5.600 5.300 0 1.700 1.300 2.800 2.900 2.800 1.100 0 1.700-.4 2.700-.4s1.600.4 2.700.4c1.600 0 2.900-1.100 2.900-2.800 0-2.500-2.600-5.300-5.600-5.300Z"/><ellipse cx="4.700" cy="11" rx="2" ry="2.600"/><ellipse cx="9" cy="6.300" rx="2.100" ry="2.800"/><ellipse cx="15" cy="6.300" rx="2.100" ry="2.800"/><ellipse cx="19.300" cy="11" rx="2" ry="2.600"/></svg>';
+  const CARGADOR = `<div class="cargador" role="status"><div class="c-escena">${PERSONAJES}</div>
+<p>Buscando a quienes te esperan</p><div class="huellas" aria-hidden="true">${HUELLA.repeat(5)}</div></div>`;
+
+  // El preloader sale al llegar al sitio y al recargar. Entre una página y otra no: sería una espera inventada.
+  let primera = true;
+  try {
+    primera = !sessionStorage.getItem('visto');
+    sessionStorage.setItem('visto', '1');
+  } catch { /* sin almacenamiento, se muestra siempre */ }
+  const conCargador = primera || performance.getEntriesByType('navigation')[0]?.type === 'reload';
+  if (conCargador) raiz.classList.add('cargando');
+
+  // El controlador avisa con el evento "avance" cuántas huellas van: datos, dibujo y fotos.
+  // Cada una se marca a su paso, y a los 6 segundos se retira aunque algo no haya respondido.
+  function seguirCarga(caja) {
+    const huellas = [...caja.querySelectorAll('.huellas svg')];
+    let meta = 1, dadas = 0;
+    const retirar = () => {
+      clearInterval(paso);
+      if (caja.classList.contains('sale')) return;
+      caja.classList.add('sale');
+      raiz.classList.remove('cargando');
+      setTimeout(() => {
+        caja.remove();
+        document.dispatchEvent(new Event('descubierto'));
+      }, 1000);
+    };
+    const paso = setInterval(() => {
+      if (dadas < meta) huellas[dadas++].classList.add('dada');
+      else if (dadas === huellas.length) retirar();
+    }, 160);
+    document.addEventListener('avance', e => { meta = Math.max(meta, e.detail); });
+    setTimeout(retirar, 6000);
+  }
+
+  const parte = (nombre, html, alPoner) => customElements.define(nombre, class extends HTMLElement {
+    connectedCallback() {
+      if (this.firstChild || !html) return;
+      this.innerHTML = html;
+      alPoner?.(this.firstElementChild);
+    }
+  });
+  parte('sitio-cargador', conCargador && CARGADOR, seguirCarga);
+  parte('sitio-cabecera', CABECERA);
+  parte('sitio-pie', PIE);
+  parte('sitio-ficha', FICHA);
+})();
