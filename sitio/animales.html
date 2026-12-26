@@ -27,6 +27,7 @@
 <link rel="modulepreload" href="js/vista/ficha.js">
 <link rel="modulepreload" href="js/vista/paginas.js">
 <link rel="modulepreload" href="js/vista/buscador.js">
+<link rel="modulepreload" href="js/vista/baraja.js">
 <link rel="stylesheet" href="css/estilos.css">
 <script src="js/partes.js"></script>
 </head>
@@ -39,10 +40,10 @@
   <h1>Encuentra a tu compañero</h1>
   <label class="busqueda"><span class="oculto">Buscar por nombre, ciudad o carácter</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 11a6.500 6.500 0 1 0 13 0 6.500 6.500 0 1 0-13 0M16 16l4.500 4.500"/></svg>
     <input name="q" type="search" form="filtros" placeholder="Nombre, ciudad o carácter" autocomplete="off" enterkeyhint="search"></label>
+  <ul id="atajos" aria-label="Búsquedas rápidas"></ul>
 </div></div>
 <div class="ancho buscador">
 <div class="barra">
-  <div class="b-cabeza"><h2>Filtros</h2><button type="button" class="enlace" id="quitar-todos" hidden>Quitar todos</button></div>
   <div id="especies"></div>
   <form id="filtros" popover role="search" aria-label="Filtros">
     <div class="f-cabeza"><h2>Filtros</h2>
@@ -61,14 +62,20 @@
   <div class="resumen">
     <h2 id="cuenta" tabindex="-1">Cargando animales…</h2>
     <p id="cuenta-voz" class="oculto" role="status"></p>
+    <button type="button" class="enlace" id="quitar-todos" hidden>Quitar filtros</button>
     <a class="enlace" id="salir-guardados" href="animales.html" hidden>Ver todos los animales</a>
     <label class="orden"><span>Ordenar</span><select name="orden" form="filtros">
       <option value="">Mezcla de albergues</option><option value="jovenes">Más jóvenes primero</option><option value="mayores">Mayores primero</option><option value="nombre">Nombre, de la A a la Z</option>
     </select></label>
+    <fieldset class="segmento" id="vistas"><legend class="oculto">Cómo verlos</legend>
+      <label><input type="radio" name="ver" value="" form="filtros" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Todos juntos</span></label>
+      <label><input type="radio" name="ver" value="uno" form="filtros"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7zM3.500 7v10M20.500 7v10"/></svg>Uno a uno</span></label>
+    </fieldset>
   </div>
   <div id="elegidos"></div>
   <p id="idos" hidden></p>
   <ul id="lista" class="tarjetas" aria-busy="true"><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li></ul>
+  <section id="baraja" aria-label="Uno a uno" hidden></section>
   <div id="vacio" hidden></div>
   <div id="mas" hidden><p id="van"></p><progress id="avance" aria-hidden="true"></progress><button type="button" class="boton primario"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></i></button></div>
   <div id="sin-datos"></div>

@@ -21,7 +21,7 @@ typography:
 
 **Idea.** Los animales son los protagonistas: salen de su foto, recortados, y se paran delante de letras enormes y círculos. La dirección viene de cuatro referencias elegidas por zandro (PawNest, Pawtify, HAUS y MindWell); se toma su lenguaje, no sus marcas, textos ni fotos.
 
-**Limpio y actual.** Zandro pidió que se vea más profesional, moderno y estético (2026-12-26). La cabecera es una píldora blanca que flota sobre el comienzo de cada página; en el celular el menú flota abajo. Botones y pestañas son píldoras, con la flecha en un círculo. Los campos del buscador no llevan caja, solo una línea que los separa. Las sombras son suaves y solo para lo que flota (`--sombra`).
+**Limpio y actual.** Zandro pidió que se vea más profesional, moderno y estético (2026-12-26). La cabecera es una barra blanca de lado a lado, pegada arriba, con una línea durazno bajo la página actual: probamos una píldora flotante y zandro prefirió esta. En el celular el menú flota abajo. Botones y pestañas son píldoras, con la flecha en un círculo. Los campos del buscador no llevan caja, solo una línea que los separa. Las sombras son suaves y solo para lo que flota (`--sombra`).
 
 **Logo.** Un cachorro feliz que abraza a un gato serio, y el nombre en letras redondeadas (Fredoka, licencia OFL, convertidas a trazos). `sitio/logo.svg` va sobre fondos claros. `sitio/icono.svg`, solo el cachorro con borde blanco, es para la pestaña del navegador y fondos oscuros.
 
@@ -43,7 +43,15 @@ typography:
 
 **Crédito.** Zandro quiere que se note que la web fue creada por [toca.pe](https://toca.pe/): es el último bloque del pie en todas las páginas, la única banda oscura del pie, de lado a lado, con el nombre en blanco y en grande. El botón de volver arriba se aparta para no taparla.
 
-**Animales.** En computadora los filtros están siempre a la vista, en un panel al costado que acompaña al bajar: se elige con un toque, sin abrir nada, y "Quitar todos" los limpia. Por debajo de 960 px quedan a la vista Todos, Perros y Gatos, y el resto sube en un panel desde abajo. El resultado se dice en una frase ("12 perras pequeñas en Lima"). La lista carga por tandas de filas completas con "Ver más", se puede ordenar por edad o por nombre, y los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
+**Animales.** Zandro pidió que sea más interactiva y fácil de usar (2026-12-26). Se puede empezar de tres maneras, de la más rápida a la más precisa:
+
+- **Búsquedas rápidas.** Bajo el título, seis botones con la cara de un animal (cachorros, mayores, pequeños, grandes y las dos ciudades con más animales). Cada uno dice cuántos hay con lo que ya se eligió, se suma a los demás filtros y se quita con otro toque.
+- **Barra de filtros.** Una píldora que acompaña al bajar: Todos, Perros y Gatos a la vista, y edad, tamaño, sexo, ciudad y quién publica en desplegables. El botón muestra lo elegido, en oscuro. Se abre uno por vez, sobre el listado, sin mover la página. Reemplaza al panel del costado, que le quitaba una columna a las fotos. Por debajo de 960 px, lo que no es la especie sube en un panel desde abajo.
+- **Buscador**, por nombre, ciudad o carácter.
+
+El resultado se dice en una frase ("12 perras pequeñas en Lima"), con "Quitar filtros" al lado. Se ve de dos formas: "Todos juntos", el listado por tandas de filas completas con "Ver más", o "Uno a uno", una carta grande con lo que el animal cuenta de sí. Se pasa al siguiente con las flechas, el teclado o deslizando la carta, y detrás asoman los que siguen. Deslizar solo avanza o retrocede: no descarta ni guarda a nadie. La forma de ver y los filtros quedan en la dirección, para compartirla o volver.
+
+Los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
 
 **Conoce a algunos.** En Inicio, cinco pestañas (menos de 1 año, de 1 a 7, 8 o más, gatos y Lima) cambian a los animales: uno en grande, con su silueta, sus datos y lo que cuenta de sí, y los demás en las tarjetas del listado. Un enlace lleva a todos los de ese grupo. Cambian cada día, son solo de albergues y se evita mostrar juntos a hermanos casi idénticos (`algunos` en `sitio/js/modelo.js`).
 
@@ -77,7 +85,7 @@ typography:
 
 **Al bajar.** Cada cosa llega a su manera y una sola vez: los títulos salen de su línea, las fotos se destapan de abajo hacia arriba, las filas suben y los animales se asoman. Pasada una pantalla aparece el botón para volver arriba, con un anillo que marca cuánto va de la página.
 
-**Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sale del círculo de la flecha y cubre el botón; una píldora clara sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
+**Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sale del círculo de la flecha y cubre el botón; una línea oscura sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
 
 **Movimiento.** Al entrar a Inicio suben la palabra, el círculo y los animales. Entre páginas el contenido se funde y la cabecera se queda quieta. La foto elegida crece hasta la ficha, y el siguiente animal entra desde el lado hacia el que se avanza. En pantallas táctiles no se pierde nada, y todo se desactiva, también la inercia, si la persona pide menos movimiento.
 
@@ -88,7 +96,7 @@ typography:
 - **Más de 1700 px:** crecen juntos el ancho útil (`--tope`), la letra y los botones. Por eso las medidas de los controles van en `rem`.
 - **Menos de 1180 px:** la cabecera deja de mostrar el buscador. El corazón lleva la palabra "Guardados" siempre que cabe.
 - **Menos de 1080 px:** los albergues van de dos en dos.
-- **Menos de 960 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista.
+- **Menos de 960 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista. Las búsquedas rápidas se deslizan de lado.
 - **Menos de 860 px (tablet en vertical):** menú abajo, portada en columna con el titular a la izquierda y la cifra del día a la derecha, ficha como hoja centrada y cada paso con su dibujo al lado.
 - **Menos de 700 px:** las secciones pasan a una columna y las fotos del listado a dos.
 - **Menos de 520 px (celular):** ficha a pantalla completa y especies con el número en un segundo renglón, para que quepan las cuatro.

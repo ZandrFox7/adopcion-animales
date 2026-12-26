@@ -148,6 +148,20 @@ export class Animales {
     return this.filtrar({ ...filtros, [campo]: valor }).length;
   }
 
+  // Quien representa a un grupo en las búsquedas rápidas: de albergue y, si se puede, con silueta (sale entero en su foto).
+  ejemplo(filtros, campo, valor) {
+    const deAlbergue = f => this.filtrar({ ...f, [campo]: valor }).filter(a => a.foto && !a.particular);
+    const ahora = deAlbergue(filtros), grupo = ahora.length ? ahora : deAlbergue({});
+    const conSilueta = grupo.filter(a => a.recorte), lista = conSilueta.length ? conSilueta : grupo;
+    // Cada grupo empieza en otro lugar, para que no se repita el mismo animal en todos.
+    return lista[[...valor].reduce((t, l) => t + l.charCodeAt(0), 0) % lista.length];
+  }
+
+  ciudadesConMas(cantidad) {
+    const n = c => this.lista.filter(a => a.ciudad === c).length;
+    return this.ciudades().sort((a, b) => n(b) - n(a)).slice(0, cantidad);
+  }
+
   buscarPorId(id) {
     return this.lista.find(a => a.id === id);
   }

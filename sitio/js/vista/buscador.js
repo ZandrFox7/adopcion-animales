@@ -1,5 +1,5 @@
 // Vista: la página Animales, con su barra de filtros y su lista.
-import { $, cuantos, nodo, botonNuevo, enlace, icono, tarjeta } from './piezas.js';
+import { $, cuantos, nodo, botonNuevo, enlace, foto, icono, tarjeta } from './piezas.js';
 
 export const FILTROS = ['q', 'especie', 'edad', 'tamano', 'sexo', 'ciudad', 'fuente'];
 const GRUPOS = {
@@ -24,11 +24,11 @@ export function medirTanda() {
 }
 const NINGUNO = Object.fromEntries(FILTROS.map(f => [f, '']));
 // Todo lo que la dirección puede traer, vacío.
-export const NADA = { ...NINGUNO, guardados: '', orden: '' };
+export const NADA = { ...NINGUNO, guardados: '', orden: '', ver: '' };
 
 const form = $('filtros'), barra = $('grupos');
-const ANCHA = matchMedia('(min-width:961px)'); // con los filtros al costado de la lista
-const radios = campo => [...form.elements].filter(e => e.type === 'radio' && (!campo || e.name === campo));
+const ANCHA = matchMedia('(min-width:961px)'); // con los filtros en la barra
+const radios = campo => [...form.elements].filter(e => e.type === 'radio' && (campo ? e.name === campo : e.name in GRUPOS));
 let omitidos = [];
 
 export function leerFiltros() {
@@ -54,7 +54,7 @@ export function ponerFiltros(valores = {}) {
 }
 
 // Dibuja los filtros. Las ciudades y las fuentes dependen de los datos.
-// En pantallas anchas están siempre a la vista, al costado de la lista; en el celular van en un panel.
+// En pantallas anchas cada uno es un botón de la barra que abre sus opciones; en el celular van todos en un panel.
 export function mostrarOpciones({ ciudad, fuente }) {
   for (const c of ciudad) GRUPOS.ciudad.opciones[c] = c;
   GRUPOS.ciudad.opciones['sin-dato'] = 'Sin indicar';
@@ -70,18 +70,80 @@ export function mostrarOpciones({ ciudad, fuente }) {
       label.append(radio, caja);
       return label;
     }));
-    // Van de dos en dos: si sobra una, "Cualquiera" ocupa toda la línea.
     lista.id = `g-${campo}`;
-    lista.classList.toggle('impar', Object.keys(opciones).filter(v => v !== 'sin-dato').length % 2 === 1);
-    return lista;
+    if (deEspecie) return lista;
+    const filtro = nodo('div', '', 'filtro'), boton = botonNuevo('', 'f-boton', () => desplegar(filtro.classList.contains('abierto') ? null : filtro));
+    boton.append(nodo('span', titulo), icono('m6 9.500 6 6 6-6'));
+    boton.setAttribute('aria-controls', lista.id);
+    boton.ariaExpanded = 'false';
+    filtro.dataset.campo = campo;
+    filtro.append(boton, lista);
+    return filtro;
   });
   $('especies').replaceChildren(especie);
   barra.replaceChildren(...otros);
 }
 
+// Un filtro abierto a la vez: al abrir uno se cierra el anterior.
+function desplegar(filtro) {
+  for (const f of barra.children) {
+    f.classList.toggle('abierto', f === filtro);
+    f.firstElementChild.ariaExpanded = f === filtro;
+  }
+  filtro?.querySelector('input:checked').focus({ preventScroll: true });
+}
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.filtro')) desplegar(null); });
+barra.addEventListener('focusout', e => { if (e.relatedTarget && !e.relatedTarget.closest('.filtro.abierto')) desplegar(null); });
+barra.addEventListener('keydown', e => {
+  const abierto = barra.querySelector('.abierto');
+  if (!abierto || e.key !== 'Escape' && e.key !== 'Enter') return;
+  e.preventDefault();
+  desplegar(null);
+  abierto.firstElementChild.focus();
+});
+// Con el mouse, elegir cierra. Las flechas del teclado también eligen, pero siguen dentro.
+barra.addEventListener('click', e => {
+  const abierto = e.target.closest('.filtro.abierto');
+  if (!abierto || !e.target.matches('input') || !e.detail) return;
+  desplegar(null);
+  abierto.firstElementChild.focus({ preventScroll: true });
+});
+
+// Búsquedas que se hacen en un toque, cada una con la foto de un animal que la cumple. Tocar otra vez la quita.
+// contar y ejemplo reciben (campo, valor) y respetan los demás filtros puestos.
+let ATAJOS = [];
+export function ponerAtajos(ciudades, accion) {
+  ATAJOS = [['edad', 'menos-1', 'Cachorros'], ['edad', '8-mas', 'Mayores'], ['tamano', 'pequeño', 'Pequeños'], ['tamano', 'grande', 'Grandes'],
+    ...ciudades.map(c => ['ciudad', c, `En ${c}`])];
+  $('atajos').replaceChildren(...ATAJOS.map(([campo, valor, texto]) => {
+    const li = nodo('li'), boton = botonNuevo('', 'atajo', () => {
+      ponerFiltros({ [campo]: boton.ariaPressed === 'true' ? '' : valor });
+      accion();
+    }), letrero = nodo('span');
+    letrero.append(nodo('b', texto), nodo('small'));
+    boton.append(nodo('span', '', 'cara'), letrero);
+    li.append(boton);
+    return li;
+  }));
+}
+function mostrarAtajos(filtros, contar, ejemplo) {
+  for (const [i, [campo, valor]] of ATAJOS.entries()) {
+    const boton = $('atajos').children[i].firstElementChild, [cara, letrero] = boton.children;
+    const n = contar(campo, valor), animal = ejemplo(campo, valor);
+    boton.ariaPressed = filtros[campo] === valor;
+    boton.disabled = !n && filtros[campo] !== valor;
+    letrero.lastChild.textContent = cuantos(n);
+    if (cara.dataset.animal === animal?.id) continue;
+    cara.dataset.animal = animal?.id || '';
+    cara.replaceChildren(animal ? foto(animal, { pronto: true }) : icono(DIBUJOS.perro));
+  }
+}
+
 export function alFiltrar(accion) {
   $('contenido').addEventListener('input', accion);
   form.addEventListener('submit', e => { e.preventDefault(); document.activeElement.blur(); });
+  // Al cambiar de vista, los resultados suben para que la carta quepa entera.
+  $('vistas').addEventListener('change', () => $('resultados').scrollIntoView());
   const poner = valores => { ponerFiltros(valores); accion(); $('cuenta').focus({ preventScroll: true }); };
   // Dentro del panel no se cierra ni se mueve nada: se puede seguir eligiendo.
   $('limpiar').addEventListener('click', () => {
@@ -108,7 +170,7 @@ export function alPedirMas(accion) {
 
 // Al filtrar con la lista ya avanzada, vuelve al primer resultado.
 export function volverAlInicio() {
-  const tope = ANCHA.matches ? 0 : document.querySelector('.barra').offsetHeight;
+  const tope = document.querySelector('.barra').offsetHeight;
   if ($('resultados').getBoundingClientRect().top < tope - 1) $('resultados').scrollIntoView({ behavior: 'instant' });
 }
 
@@ -198,7 +260,7 @@ export function mostrarIdos(idos, quitar) {
 
 // contar(campo, valor) dice cuántos animales quedarían al cambiar solo ese filtro.
 // sinIndicar: por cada dato pedido, cuántos quedan fuera porque su fuente no lo publica.
-export function mostrarLista(animales, total, { tandas, contar, sinIndicar }) {
+export function mostrarLista(animales, total, { tandas, contar, ejemplo, sinIndicar }) {
   const f = leerFiltros(), n = animales.length;
   const activos = FILTROS.filter(c => f[c]);
   const nombre = c => c === 'q' ? `“${f.q}”` : f[c] === 'sin-dato' ? `${GRUPOS[c].titulo} sin indicar` : GRUPOS[c].opciones[f[c]];
@@ -207,6 +269,14 @@ export function mostrarLista(animales, total, { tandas, contar, sinIndicar }) {
     if (radio.value || radio.name === 'especie') radio.nextElementSibling.lastChild.textContent = c;
     radio.disabled = !!radio.value && !c && !radio.checked;
   }
+  // Cada filtro de la barra dice qué tiene elegido.
+  for (const filtro of barra.children) {
+    const c = filtro.dataset.campo, boton = filtro.firstElementChild;
+    boton.classList.toggle('puesto', !!f[c]);
+    boton.firstElementChild.textContent = f[c] ? nombre(c) : GRUPOS[c].titulo;
+    boton.ariaLabel = f[c] ? `${GRUPOS[c].titulo}: ${nombre(c)}` : GRUPOS[c].titulo;
+  }
+  mostrarAtajos(f, contar, ejemplo);
   $('activos').textContent = activos.filter(c => c !== 'q' && c !== 'especie').length || '';
   $('cuenta').textContent = !n ? f.guardados && !activos.length ? 'Tus guardados' : 'Sin resultados'
     : activos.length || f.guardados ? frase(n, f) : `${cuantos(total)} buscan casa`;
@@ -216,7 +286,10 @@ export function mostrarLista(animales, total, { tandas, contar, sinIndicar }) {
   // Sin nadie guardado todavía, los filtros no tienen qué filtrar.
   document.body.classList.toggle('sin-guardados', !n && !!f.guardados && !activos.length);
   $('salir-guardados').hidden = !f.guardados || !n && !activos.length;
-  document.querySelector('.orden').hidden = n < 2;
+  const uno = f.ver === 'uno' && n > 0;
+  document.querySelector('.orden').hidden = $('vistas').hidden = n < 2;
+  $('lista').hidden = uno;
+  $('baraja').hidden = !uno;
   $('ver-panel').textContent = n ? `Ver ${cuantos(n)}` : 'Ningún animal coincide';
   // Lo elegido se ve, y se quita, justo encima de la lista.
   $('elegidos').replaceChildren(...activos.filter(c => c !== 'especie').map(c => {
@@ -236,6 +309,7 @@ export function mostrarLista(animales, total, { tandas, contar, sinIndicar }) {
   $('lista').removeAttribute('aria-busy');
   $('lista').replaceChildren(...tarjetas(animales, 0, tandas * porTanda));
   mostrarAvance(n, tandas);
+  if (uno) $('mas').hidden = true;
 
   $('vacio').hidden = !!n;
   if (n) return;
@@ -262,4 +336,4 @@ form.addEventListener('keydown', e => {
   paradas.at(e.shiftKey ? -1 : 0).focus();
 });
 // Si la ventana se agranda con el panel abierto, los filtros vuelven a su lugar.
-ANCHA.addEventListener('change', () => { if (ANCHA.matches && form.matches(':popover-open')) form.hidePopover(); });
+ANCHA.addEventListener('change', () => { desplegar(null); if (ANCHA.matches && form.matches(':popover-open')) form.hidePopover(); });

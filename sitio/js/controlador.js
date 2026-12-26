@@ -56,7 +56,7 @@ const paginas = {
 
   // Los filtros, el orden y cuánto se ha pedido ver también quedan en la dirección.
   async animales() {
-    const buscador = await import('./vista/buscador.js');
+    const [buscador, { mostrarBaraja }] = await Promise.all([import('./vista/buscador.js'), import('./vista/baraja.js')]);
     const leer = () => new URLSearchParams(location.search);
     const tandaPedida = () => Math.max(1, Math.trunc(leer().get('pagina')) || 1);
     // sumar: agrega la tanda siguiente sin volver a dibujar las tarjetas que ya están.
@@ -71,10 +71,12 @@ const paginas = {
       buscador.mostrarLista(animales, modelo.lista.length, {
         tandas,
         contar: (campo, valor) => modelo.contar(filtros, campo, valor),
+        ejemplo: (campo, valor) => modelo.ejemplo(filtros, campo, valor),
         sinIndicar: modelo.sinIndicar(filtros),
       });
       buscador.mostrarIdos(filtros.guardados ? guardados.todos().filter(g => !modelo.buscarPorId(g.id)) : [], ids => guardados.quitar(ids));
       ponerVecinos(animales);
+      mostrarBaraja(filtros.ver === 'uno' ? animales : []);
       return tandas;
     };
     // dibujada: la búsqueda que muestra la lista. Abrir o cerrar una ficha no la cambia.
@@ -87,14 +89,16 @@ const paginas = {
       tandas = n;
     };
     buscador.mostrarOpciones({ fuente: modelo.fuentes(), ciudad: modelo.ciudades() });
-    buscador.ponerFiltros(Object.fromEntries(leer()));
-    guardar(dibujar(tandaPedida()));
-    buscador.mostrarRetirado(location.hash.startsWith('#animal=') && !direccion.animal());
-    buscador.alFiltrar(() => {
+    const refrescar = () => {
       guardar(dibujar(1));
       buscador.mostrarRetirado(false);
       buscador.volverAlInicio();
-    });
+    };
+    buscador.ponerAtajos(modelo.ciudadesConMas(2), refrescar);
+    buscador.ponerFiltros(Object.fromEntries(leer()));
+    guardar(dibujar(tandaPedida()));
+    buscador.mostrarRetirado(location.hash.startsWith('#animal=') && !direccion.animal());
+    buscador.alFiltrar(refrescar);
     buscador.alPedirMas(() => guardar(dibujar(tandas + 1, true)));
     addEventListener('popstate', () => {
       if (location.search === dibujada) return;
