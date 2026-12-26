@@ -3,16 +3,16 @@ name: Animales en adopción
 colors:
   papel: "#faf3ec"
   blanco: "#ffffff"
-  tinta: "#4a3a33"
+  tinta: "#3d2f29"
   tenue: "#6f5e55"
-  oscuro: "#6b5346"
+  oscuro: "#4a372e"
   vivo: "#f8c3a3"
   acento: "#a34a27"
   acento-grande: "#c66a3e"
   tono: "#fdeadf"
   tono-2: "#e3f0f5"
   cielo: "#d3e9f1"
-  palabra: "#97c8dc"
+  palabra: "#8dc2d8"
 typography:
   titulares: Fredoka
   texto: Nunito
@@ -20,6 +20,8 @@ typography:
 # Diseño
 
 **Idea.** Los animales son los protagonistas: salen de su foto, recortados, y se paran delante de letras enormes y círculos. La dirección viene de cuatro referencias elegidas por zandro (PawNest, Pawtify, HAUS y MindWell); se toma su lenguaje, no sus marcas, textos ni fotos.
+
+**Limpio y actual.** Zandro pidió que se vea más profesional, moderno y estético (2026-12-26). La cabecera es una píldora blanca que flota sobre el comienzo de cada página; en el celular el menú flota abajo. Botones y pestañas son píldoras, con la flecha en un círculo. Los campos del buscador no llevan caja, solo una línea que los separa. Las sombras son suaves y solo para lo que flota (`--sombra`).
 
 **Logo.** Un cachorro feliz que abraza a un gato serio, y el nombre en letras redondeadas (Fredoka, licencia OFL, convertidas a trazos). `sitio/logo.svg` va sobre fondos claros. `sitio/icono.svg`, solo el cachorro con borde blanco, es para la pestaña del navegador y fondos oscuros.
 
@@ -31,7 +33,7 @@ typography:
 
 **Color.** Colores pastel, por pedido de zandro (2026-12-26): el negro con naranja intenso le pareció demasiado llamativo para una página de adopción, y antes había descartado un verde bosque. El fondo es crema (`--papel`), y las secciones con color alternan un durazno (`--tono`) y un celeste (`--tono-2`) muy claros. En lugar de negro se usa marrón: `--tinta` para las letras y `--oscuro` para los botones. `--vivo`, el durazno del círculo, marca lo elegido (la página actual, la especie) y las flechas, siempre con letra oscura encima. Para letras de color sobre fondo claro se usa `--acento`, o `--acento-grande` desde 24 px. Todo texto cumple 4,5 a 1 (3 a 1 en titulares grandes). La palabra gigante de la portada es decorado y va más clara: lo que dice se repite en el titular. Los nombres de las variables dicen para qué sirve cada color, así que cambiar la paleta es cambiar el bloque del inicio del CSS.
 
-**Franjas.** Las secciones van de borde a borde y se distinguen por su fondo (crema, blanco, durazno o celeste), no por cajas redondeadas. Nunca hay dos franjas seguidas del mismo color, y antes del pie queda crema a la vista, para que las mascotas del logo se recorten bien.
+**Franjas.** Las secciones con color son paneles anchos de esquinas redondeadas (`--panel`), con un poco de crema a los lados. Nunca hay dos franjas seguidas del mismo color, y antes del pie queda crema a la vista, para que las mascotas del logo se recorten bien.
 
 **Tipografía.** Fredoka, la letra del logo, para los titulares y los nombres; Nunito para todo lo demás. Las dos son redondeadas, libres (OFL) y se sirven desde `sitio/tipografia/`. Reemplazan a Archivo gruesa y en mayúsculas porque a zandro le pareció que "quiere vender algo" (2026-12-26). Todo va con mayúscula solo al inicio, los titulares grandes con peso medio (500) y sin juntar las letras.
 
@@ -63,9 +65,9 @@ typography:
 
 **El arco.** La media luna de la portada se repite como forma propia del sitio: el arco detrás del animal en grande, las puertas de "Quiénes publican" y las fotos de Albergues. Los encabezados terminan en una curva suave.
 
-**Tarjeta de animal.** Blanca, con la foto dentro. La edad va sobre la foto, porque es lo primero que se compara; debajo, el nombre, el sexo y el tamaño en una línea, y quién lo publica.
+**Tarjeta de animal.** Blanca, con la foto dentro. La edad va sobre la foto, porque es lo primero que se compara; debajo, el nombre, el sexo y el tamaño en una línea, y quién lo publica. En la ficha, edad, tamaño, sexo y ciudad van en casillas iguales, una al lado de la otra.
 
-**Formas.** Franjas de borde a borde sin radio; fotos de 20 px de radio; tarjetas y ventanas de 28 px; botones de 12 px con la flecha en un cuadro durazno. Datos, filtros y enlaces cortos, en forma de píldora. Los albergues y los pasos van en tarjetas; las demás listas se separan con líneas.
+**Formas.** Paneles de 28 a 44 px de radio; tarjetas de animales de 24 px con la foto de lado a lado; demás tarjetas y ventanas de 28 px; botones en píldora con la flecha en un círculo durazno. Datos, filtros y enlaces cortos, en forma de píldora. Los albergues y los pasos van en tarjetas; las demás listas se separan con líneas.
 
 **Ventanas.** La ficha y los filtros comparten el mismo fondo oscuro desenfocado, esquinas de 28 a 30 px, botón de cerrar arriba a la derecha y botones de acción siempre a la vista abajo. Solo se desliza el texto, entre la barra y los botones, con una barra delgada separada del borde. En la ficha, la foto va en su propio marco y la ventana toma su forma: se ve entera, con la firma de quien la tomó, y si sobra espacio lo llena la misma foto desenfocada. Al bajar, el nombre pasa a la barra. En el celular, al deslizar la foto se pasa al siguiente animal.
 
@@ -75,7 +77,7 @@ typography:
 
 **Al bajar.** Cada cosa llega a su manera y una sola vez: los títulos salen de su línea, las fotos se destapan de abajo hacia arriba, las filas suben y los animales se asoman. Pasada una pantalla aparece el botón para volver arriba, con un anillo que marca cuánto va de la página.
 
-**Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sale del cuadro de la flecha y cubre el botón; una línea sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
+**Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sale del círculo de la flecha y cubre el botón; una píldora clara sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
 
 **Movimiento.** Al entrar a Inicio suben la palabra, el círculo y los animales. Entre páginas el contenido se funde y la cabecera se queda quieta. La foto elegida crece hasta la ficha, y el siguiente animal entra desde el lado hacia el que se avanza. En pantallas táctiles no se pierde nada, y todo se desactiva, también la inercia, si la persona pide menos movimiento.
 
