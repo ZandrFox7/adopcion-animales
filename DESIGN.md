@@ -43,7 +43,15 @@ typography:
 
 **Crédito.** Zandro quiere que se note que la web fue creada por [toca.pe](https://toca.pe/): es el último bloque del pie en todas las páginas, la única banda oscura del pie, de lado a lado, con el nombre en blanco y en grande. El botón de volver arriba se aparta para no taparla.
 
-**Animales.** En computadora los filtros están siempre a la vista, en un panel al costado que acompaña al bajar: se elige con un toque, sin abrir nada, y "Quitar todos" los limpia. Por debajo de 960 px quedan a la vista Todos, Perros y Gatos, y el resto sube en un panel desde abajo. El resultado se dice en una frase ("12 perras pequeñas en Lima"). La lista carga por tandas de filas completas con "Ver más", se puede ordenar por edad o por nombre, y los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
+**Animales.** Zandro pidió que sea más interactiva y fácil de usar (2026-12-26). Se puede empezar de tres maneras, de la más rápida a la más precisa:
+
+- **Búsquedas rápidas.** Bajo el título, seis botones con la cara de un animal (cachorros, mayores, pequeños, grandes y las dos ciudades con más animales). Cada uno dice cuántos hay con lo que ya se eligió, se suma a los demás filtros y se quita con otro toque.
+- **Barra de filtros.** Una píldora que acompaña al bajar: Todos, Perros y Gatos a la vista, y edad, tamaño, sexo, ciudad y quién publica en desplegables. El botón muestra lo elegido, en oscuro. Se abre uno por vez, sobre el listado, sin mover la página. Reemplaza al panel del costado, que le quitaba una columna a las fotos. Por debajo de 960 px, lo que no es la especie sube en un panel desde abajo.
+- **Buscador**, por nombre, ciudad o carácter.
+
+El resultado se dice en una frase ("12 perras pequeñas en Lima"), con "Quitar filtros" al lado. Se ve de dos formas: "Todos juntos", el listado por tandas de filas completas con "Ver más", o "Uno a uno", una carta grande con lo que el animal cuenta de sí. Se pasa al siguiente con las flechas, el teclado o deslizando la carta, y detrás asoman los que siguen. Deslizar solo avanza o retrocede: no descarta ni guarda a nadie. La forma de ver y los filtros quedan en la dirección, para compartirla o volver.
+
+Los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
 
 **Conoce a algunos.** En Inicio, cinco pestañas (menos de 1 año, de 1 a 7, 8 o más, gatos y Lima) cambian a los animales: uno en grande, con su silueta, sus datos y lo que cuenta de sí, y los demás en las tarjetas del listado. Un enlace lleva a todos los de ese grupo. Cambian cada día, son solo de albergues y se evita mostrar juntos a hermanos casi idénticos (`algunos` en `sitio/js/modelo.js`).
 
@@ -88,7 +96,7 @@ typography:
 - **Más de 1700 px:** crecen juntos el ancho útil (`--tope`), la letra y los botones. Por eso las medidas de los controles van en `rem`.
 - **Menos de 1180 px:** la cabecera deja de mostrar el buscador. El corazón lleva la palabra "Guardados" siempre que cabe.
 - **Menos de 1080 px:** los albergues van de dos en dos.
-- **Menos de 960 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista.
+- **Menos de 960 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista. Las búsquedas rápidas se deslizan de lado.
 - **Menos de 860 px (tablet en vertical):** menú abajo, portada en columna con el titular a la izquierda y la cifra del día a la derecha, ficha como hoja centrada y cada paso con su dibujo al lado.
 - **Menos de 700 px:** las secciones pasan a una columna y las fotos del listado a dos.
 - **Menos de 520 px (celular):** ficha a pantalla completa y especies con el número en un segundo renglón, para que quepan las cuatro.

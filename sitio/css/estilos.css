@@ -219,41 +219,74 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .cabezal h1{font-size:min(clamp(1.75rem,1.1rem + 2.4vw,3.25rem),7.7vw);font-family:var(--titular);font-weight:500;line-height:1.05}
 .cabezal input{height:3.5rem;border-color:#fff;color:var(--tinta);font-size:1.125rem}.cabezal .busqueda svg{color:var(--tinta)}
 [data-pagina=animales] #cabecera{position:static}html[data-pagina=animales]{scroll-padding-top:0}
-/* Los filtros acompañan a la lista, siempre abiertos: se ve qué se puede elegir y qué está elegido */
-.buscador{display:grid;grid-template-columns:21rem minmax(0,1fr);align-items:start;gap:0 clamp(20px,2.4vw,36px);padding-top:clamp(14px,1.4vw,22px)}
-.barra{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow-y:auto;box-shadow:0 1px 2px rgb(61 47 41/.05);scrollbar-width:thin;scrollbar-color:var(--linea) transparent;padding:10px 14px 16px;border-radius:var(--radio);background:#fff}
-.b-cabeza{display:flex;align-items:center;justify-content:space-between;min-height:2.75rem;margin-bottom:4px}.b-cabeza h2{font-size:1.5rem}
-#especies{margin-bottom:16px}#especies label>span{min-height:2.625rem;padding-inline:8px}#especies svg{width:1.25rem;height:1.25rem}#especies small{display:none}
+/* Búsquedas rápidas: la cara de un animal del grupo, qué es y cuántos hay */
+#atajos{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,.9vw,14px)}
+.atajo{display:flex;align-items:center;gap:12px;width:100%;padding:7px 16px 7px 7px;border-radius:99px;background:rgb(255 255 255/.72);line-height:1.2;transition:background-color var(--t-color),color var(--t-color),translate var(--t-mover) var(--calma)}
+.cara{flex:none;display:grid;place-items:center;width:3.25rem;height:3.25rem;overflow:hidden;border-radius:50%;background:var(--vivo)}
+.cara img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:scale var(--t-foto) var(--calma)}
+.atajo b{display:block;font-size:1.125rem;font-family:var(--titular);font-weight:600;white-space:nowrap}
+.atajo small{color:var(--tenue);font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.atajo[aria-pressed=true]{background:var(--oscuro);color:#fff}.atajo[aria-pressed=true] small{color:var(--sobre-oscuro)}
+.atajo:disabled{opacity:.55;cursor:default}
+/* Los filtros van en una barra que flota y acompaña al bajar. Cada uno abre sus opciones debajo. */
+.buscador{padding-top:clamp(14px,1.4vw,22px)}
+.barra{position:sticky;top:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(18px,1.8vw,28px);padding:8px 10px;border-radius:32px;background:#fff;box-shadow:var(--sombra)}
+#especies label>span{min-height:2.5rem;padding-inline:14px}#especies svg{width:1.25rem;height:1.25rem}#especies small{display:none}
+.f-boton{display:flex;align-items:center;gap:8px;max-width:13rem;min-height:2.875rem;padding:6px 14px 6px 18px;border-radius:99px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background-color var(--t-color),color var(--t-color)}
+.f-boton span{overflow:hidden;text-overflow:ellipsis}.f-boton svg{display:block;width:1.125rem;height:1.125rem;transition:rotate var(--t-mover) var(--calma)}
+.abierto .f-boton{background:var(--papel)}.abierto .f-boton svg{rotate:180deg}
+.f-boton.puesto{background:var(--oscuro);color:#fff}
+.filtro{position:relative}
 /* Los animales sin algún dato se ofrecen al final de la lista; aquí solo se ven si se eligieron */
 label:has([value=sin-dato]:not(:checked)){display:none}
 #filtros{position:static;inset:auto;display:block;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
 .f-cabeza,.f-pie,#abrir-filtros{display:none}
-#grupos{display:grid;gap:14px;overflow:visible;mask:none}
-.opciones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.opciones legend{float:left;grid-column:1/-1;width:100%;font-size:1.0625rem;font-family:var(--titular);font-weight:600;line-height:1.4}
+#grupos{display:flex;flex-wrap:wrap;gap:4px;overflow:visible;mask:none}
+.opciones{display:none;position:absolute;left:0;top:calc(100% + 12px);z-index:2;gap:2px;width:max-content;min-width:15rem;padding:10px;border-radius:24px;background:#fff;box-shadow:0 24px 54px -18px rgb(61 47 41/.34),0 0 0 1px rgb(61 47 41/.05)}
+.abierto .opciones{display:grid;animation:llegar .45s var(--suave)}
+.filtro:last-child .opciones{left:auto;right:0}
+.opciones legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .opciones label{position:relative;display:grid;cursor:pointer}
-.impar label:first-of-type{grid-column:1/-1}
-#g-sexo{grid-template-columns:repeat(3,minmax(0,1fr))}#g-sexo label:first-of-type{grid-column:auto}#g-sexo label:has([value=sin-dato]){grid-column:1/-1}#g-sexo label:not(:has([value=sin-dato])) small{display:none}
 .opciones input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.opciones label>span{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:2.375rem;padding:4px 10px;border:1.5px solid transparent;border-radius:14px;background:var(--papel);font-size:.9063rem;font-weight:650;line-height:1.15;transition:background-color var(--t-color),border-color var(--t-color),color var(--t-color)}
+.opciones label>span{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:2.75rem;padding:4px 16px;border:1.5px solid transparent;border-radius:16px;font-weight:650;line-height:1.15;transition:background-color var(--t-color),border-color var(--t-color),color var(--t-color)}
 .opciones small{color:var(--tenue);font-size:.8438rem;font-weight:550;font-variant-numeric:tabular-nums}
 .opciones input:checked+span{border-color:var(--oscuro);background:var(--oscuro);color:#fff}.opciones input:checked+span small{color:var(--sobre-oscuro)}
 /* "Cualquiera" no es un filtro puesto: solo se marca con el borde */
-.opciones input[value=""]:checked+span{background:none;color:inherit}
+.opciones input[value=""]:checked+span{border-color:transparent;background:var(--papel);color:inherit}
 .opciones input:focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
-.opciones input:disabled{cursor:default}.opciones input:disabled+span{border-style:dashed;color:var(--control)}
-#resultados{scroll-margin-top:14px}
+.opciones input:disabled{cursor:default}.opciones input:disabled+span{color:var(--control)}
+#resultados{scroll-margin-top:92px}
 #retirado,#idos{margin-bottom:16px;padding:14px 18px;border-radius:var(--radio-s);background:var(--tono);color:var(--tinta);font-weight:700;line-height:1.4}
 .resumen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-bottom:clamp(12px,1.2vw,18px)}
-#cuenta{flex:1 1 12em;outline:0;font-size:min(clamp(1.375rem,1.1rem + .8vw,1.75rem),8vw);font-variant-numeric:tabular-nums}
-.orden{display:flex;align-items:center;gap:10px}
+#cuenta{flex:0 1 auto;outline:0;font-size:min(clamp(1.375rem,1.1rem + .8vw,1.75rem),8vw);font-variant-numeric:tabular-nums}
+.orden{display:flex;align-items:center;gap:10px;margin-left:auto}
 .orden span{color:var(--tenue)}
+#vistas{background:#fff}#vistas label>span{min-height:2.375rem;gap:8px}#vistas svg{position:relative;width:1.25rem;height:1.25rem}
 .orden select{min-height:2.75rem;padding:6px 40px 6px 18px;border:0;border-radius:99px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2f29' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.500 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;font-weight:700;text-overflow:ellipsis;appearance:none;cursor:pointer;transition:background-color var(--t-color)}
 #elegidos{display:flex;flex-wrap:wrap;gap:8px}#elegidos:not(:empty){margin-bottom:16px}
+/* En la barra ya se ve qué filtro está puesto: aquí queda solo lo escrito */
+@media(min-width:961px){.elegido:not([data-campo=q]){display:none}#elegidos:not(:has([data-campo=q])){margin:0}}
 .elegido{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px;border-radius:99px;background:var(--oscuro);color:#fff;font-weight:650;line-height:1.2;transition:background-color var(--t-color),color var(--t-color)}
 .elegido::after{content:"";width:11px;height:11px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%);transition:rotate var(--t-mover) var(--calma)}
 .tarjetas{display:grid;gap:clamp(12px,1.2vw,18px)}
-#lista{grid-template-columns:repeat(auto-fill,minmax(min(13.5rem,100%),1fr))}
+#lista{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))}
+/* Uno a uno: una carta grande y, detrás, las que siguen */
+#baraja{display:grid;grid-template-columns:auto minmax(0,62rem) auto;justify-content:center;align-items:center;gap:42px clamp(16px,2.4vw,36px)}
+.mazo{position:relative;grid-area:1/2}
+.carta{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);height:clamp(24rem,100svh - 29.5rem,34rem);overflow:hidden;border-radius:var(--panel);background:#fff;box-shadow:var(--sombra);touch-action:pan-y pinch-zoom;cursor:grab}
+.carta:active{cursor:grabbing}.carta.se-va{position:absolute;inset:0;z-index:2}
+.c-foto{position:relative;overflow:hidden;background:var(--linea)}.c-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;user-select:none}
+.c-texto{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:14px;overflow:hidden;padding:clamp(20px,2.6vw,40px)}.c-texto>*{flex-shrink:0}
+.c-texto h3{max-width:calc(100% - 3rem);font-size:clamp(2rem,1.4rem + 2vw,3.25rem);font-weight:500;line-height:1.05;overflow-wrap:anywhere}
+.carta .rasgos>*{padding:6px 14px;font-size:1rem}
+.c-texto>.c-historia{flex-shrink:1;min-height:0}.c-historia{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:6}
+.c-fuente{color:var(--tenue);font-size:1rem}.c-aviso{padding:8px 14px;border-radius:14px;background:var(--tono);font-size:1rem;font-weight:700;line-height:1.35}
+.carta>.guardar{position:absolute;right:18px;top:18px;display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:50%;background:var(--papel)}
+.detras{position:absolute;inset:0;overflow:hidden;border-radius:var(--panel);background:var(--tono)}.detras img{width:100%;height:100%;object-fit:cover;opacity:.35}
+.d1{transform:translateY(14px) scale(.965)}.d2{transform:translateY(27px) scale(.93);background:var(--tono-2)}
+/* Con espacio, las flechas van a los lados de la carta */
+.mandos{display:contents}.b-antes{grid-area:1/1}.b-luego{grid-area:1/3}.b-cuenta{grid-area:2/1/auto/-1}.mandos .icono{width:3.5rem;height:3.5rem;background:#fff;box-shadow:var(--sombra)}.mandos .icono:disabled{background:none;box-shadow:inset 0 0 0 1.5px var(--linea);color:var(--control)}
+.b-cuenta{min-width:7rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 .tarjetas>li{display:grid}
 /* La tarjeta: la foto manda y debajo se lee igual en todas: quién es, cómo es y dónde está */
 .animal{position:relative;transition:translate var(--t-mover) var(--calma)}
@@ -500,8 +533,8 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
 
 /* Sin conexión: queda lo que no depende de los datos */
 /* Sin nadie guardado no hay qué filtrar */
-.sin-guardados .barra{display:none}
-.sin-datos :is(#siluetas,.sol,#compania,.con-datos,#albergues,#fuentes,.barra,.resumen){display:none}
+.sin-guardados :is(.barra,#atajos){display:none}
+.sin-datos :is(#siluetas,.sol,#compania,.con-datos,#albergues,#fuentes,.barra,.resumen,#atajos,#baraja){display:none}
 
 /* Al pasar el cursor. En pantallas táctiles no existe, así que nada depende de esto. */
 @media(hover:hover){
@@ -527,7 +560,10 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
   .muestra button:hover b{background:var(--oscuro);color:#fff}#parecidos button:hover b{color:var(--acento)}
   .pasos li:hover .mini{rotate:0deg;scale:1.04}.pasos li:hover .ventana{translate:0 -6px}.pasos li:hover .globo:first-child{translate:-10px 0}
   .ayudas a:hover{background:var(--oscuro);color:#fff}.ayudas a:hover svg{translate:3px -3px}
-  .opciones label:hover input:enabled:not(:checked)+span{border-color:var(--oscuro);background:var(--papel)}
+  .opciones label:hover input:enabled:not(:checked)+span{background:var(--papel)}
+  .f-boton:not(.puesto):hover{background:var(--papel)}
+  .atajo:enabled:hover{translate:0 -3px}.atajo:enabled:not([aria-pressed=true]):hover{background:#fff}.atajo:hover img{scale:1.08}
+  .b-antes:hover svg{translate:-3px 0}.b-luego:hover svg{translate:3px 0}
   .orden select:hover{background-color:var(--linea)}
   .guardar:hover svg{scale:1.14}
   .segmento label:hover input:not(:checked)+span{color:var(--acento)}
@@ -594,7 +630,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   /* Así se adopta: el título y el botón arriba, los pasos debajo */
   .sendero{grid-template-columns:minmax(0,1fr) auto}.sendero .boton{grid-area:1/2}.sendero ol{grid-area:2/1/auto/-1}
 }
-@media(min-width:961px) and (max-width:1180px){.buscador{grid-template-columns:16.5rem minmax(0,1fr)}.opciones small,#especies svg{display:none}#g-sexo{grid-template-columns:repeat(2,minmax(0,1fr))}#g-sexo label:first-of-type{grid-column:1/-1}#lista{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:961px) and (max-width:1180px){#especies svg,.orden>span{display:none}.cara{width:2.625rem;height:2.625rem}.atajo{gap:9px;padding:5px 10px 5px 5px}.atajo b{font-size:1rem}.atajo small{font-size:.8125rem}.f-boton{padding-inline:13px 9px}#lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Ventana baja: sin el botón, para que el titular no toque la palabra. "Cómo adoptar" sigue en el menú. */
 @container (max-height:560px){.puertas{display:none}}
 @media(max-width:960px){
@@ -611,10 +647,13 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 /* Tablet y celular: la especie queda a la vista y lo demás sube en un panel */
 @media(max-width:960px){
   html:has(#filtros:popover-open){overflow:hidden;background:var(--tras-ventana)}
-  .buscador{display:block;padding-top:0}
-  .barra{top:0;z-index:4;display:flex;align-items:center;gap:8px;max-height:none;overflow:visible;margin-inline:calc(-1*var(--margen));padding:12px var(--margen) 8px;border-radius:0;background:var(--papel)}
+  .buscador{padding-top:0}
+  /* Las búsquedas rápidas se deslizan de lado; la última se ve cortada para que se note */
+  #atajos{display:flex;margin-inline:calc(-1*var(--margen));padding-inline:var(--margen);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--margen)}#atajos li{flex:none;scroll-snap-align:start}
+  .barra{top:0;flex-wrap:nowrap;margin-block:0;box-shadow:none;margin-inline:calc(-1*var(--margen));padding:12px var(--margen) 8px;border-radius:0;background:var(--papel)}
   .barra::after{content:"";position:absolute;inset:100% 0 auto;height:14px;background:linear-gradient(var(--papel),transparent);pointer-events:none}
-  .b-cabeza{display:none}
+  .f-boton,#quitar-todos,.orden>span{display:none}
+  #vistas{flex:none}#vistas label>span{padding-inline:12px;font-size:0;gap:0}
   #especies{flex:1;margin:0}#especies .segmento{padding:4px;border-radius:99px;background:#fff}#especies .segmento::before{top:4px;bottom:4px;border-radius:99px}
   #especies label>span{min-height:2.5rem;gap:8px;border-radius:99px}#especies small{display:inline}
   #resultados{padding-top:12px;scroll-margin-top:68px}
@@ -625,9 +664,9 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   @starting-style{#filtros:popover-open{opacity:0;translate:0 60px}}
   .f-cabeza{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 4px 20px}.f-cabeza h2{font-size:1.625rem}
   .f-pie{display:flex;gap:10px;padding:8px 20px max(16px,env(safe-area-inset-bottom))}#ver-panel{flex:1}
-  #grupos{gap:24px;padding:18px 6px 26px 20px;overflow:auto;mask:var(--velo)}
-  .opciones{display:flex;flex-wrap:wrap;gap:8px}#g-sexo label small{display:inline!important}.opciones legend{margin-bottom:2px;font-size:1.125rem}
-  .opciones label>span{justify-content:flex-start;gap:8px;min-height:46px;padding:6px 16px;border-radius:99px;font-size:inherit}
+  #grupos{display:grid;gap:24px;padding:18px 6px 26px 20px;overflow:auto;mask:var(--velo)}
+  .opciones,.abierto .opciones{position:static;display:flex;flex-wrap:wrap;gap:8px;width:auto;min-width:0;padding:0;border-radius:0;box-shadow:none;animation:none}.opciones legend{position:static;float:left;width:100%;height:auto;margin-bottom:2px;clip-path:none;font-size:1.125rem;font-family:var(--titular);font-weight:600;line-height:1.4}
+  .opciones label>span{justify-content:flex-start;gap:8px;min-height:46px;padding:6px 16px;border-radius:99px;background:var(--papel)}.opciones input[value=""]:checked+span{border-color:var(--oscuro);background:none}
 }
 @media(max-width:860px){
   /* El menú pasa abajo, al alcance del pulgar, y la cabecera sube con la página */
@@ -658,6 +697,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .pasos{grid-template-columns:minmax(0,1fr)}.pasos li{grid-template:auto/repeat(2,minmax(0,1fr));align-items:center}
   .muestrario{height:12rem}.pasos li>div:last-child{align-content:center;padding:14px 10px 14px 20px}
   .asomados{right:16px}
+  #baraja{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:52px}.mazo{grid-area:auto}.mandos{display:flex;align-items:center;justify-content:center;gap:18px}
   .muestra b{left:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 9px;font-size:.8125rem}
   .indice{grid-template-columns:auto minmax(0,1fr)}.indice>:first-child{display:none}
   .acciones .boton{font-size:1rem}.acciones .boton:has(i){gap:10px;padding-left:16px}.acciones .claro{padding-inline:14px}
@@ -699,11 +739,14 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 }
 @media(max-width:640px){
   #especies small{display:none}
+  /* La carta en vertical: la foto arriba y lo esencial debajo */
+  .carta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(22rem,100svh - 23rem,38rem)}.c-texto{gap:10px;padding:16px 18px 18px}.c-texto h3{font-size:1.875rem}.c-historia{-webkit-line-clamp:2;font-size:1rem}.c-fuente{display:none}.c-foto img{object-position:50% 45%}.c-texto .boton{width:100%}.carta .rasgos>*{padding:4px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
+  .cara{width:2.75rem;height:2.75rem}.atajo{gap:10px;padding:5px 15px 5px 5px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
   #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .tarjeta{border-radius:20px}.pie{padding:11px 12px 13px}.pie b{font-size:1.25rem}.datos{font-size:.9688rem}.origen{font-size:.875rem}
   .animal>.guardar{right:8px;top:8px}.edad{left:8px;bottom:8px;padding:4px 10px;font-size:.8438rem}.antiguo{left:6px;top:8px;max-width:calc(100% - 12px - 3rem);padding:4px 9px}
   .rasgos>*{padding:3px 8px;font-size:.8125rem}
-  .resumen{gap:4px 16px}#cuenta,#salir-guardados{flex-basis:100%}.orden{flex:1}.orden select{flex:1}
+  .resumen{gap:4px 16px}#cuenta,#salir-guardados{flex-basis:100%}.orden{flex:1}.orden select{flex:1;width:100%}
   .titular .mas{align-self:end;padding-bottom:2px}
   .muestra .marco{height:min(31vw,10rem)}
   .tambien{grid-template-columns:minmax(0,1fr)}.tambien>*{grid-area:auto!important}
@@ -772,6 +815,8 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .d-foto{height:auto;margin:0}
   .d-cuerpo{overflow:auto;mask:var(--velo);padding-block:16px 26px}
   .d-acciones{position:static;padding-block:4px;box-shadow:none}#d-salida{display:none}
+  .carta{height:clamp(15rem,100svh - 9rem,22rem)}.c-texto{gap:8px;padding:14px 20px}.c-texto h3{font-size:1.75rem}.c-fuente{display:none}.carta .rasgos{padding-right:2.75rem}.carta .rasgos>*{padding:3px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
+  #baraja{grid-template-columns:auto minmax(0,1fr) auto;gap:36px 14px;padding-bottom:20px}.mazo{grid-area:1/2}.mandos{display:contents}
 }
 @media(max-height:520px) and (min-width:641px) and (max-width:960px){
   .cabezal>.ancho{grid-template-columns:auto minmax(0,1fr);padding-block:12px}.cabezal h1{font-size:1.75rem;max-width:12ch}.cabezal input{height:3rem}

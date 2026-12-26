@@ -114,7 +114,7 @@ export const porWhatsApp = animal => 'https://wa.me/?text=' +
   encodeURIComponent(`${animal.nombre} busca un hogar. Mira su publicación: ${animal.url}`);
 
 // "hembra, pequeña". La edad va aparte, sobre la foto.
-const rasgosDe = a => [a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
+export const rasgosDe = a => [a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
   .filter(Boolean).join(', ').toLowerCase();
 
 export function retrato(animal) {
@@ -153,7 +153,7 @@ export function tarjeta(animal) {
   return li;
 }
 
-function corazonDe(animal) {
+export function corazonDe(animal) {
   const corazon = botonNuevo('', 'guardar');
   corazon.append(icono(CORAZON).firstChild);
   ponerGuardar(corazon, animal);
