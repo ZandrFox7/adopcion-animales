@@ -508,27 +508,30 @@ dt{color:var(--tenue);font-size:.9375rem;line-height:1.3}dd{overflow-wrap:anywhe
 .muestra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:scale var(--t-foto) var(--calma)}
 .muestra b{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);overflow:hidden;padding:3px 9px;border-radius:var(--radio-xs);background:#fff;font-weight:700;font-size:.875rem;line-height:1.35;white-space:nowrap;text-overflow:ellipsis;transition:background-color var(--t-color),color var(--t-color)}
 
-/* Preloader: el gato aguanta el abrazo mientras las huellas marcan lo que ya cargó */
-.cargador{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:22px;background:#fff;text-align:center;transition:clip-path .42s cubic-bezier(.76,0,.24,1);clip-path:inset(0)}
-.cargador::after{content:"";position:absolute;inset:0;background:var(--vivo);clip-path:inset(100% 0 0);transition:clip-path .28s cubic-bezier(.76,0,.24,1)}
-.sale::after{clip-path:inset(0)}
-.sale.cargador{clip-path:inset(0 0 100%);transition-delay:.12s;pointer-events:none}
-.c-escena{width:min(58vw,260px);border-bottom:4px solid var(--oscuro);overflow:hidden}
-.c-escena svg{display:block;width:100%;height:auto;stroke:none}
-.c-perro,.c-gato{animation:subir .8s var(--suave) backwards}.c-gato{animation-delay:.16s}
+/* Preloader: el perro y el gato del logo se asoman delante del sol de la portada, y el anillo marca lo que ya cargó.
+   Al terminar se esconden y la página se abre desde ese mismo círculo (--iris). */
+@property --iris{syntax:"<length>";inherits:false;initial-value:0px}
+.cargador{--lado:min(62vw,38vh,288px);--alto:45%;position:fixed;inset:0;z-index:20;background:var(--cielo);transition:--iris .6s cubic-bezier(.6,0,.3,1);-webkit-mask:var(--hueco);mask:var(--hueco);--hueco:radial-gradient(circle at 50% var(--alto),#0000 var(--iris),#000 calc(var(--iris) + 1px))}
+.sale.cargador{--iris:120vmax;pointer-events:none}
+.c-escena{position:absolute;left:50%;top:var(--alto);width:var(--lado);aspect-ratio:1;translate:-50% -50%}
+.c-anillo{position:absolute;inset:0;width:100%;height:100%;fill:none;rotate:-90deg}
+.c-anillo circle{stroke:rgb(255 255 255/.75);stroke-width:3}
+.c-anillo circle+circle{stroke:var(--oscuro);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--van,0));transition:stroke-dashoffset .28s ease-out}
+.c-sol{position:absolute;inset:7.5%;display:grid;align-items:end;border-radius:50%;background:var(--sol);animation:salir .5s var(--suave) backwards}
+/* El sol recorta a los dos por abajo, y por arriba las orejas pueden pasarse */
+.c-sol svg{display:block;width:100%;height:auto;stroke:none;overflow:visible}
+.c-sol{clip-path:inset(-20% 0 0 round 0 0 999px 999px)}
+.c-perro,.c-gato{animation:subir .6s .06s var(--suave) backwards}.c-gato{animation-delay:.14s}
+.c-sol svg{transition:translate .26s cubic-bezier(.5,0,.8,.4)}.sale .c-sol svg{translate:0 100%}
 .c-cabeza{transform-origin:50px 88px;animation:mecer 1.5s .7s ease-in-out infinite alternate}
 .c-brazo{transform-origin:80px 101px;animation:palmada .42s .8s ease-in-out infinite alternate}
 .c-ojos{transform-origin:50px 51px;animation:parpadear 2.4s 1s infinite}
-.cargador p{font-size:1.125rem;font-weight:700}
-.huellas{display:flex;gap:10px}
-.huellas svg{width:30px;height:30px;fill:var(--linea);stroke:none;rotate:90deg;translate:0 -5px;transition:fill .2s,scale .4s var(--suave);scale:.86}
-.huellas svg:nth-child(2n){translate:0 7px}
-.huellas .dada{fill:var(--vivo);scale:1}
-@keyframes subir{from{transform:translateY(120px)}}
+.cargador p{position:absolute;inset:calc(var(--alto) + var(--lado)/2 + 26px) 20px auto;font-size:clamp(1.25rem,1.1rem + .7vw,1.625rem);font-family:var(--titular);font-weight:500;line-height:1.2;text-align:center;transition:opacity .2s}.sale p{opacity:0}
+@keyframes subir{from{transform:translateY(170px)}}
 @keyframes mecer{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
 @keyframes palmada{to{transform:rotate(-5deg)}}
 @keyframes parpadear{0%,88%,100%{transform:none}94%{transform:scaleY(.08)}}
-.cargando{overflow:hidden;background:#fff}
+.cargando{overflow:hidden;background:var(--cielo)}
 .cargando body>:not(sitio-cargador){visibility:hidden}
 
 /* Al llegar a Inicio: suben la palabra, el círculo y los animales */
@@ -835,7 +838,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 /* Alto contraste del sistema: sin color, lo elegido se marca con el color de selección */
 @media(forced-colors:active){
   .figura b,.opciones label>span,.elegido,.orden select,.animal>.guardar{border:1px solid}
-  .opciones input:checked+span,.segmento input:checked+span,.con-marca.segmento input:checked+span,#menu a[aria-current],.guardar[aria-pressed=true],.huellas .dada{forced-color-adjust:none;background:Highlight;color:HighlightText}
+  .opciones input:checked+span,.segmento input:checked+span,.con-marca.segmento input:checked+span,#menu a[aria-current],.guardar[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}
   :is(.opciones,.segmento) input:checked+span small{color:inherit}
 }
 @media(prefers-reduced-motion:reduce){

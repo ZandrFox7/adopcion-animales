@@ -8,7 +8,7 @@ import { animar } from './efectos.js';
 
 const modelo = new Animales();
 const pagina = document.documentElement.dataset.pagina;
-const avance = huellas => document.dispatchEvent(new CustomEvent('avance', { detail: huellas }));
+const avance = pasos => document.dispatchEvent(new CustomEvent('avance', { detail: pasos }));
 const recargar = () => location.reload();
 // Se cumple cuando ya no hay un preloader delante de la página.
 const descubierta = () => new Promise(seguir => {
