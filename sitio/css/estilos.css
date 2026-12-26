@@ -52,9 +52,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 /* Cabecera */
 #cabecera{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--margen);transition:background-color .35s,padding .35s var(--suave),box-shadow .35s}
 #cabecera.fija{padding-block:9px;background:var(--papel);box-shadow:0 1px 0 var(--linea)}
-.marca{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.0625rem;line-height:1.05;letter-spacing:-.02em;text-decoration:none}
-.marca span{display:grid}.marca b{font-weight:500}
-.marca img{transition:rotate .6s var(--suave)}
+/* Logo: el nombre va en dos líneas del mismo ancho */
+.marca{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3125rem;line-height:.95;letter-spacing:-.035em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.marca em{display:block;color:var(--acento);font-size:.76em;line-height:1.12;letter-spacing:-.03em}
+.marca img{height:54px;width:auto;margin-block:-3px;transform-origin:50% 85%;transition:rotate .5s var(--suave)}
 #cabecera>.boton{min-height:50px}#cabecera>.boton i{width:38px;height:38px}
 .menu{display:none}
 #menu{position:static;display:flex;gap:2px;width:auto;height:auto;margin:0;padding:5px;border:0;border-radius:99px;background:#fff;color:inherit;overflow:visible}
@@ -277,7 +278,7 @@ dt{color:var(--tenue);font-size:.9375rem;line-height:1.3}dd{overflow-wrap:anywhe
   .claro:hover{background:var(--negro);border-color:var(--negro);color:#fff}
   #abrir-filtros:hover{background:var(--naranja);border-color:var(--naranja);color:var(--negro)}
   .icono:enabled:hover,.d-barra .icono:enabled:hover{background:var(--negro);color:#fff;scale:1.06}
-  .marca:hover img{rotate:-20deg}
+  .marca:hover img{rotate:-9deg}
   #menu a:not([aria-current]):hover{background:var(--papel)}
   #siluetas button:hover img,.medallon button:hover img,.aliado button:hover img,.invitado button:hover img{scale:1.05}
   #siluetas button:hover b,.medallon button:hover b,.aliado button:hover b{background:var(--naranja);translate:-50% -6px}

@@ -14,6 +14,8 @@ typography:
 
 **Idea.** Los animales son los protagonistas: salen de su foto, recortados, y se asoman por encima de tarjetas, círculos y letras enormes. La dirección viene de cuatro referencias elegidas por zandro (PawNest, Pawtify, HAUS y MindWell); se toma su lenguaje, no sus marcas, textos ni fotos.
 
+**Logo.** Un perro mestizo con una oreja parada y otra doblada, que se asoma por encima del círculo naranja como los animales de la página. Al lado, el nombre en dos líneas del mismo ancho, con la segunda en cursiva naranja. `sitio/logo.svg` va sobre fondos claros; `sitio/icono.svg`, con la cabeza dentro del círculo, es para la pestaña del navegador y fondos oscuros.
+
 **Color.** Fondo gris muy claro, bloques blancos y negros que se alternan, y un solo color: naranja. Sobre el naranja va siempre letra negra (blanca solo en titulares grandes). Para letras naranjas sobre fondo claro se usa `--acento`, más oscuro, porque el naranja puro no se lee bien.
 
 **Tipografía.** Archivo, servida desde `sitio/tipografia/`. Titulares en mayúsculas y muy gruesos, con una parte en cursiva naranja (`<em>`). Texto normal en lo demás. La palabra ADÓPTAME usa la versión estrecha.
