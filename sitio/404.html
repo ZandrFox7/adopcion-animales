@@ -19,8 +19,11 @@
 
 <main id="contenido">
 <div class="ancho perdida"><h1>No encontramos esa página</h1>
-<p>Puede que el enlace haya cambiado. Los animales siguen aquí.</p>
-<a class="boton primario" href="animales.html"><span>Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
+<p>Puede que el enlace haya cambiado. Los animales siguen aquí: busca a uno o elige por dónde seguir.</p>
+<form class="busqueda" action="animales.html" role="search"><label><span class="oculto">Buscar animales</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 11a6.500 6.500 0 1 0 13 0 6.500 6.500 0 1 0-13 0M16 16l4.500 4.500"/></svg><input type="search" name="q" placeholder="Nombre, ciudad o carácter" autocomplete="off"></label></form>
+<div class="puertas">
+<a class="boton primario" href="animales.html"><span>Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+<a class="boton claro" href="animales.html?especie=perro">Perros</a><a class="boton claro" href="animales.html?especie=gato">Gatos</a><a class="boton claro" href="albergues.html">Albergues</a></div></div>
 </main>
 
 <sitio-pie></sitio-pie>

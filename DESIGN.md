@@ -1,12 +1,15 @@
 ---
 name: Animales en adopción
 colors:
-  papel: "#f1f1ef"
+  papel: "#f2f5f1"
   blanco: "#ffffff"
-  negro: "#111111"
-  naranja: "#ff5714"
-  acento: "#d63f00"
-  tenue: "#5d5b58"
+  bosque: "#0c3528"
+  bosque-claro: "#17503c"
+  menta: "#cfe6d5"
+  naranja: "#ff5a1f"
+  acento: "#c93a00"
+  tinta: "#10201a"
+  tenue: "#51605a"
 typography:
   familia: Archivo
 ---
@@ -18,21 +21,31 @@ typography:
 
 **Páginas.** Es un sitio de varias páginas, no una página larga: Inicio presenta y dirige; Animales sirve para buscar; Albergues dice quién publica; Cómo adoptar y Ayudar se leen. Cada una resuelve una sola cosa, y la cabecera marca dónde estás. En pantallas de menos de 860 px el menú pasa a una barra fija abajo, con los mismos cinco destinos, al alcance del pulgar.
 
-**Color.** Fondo gris muy claro y, encima, paneles blancos, negros o naranjas. Un solo color: naranja, que marca siempre lo elegido (la página actual, la especie, el filtro) y las flechas. Sobre el naranja va letra negra (blanca solo en titulares grandes). Para letras naranjas sobre fondo claro se usa `--acento`, más oscuro, porque el naranja puro no se lee bien.
+**Color.** Fondo casi blanco con un punto de verde (`--papel`) y, encima, paneles blancos, verde bosque (`--bosque`), naranjas o menta (`--menta`). El naranja es el del logo y marca siempre lo elegido (la página actual, la especie, el filtro) y las flechas. El verde bosque reemplazó al negro el 2026-12-26: zandro dejó el color a criterio del diseño. Sobre el naranja va letra oscura (`--tinta`). Para letras naranjas sobre fondo claro se usa `--acento`, más oscuro, porque el naranja puro no se lee bien. Todo texto cumple 4,5 a 1 (3 a 1 en titulares grandes).
 
 **Tipografía.** Archivo, servida desde `sitio/tipografia/`. El titular de cada página va en mayúsculas y muy grueso; los de sección, en minúsculas y algo más livianos, para que se note cuál manda. La palabra ADÓPTAME usa la versión estrecha.
 
-**Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: fondo claro, ADÓPTAME en negro de lado a lado, un círculo naranja y tres animales delante. A la izquierda, el titular con "esperando" en naranja, la cifra del día y dos botones. Ocupa la primera pantalla y el buscador empieza justo debajo. Al centro va un retrato de cerca y a los lados dos animales de cuerpo entero y distinto pelaje.
+**Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: fondo claro, ADÓPTAME en verde bosque de lado a lado, un círculo naranja y tres animales delante. A la izquierda, el titular con "esperando" en naranja, la cifra del día y dos botones. Ocupa la primera pantalla y el buscador empieza justo debajo. Al centro va un retrato de cerca y a los lados dos animales de cuerpo entero y distinto pelaje.
 
-**Pie.** Cierra la página con el siguiente paso en grande: ver animales o, si la persona ya está en el listado, cómo adoptar. Por eso ninguna página termina con otro aviso igual. Sobre el borde se apoyan las mascotas del logo, que se mueven solo al pasar el cursor. Debajo van las secciones, búsquedas directas y quiénes publican, con la cantidad del día. En fondo negro el logo usa solo las letras (`letras.svg`), porque el gato es negro.
+**Pie.** Cierra la página con el siguiente paso en grande: ver animales o, si la persona ya está en el listado, cómo adoptar. Por eso ninguna página termina con otro aviso igual. Sobre el borde se apoyan las mascotas del logo, que se mueven solo al pasar el cursor. Debajo van las secciones, búsquedas directas y quiénes publican, con la cantidad del día. En fondo oscuro el logo usa solo las letras (`letras.svg`), porque el gato es negro.
 
 **Crédito.** Zandro quiere que se note que la web fue creada por [toca.pe](https://toca.pe/): es el último bloque del pie en todas las páginas, una banda blanca de lado a lado con el nombre en grande y la flecha naranja. El botón de volver arriba se aparta para no taparla.
 
-**Animales.** Una sola barra: Todos, Perros y Gatos a la vista, y un botón por cada filtro. El botón muestra lo elegido en negro, con una × para quitarlo; sus opciones flotan sobre la lista, sin empujarla, y solo hay un filtro abierto a la vez. El resultado se dice en una frase ("12 perras pequeñas en Lima"). La lista carga por tandas de filas completas con "Ver más", se puede ordenar por edad o por nombre, y los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
+**Animales.** Una sola barra: Todos, Perros y Gatos a la vista, y un botón por cada filtro. El botón muestra lo elegido en verde bosque, con una × para quitarlo; sus opciones flotan sobre la lista, sin empujarla, y solo hay un filtro abierto a la vez. El resultado se dice en una frase ("12 perras pequeñas en Lima"). La lista carga por tandas de filas completas con "Ver más", se puede ordenar por edad o por nombre, y los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
+
+**Entradas al buscador.** En Inicio, cinco caminos: menos de 1 año en grande y, a su lado, las otras edades, gatos y Lima. La foto se ve sin velo y el nombre va en su propia etiqueta blanca.
+
+**Albergues.** Una fila por cada uno: a un lado, cuántos animales tiene, dónde está y los botones; al otro, cuatro fotos grandes. Un índice arriba salta a cada fila. Por debajo de 1080 px la fila se vuelve columna.
+
+**Cómo adoptar.** Cada paso se ilustra con lo que la persona verá (la ficha, el botón de salida y el mensaje), dibujado con un animal del día. Son dibujos, no botones. "Copiar las preguntas" las deja listas para pegar en un mensaje; en la ficha, además, con el nombre y el enlace del animal.
+
+**Ayudar.** Tres formas (apadrinar, donar, dar tiempo) y, debajo, tres animales del día que se comparten por WhatsApp con un toque.
+
+**Vista previa al compartir.** `sitio/compartir.png` (1200 x 630) usa solo la marca, sin fotos de los albergues.
 
 **Secciones que se abren.** Al abrir una se cierra la anterior y la página no se mueve: se reserva el alto de la respuesta más larga (`prepararDudas` en `sitio/js/vista/paginas.js`).
 
-**Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Las que pasan el filtro y aun así se ven mal (con un pedazo del fondo, una mano o una parte cortada) se anotan en `RECORTES_MALOS`, en `sitio/js/modelo.js`. En los encabezados salen solo retratos de cerca y de pelaje claro, porque dos de los fondos son negros. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
+**Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Las que pasan el filtro y aun así se ven mal (con un pedazo del fondo, una mano o una parte cortada) se anotan en `RECORTES_MALOS`, en `sitio/js/modelo.js`. En los encabezados salen solo retratos de cerca y de pelaje claro, porque dos de los fondos son oscuros. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
 
 **Formas.** Paneles de 28 px de radio, tarjetas de 20 px con la foto en su propio marco de 14 px, y botones de 12 px con la flecha en un cuadro naranja. Datos, filtros y menú, en forma de píldora. Sin bordes en las tarjetas; la única sombra fija es la del buscador de Inicio, que va montado sobre el panel naranja.
 

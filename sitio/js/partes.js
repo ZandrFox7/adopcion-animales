@@ -60,7 +60,7 @@
         <li>¿Sigue disponible?</li>
         <li>¿Qué requisitos piden para adoptar?</li>
         <li>¿Cómo se lleva con niños y con otros animales?</li>
-      </ul></div>
+      </ul><button type="button" class="enlace" id="d-copiar" aria-live="polite">Copiar las preguntas</button></div>
     <div id="d-otros"><h3>También podrían encajar contigo</h3><ul id="parecidos"></ul></div>
   </div>
   <div class="d-acciones">

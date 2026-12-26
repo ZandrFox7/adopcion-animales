@@ -1,5 +1,5 @@
 // Vista: la ficha de un animal, que se abre encima de cualquier página.
-import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar } from './piezas.js';
+import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar, copiar, porWhatsApp } from './piezas.js';
 
 const CAMPOS = {
   peso: 'Peso', nacimiento: 'Nacimiento', actividad: 'Actividad', salud: 'Salud', vacunas: 'Vacunas',
@@ -9,7 +9,7 @@ const CAMPOS = {
 // Lo primero que se mira en la ficha: título, dato y dibujo de su icono.
 const CLAVES = [
   ['Edad', a => mayus(a.edad?.texto), () => 'M4 6.500h16V20H4zM4 11h16M8.500 4v4M15.500 4v4'],
-  ['Tamaño', a => a.tamano, () => 'M2.500 8h19v8h-19zM7 8v3.500M12 8v4.500M17 8v3.500'],
+  ['Tamaño', a => mayus(a.tamano), () => 'M2.500 8h19v8h-19zM7 8v3.500M12 8v4.500M17 8v3.500'],
   ['Sexo', a => a.sexo, a => a.sexo === 'Macho'
     ? 'M4 14.500a5.500 5.500 0 1 0 11 0 5.500 5.500 0 1 0-11 0M13.500 10.500 20 4M15 4h5v5'
     : 'M6.500 9a5.500 5.500 0 1 0 11 0 5.500 5.500 0 1 0-11 0M12 14.500V21M9 18h6'],
@@ -80,8 +80,7 @@ function llenarFicha(animal, parecidos) {
   $('d-url').href = $('d-fotos').href = original;
   $('d-fotos').hidden = otras < 1;
   $('d-fotos').textContent = `${otras} ${otras === 1 ? 'foto' : 'fotos'} más en ${animal.fuente}`;
-  $('d-compartir').href = 'https://wa.me/?text=' +
-    encodeURIComponent(`${animal.nombre} busca un hogar. Mira su publicación: ${animal.url}`);
+  $('d-compartir').href = porWhatsApp(animal);
   $('d-otros').hidden = !parecidos.length;
   $('parecidos').replaceChildren(...parecidos.map(retrato));
   const i = vecinos.indexOf(animal);
@@ -150,6 +149,9 @@ export function alCerrarFicha(accion) {
 
 $('anterior').addEventListener('click', () => vecino(-1));
 $('siguiente').addEventListener('click', () => vecino(1));
+$('d-copiar').addEventListener('click', e => copiar(
+  `Hola, vi a ${abierto.nombre} en ${abierto.fuente} y me interesa adoptar (${abierto.url}). Quisiera saber:\n` +
+  [...document.querySelectorAll('.preguntas li')].map(li => `- ${li.textContent}`).join('\n'), e.currentTarget));
 $('cerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
 // Al bajar, el nombre pasa a la barra de la ficha.

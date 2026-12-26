@@ -85,6 +85,9 @@ const RECORTES_MALOS = new Set(['wuf:celeste', 'wuf:osita', 'wuf:negrita-2', 'wu
 // Cambia una vez al día, igual que los animales destacados.
 export const hoy = () => Math.floor(Date.now() / 864e5);
 
+// Cada fuente escribe el tamaño a su manera ("Chico", "Mediana", "Grande (XL)"): aquí se dice siempre igual.
+const tamanoDe = tamanos => tamanos?.length ? tamanos.join(' a ') : null;
+
 export class Animales {
   lista = [];
   actualizado = null;
@@ -99,7 +102,7 @@ export class Animales {
       const nacimiento = a.nacimiento?.split(/Sexo:|Tamaño:/)[0].trim();
       const edad = calcularEdad({ ...a, nacimiento }, this.actualizado);
       return {
-        ...a, nacimiento, edad, grupoEdad: grupoDeEdad(edad),
+        ...a, nacimiento, edad, grupoEdad: grupoDeEdad(edad), tamano: tamanoDe(a.tamanos),
         antiguo: esAntiguo(a, this.actualizado),
         // En Wukta publican particulares y algunas fotos son afiches con su teléfono.
         particular: a.fuente === 'Wukta',
@@ -177,13 +180,16 @@ export class Animales {
     };
     // compania: quienes acompañan los encabezados de las otras páginas. También claros: dos son negros.
     const compania = [tomar(retrato), tomar(retrato), tomar(retrato)];
-    return { portada, compania, hoy: variados(4) };
+    const deHoy = variados(4);
+    // guia: quien ilustra los pasos para adoptar.
+    return { portada, compania, hoy: deHoy, guia: tomar(a => a.recorte && !a.recorte.cortado_abajo) };
   }
 
   // Quién ilustra una entrada al buscador: de un albergue, que no salga ya más arriba
   // y con una foto de ambiente, porque las de estudio tienen el fondo blanco.
   representante(filtro, usados) {
-    const aptos = this.filtrar(filtro).filter(a => a.foto && a.especie && !a.particular && !a.antiguo && !usados.includes(a));
+    const libres = this.filtrar(filtro).filter(a => a.foto && !a.particular && !a.antiguo && !usados.includes(a));
+    const conEspecie = libres.filter(a => a.especie), aptos = conEspecie.length ? conEspecie : libres;
     const ambiente = aptos.filter(a => !a.recorte), lista = ambiente.length ? ambiente : aptos;
     return lista[Math.floor(lista.length / 2)];
   }
