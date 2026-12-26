@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T00:37:13Z",
+  "generatedAt": "2026-12-26T00:37:49Z",
   "title": "Design System: Animales en adopción",
   "extensions": {
     "colorMeta": {
@@ -406,7 +406,7 @@
       "refersTo": "lista-filtro",
       "description": "Edad, tamaño, sexo, ciudad y quién publica.",
       "html": "<label class=\"ds-filtro\"><span class=\"ds-filtro-t\">Edad</span><select class=\"ds-filtro-s\"><option>Todas</option><option>Menos de 1 año</option></select></label>",
-      "css": ".ds-filtro{font-family:\"Mona Sans\",system-ui,sans-serif;position:relative;display:block;width:172px}.ds-filtro-t{position:absolute;left:14px;top:5px;color:var(--tenue);font-size:12px;line-height:1.3;pointer-events:none}.ds-filtro::after{content:\"\";position:absolute;right:14px;top:18px;width:7px;height:7px;border:solid var(--tinta);border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}.ds-filtro-s{box-sizing:border-box;width:100%;height:48px;padding:17px 24px 0 13px;border:1.5px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--tinta);font:600 15px \"Mona Sans\",system-ui,sans-serif;letter-spacing:-.01em;appearance:none;cursor:pointer}.ds-filtro-s:hover,.ds-filtro-s:active{border-color:var(--control)}.ds-filtro-s:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+      "css": ".ds-filtro{font-family:\"Mona Sans\",system-ui,sans-serif;position:relative;display:block;width:172px}.ds-filtro-t{position:absolute;left:14px;top:5px;color:var(--tenue);font-size:12px;line-height:1.3;pointer-events:none}.ds-filtro::after{content:\"\";position:absolute;right:14px;top:18px;width:7px;height:7px;border:solid var(--tinta);border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}.ds-filtro-s{box-sizing:border-box;width:100%;height:48px;padding:17px 24px 0 13px;border:1.5px solid var(--control);border-radius:10px;background:var(--fondo);color:var(--tinta);font:600 15px \"Mona Sans\",system-ui,sans-serif;letter-spacing:-.01em;appearance:none;cursor:pointer}.ds-filtro-s:hover,.ds-filtro-s:active{border-color:var(--tinta)}.ds-filtro-s:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
     },
     {
       "name": "Búsqueda",

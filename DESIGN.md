@@ -195,8 +195,8 @@ Azul cielo, carmín y azul noche sobre blanco. Los nombres son los de las variab
 - **Suave** (#e6f3fd, oscuro #152838): chips de especie, separador de avisos antiguos, enlaces de ayuda y espacio de las fotos mientras cargan.
 - **Tinta** (#0a1c2e, oscuro #eaf4fc): texto general y chip elegido.
 - **Tenue** (#4b6072, oscuro #a3b9cb): edad y sexo bajo la foto, conteos y etiquetas de los filtros. Al menos 5,8:1 sobre fondo y suave.
-- **Línea** (#c9dceb, oscuro #2b4358): divisiones y borde de las listas en reposo.
-- **Control** (#6c8396, oscuro #6f8a9f): borde de la búsqueda y del botón claro.
+- **Línea** (#c9dceb, oscuro #2b4358): divisiones.
+- **Control** (#6c8396, oscuro #6f8a9f): borde de las listas de filtro, la búsqueda y el botón claro.
 - **Foco** (#0b5cad, oscuro #8fcbf7): contorno al navegar con teclado. Dentro de la ficha es noche; dentro de "Cómo adoptar", blanco.
 
 ### Named Rules
@@ -273,7 +273,7 @@ Píldoras sólidas, fáciles de tocar.
 
 ### Inputs / Fields
 
-- **Lista de filtro:** 48 px de alto, etiqueta pequeña arriba y valor abajo. Borde línea en reposo y control con el cursor. Con un valor elegido se llena de cielo. Cada opción dice cuántos animales quedarían, y se desactiva si no queda ninguno.
+- **Lista de filtro:** 48 px de alto, etiqueta pequeña arriba y valor abajo. Borde control en reposo y tinta con el cursor. Con un valor elegido se llena de cielo. Cada opción dice cuántos animales quedarían, y se desactiva si no queda ninguno.
 - **Búsqueda:** píldora de 44 px con borde control y lupa a la izquierda.
 
 ### Cards / Containers
