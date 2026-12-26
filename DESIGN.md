@@ -21,7 +21,7 @@ typography:
 
 **Idea.** Los animales son los protagonistas: salen de su foto, recortados, y se paran delante de letras enormes y círculos. La dirección viene de cuatro referencias elegidas por zandro (PawNest, Pawtify, HAUS y MindWell); se toma su lenguaje, no sus marcas, textos ni fotos.
 
-**Limpio y actual.** Zandro pidió que se vea más profesional, moderno y estético (2026-12-26). La cabecera es una píldora blanca que flota sobre el comienzo de cada página; en el celular el menú flota abajo. Botones y pestañas son píldoras, con la flecha en un círculo. Los campos del buscador no llevan caja, solo una línea que los separa. Las sombras son suaves y solo para lo que flota (`--sombra`).
+**Limpio y actual.** Zandro pidió que se vea más profesional, moderno y estético (2026-12-26). La cabecera es una barra blanca de lado a lado, pegada arriba, con una línea durazno bajo la página actual: probamos una píldora flotante y zandro prefirió esta. En el celular el menú flota abajo. Botones y pestañas son píldoras, con la flecha en un círculo. Los campos del buscador no llevan caja, solo una línea que los separa. Las sombras son suaves y solo para lo que flota (`--sombra`).
 
 **Logo.** Un cachorro feliz que abraza a un gato serio, y el nombre en letras redondeadas (Fredoka, licencia OFL, convertidas a trazos). `sitio/logo.svg` va sobre fondos claros. `sitio/icono.svg`, solo el cachorro con borde blanco, es para la pestaña del navegador y fondos oscuros.
 
@@ -85,7 +85,7 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Al bajar.** Cada cosa llega a su manera y una sola vez: los títulos salen de su línea, las fotos se destapan de abajo hacia arriba, las filas suben y los animales se asoman. Pasada una pantalla aparece el botón para volver arriba, con un anillo que marca cuánto va de la página.
 
-**Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sale del círculo de la flecha y cubre el botón; una píldora clara sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
+**Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sale del círculo de la flecha y cubre el botón; una línea oscura sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
 
 **Movimiento.** Al entrar a Inicio suben la palabra, el círculo y los animales. Entre páginas el contenido se funde y la cabecera se queda quieta. La foto elegida crece hasta la ficha, y el siguiente animal entra desde el lado hacia el que se avanza. En pantallas táctiles no se pierde nada, y todo se desactiva, también la inercia, si la persona pide menos movimiento.
 
