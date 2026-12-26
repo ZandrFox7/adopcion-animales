@@ -12,7 +12,7 @@ function porCuadro(accion) {
 }
 
 // La cabecera se compacta al bajar y marca la sección que se está viendo.
-function cabecera() {
+export function cabecera() {
   const e = document.getElementById('cabecera');
   const mirar = () => e.classList.toggle('fija', scrollY > 40);
   addEventListener('scroll', mirar, { passive: true });
@@ -56,7 +56,6 @@ function entradas() {
 }
 
 export function animar() {
-  cabecera();
   if (quieto.matches) return;
   portada();
   entradas();

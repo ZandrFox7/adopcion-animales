@@ -1,7 +1,7 @@
 // Controlador: une el modelo con la vista.
 import { Animales } from './modelo.js';
 import { vista } from './vista.js';
-import { animar } from './efectos.js';
+import { animar, cabecera } from './efectos.js';
 
 const modelo = new Animales();
 
@@ -20,6 +20,13 @@ const direccion = {
   conAnimal: animal => `${location.pathname}${location.search}#${new URLSearchParams({ animal: animal.id })}`,
   sinAnimal: () => location.pathname + location.search,
 };
+
+// Quien abre un enlace con filtros llega directo a los resultados. Al recargar o volver atrás,
+// el navegador ya recuerda en qué punto estaba.
+function llegoConFiltros() {
+  return !location.hash && Object.values(vista.filtros()).some(Boolean) &&
+    performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+}
 
 function dibujar() {
   const filtros = vista.filtros();
@@ -87,6 +94,7 @@ async function iniciar(filtrosGuardados) {
   ]);
   dibujar();
   seguirDireccion();
+  if (llegoConFiltros()) vista.irAResultados();
   addEventListener('popstate', seguirDireccion);
   animar();
 }
@@ -98,5 +106,6 @@ addEventListener('claude:export', e => e.detail.setRows('#lista', modelo.lista.m
   Nombre: a.nombre, Especie: a.especie, Edad: a.edad?.texto || '', Sexo: a.sexo || '', Tamaño: a.tamano || '', Ciudad: a.ciudad || '', Fuente: a.fuente, Ficha: a.url,
 }))));
 
+cabecera(); // antes de los datos: si fallan, el menú se tiene que leer igual
 if (hot?.ready) hot.ready(iniciar);
 else iniciar();

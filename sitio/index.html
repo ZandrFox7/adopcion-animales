@@ -10,7 +10,10 @@
 <meta name="theme-color" content="#f1f1ef">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preload" href="tipografia/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="tipografia/archivo-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="animales.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="js/modelo.js">
+<link rel="modulepreload" href="js/vista.js">
+<link rel="modulepreload" href="js/efectos.js">
 <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -105,7 +108,8 @@
         <button type="button" data-valor="gato">Gatos <small></small></button>
       </div>
       <p id="retirado" role="status" hidden>El animal de ese enlace ya no está publicado. Puede que haya encontrado hogar. Aquí tienes a los demás.</p>
-      <h3 id="cuenta" role="status" tabindex="-1">Cargando animales…</h3>
+      <h3 id="cuenta" tabindex="-1">Cargando animales…</h3>
+      <p id="cuenta-voz" class="oculto" role="status"></p>
       <div id="elegidos"></div>
       <div id="sin-datos"></div>
       <ul id="lista" aria-busy="true"></ul>
