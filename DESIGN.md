@@ -44,4 +44,14 @@ typography:
 
 **Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original; su botón dice a quién se va a ver y en qué sitio ("Ver a Crazy en WUF"), con el icono de salida y una línea que explica qué se hace allí. Lo que la fuente no publica se dice en una línea ("Voz Animal no indica su ciudad"), sin recuadros vacíos, y al filtrar se avisa cuántos animales quedan fuera por no indicar ese dato. Los avisos de más de seis meses van al final, con su mes sobre la foto y un aviso naranja bajo el nombre en la ficha. Las cifras se cuentan en los datos del día; no se inventan cifras, testimonios ni requisitos.
 
-**Tamaños.** Menos de 1180 px: la cabecera deja de mostrar el buscador. Menos de 1080 px: los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista. Menos de 860 px: menú abajo, portada en columna, buscador que se queda arriba al bajar y ficha a pantalla completa. Menos de 640 px: dos columnas de fotos. Los titulares tienen un tope según el ancho de la pantalla, para que ninguna palabra se corte, tampoco con letra ampliada.
+**Tamaños.** Cada tramo aprovecha su pantalla; no es la misma página encogida.
+
+- **Más de 1700 px:** crecen juntos el ancho útil (`--tope`), la letra y los botones. Por eso las medidas de los controles van en `rem`.
+- **Menos de 1180 px:** la cabecera deja de mostrar el buscador.
+- **Menos de 1080 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista.
+- **Menos de 860 px (tablet en vertical):** menú abajo, portada en columna con el titular a la izquierda y los botones a la derecha, buscador que se queda arriba al bajar y ficha como hoja centrada. Las secciones siguen en columnas.
+- **Menos de 700 px:** las secciones pasan a una columna y las fotos del listado a dos.
+- **Menos de 520 px (celular):** ficha a pantalla completa y especies con el número en un segundo renglón, para que quepan las cuatro.
+- **Celular acostado (menos de 520 px de alto):** el menú vuelve a la cabecera, en una sola línea, porque dos barras ocupaban un tercio de la pantalla.
+
+En la portada los animales toman el alto que sobra (`--resto` es lo que ocupa todo lo demás), para que "Encontrar compañero" se vea sin bajar aunque la barra del navegador reste espacio. Los titulares tienen un tope según el ancho de la pantalla, para que ninguna palabra se corte, tampoco con letra al doble.
