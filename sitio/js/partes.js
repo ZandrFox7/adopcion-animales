@@ -78,16 +78,16 @@
     : ['¿A quién vas a conocer <em>hoy?</em>', 'Perros y gatos que publican albergues y sitios de adopción del Perú, reunidos en un solo lugar.', 'animales.html', 'Ver animales'];
   const enlaces = lista => lista.map(([url, nombre]) => `<li><a href="${url}">${nombre}</a></li>`).join('');
   const PIE = `<footer>
-  <div class="ancho">
-    <div class="cierre"><h2>${pregunta}</h2>
-      <p>${detalle}</p>
-      <a class="boton primario" href="${siguiente}"><span>${texto}</span><i>${svg('M5 12h14m-6-6 6 6-6 6')}</i></a>
-      <div class="asomados">${PERSONAJES.replaceAll('c-q', 'p-q').replaceAll('c-r', 'p-r')}</div></div>
-    <div class="indice">
-      <div><h3>Busca en un toque</h3><ul>${enlaces([['animales.html?especie=perro', 'Perros'], ['animales.html?especie=gato', 'Gatos'],
-        ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más']])}</ul></div>
-      <div class="publican"><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
-    </div>
+  <div class="arriba"><div class="ancho"><div class="cierre"><h2>${pregunta}</h2>
+    <p>${detalle}</p>
+    <a class="boton primario" href="${siguiente}"><span>${texto}</span><i>${svg('M5 12h14m-6-6 6 6-6 6')}</i></a>
+    <div class="asomados">${PERSONAJES.replaceAll('c-q', 'p-q').replaceAll('c-r', 'p-r')}</div></div></div></div>
+  <div class="ancho indice">
+    <div>${marca}<p>Un solo lugar para conocer a los perros y gatos que buscan casa en el Perú.</p></div>
+    <div><h3>Secciones</h3><ul>${enlaces(SECCIONES.map(([, url, nombre]) => [url, nombre]))}</ul></div>
+    <div><h3>Buscar</h3><ul>${enlaces([['animales.html?especie=perro', 'Perros'], ['animales.html?especie=gato', 'Gatos'],
+      ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más'], ['animales.html?guardados=si', 'Mis guardados']])}</ul></div>
+    <div class="publican"><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
   </div>
   <div class="base"><div class="ancho">
     <a class="autor" href="https://toca.pe/" target="_blank" rel="noopener"><span>Web creada por <b>toca.pe</b></span><i>${svg('M8 16 17 7M9.500 7H17v7.500')}</i></a>
