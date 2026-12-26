@@ -48,7 +48,7 @@ def quitar_contactos(texto):
 
 
 def reducir_foto(contenido):
-    """Devuelve la foto en dos JPEG, para el listado y para la ficha, sin los metadatos del original."""
+    """Devuelve la foto en dos WebP, para el listado y para la ficha, sin los metadatos del original."""
     try:
         foto = ImageOps.exif_transpose(Image.open(io.BytesIO(contenido))).convert("RGB")
     except (OSError, Image.DecompressionBombError) as e:
@@ -57,9 +57,14 @@ def reducir_foto(contenido):
     for lado in (LADO_GRANDE, LADO_FOTO):
         foto.thumbnail((lado, lado))
         salida = io.BytesIO()
-        foto.save(salida, "JPEG", quality=78)
+        foto.save(salida, "WEBP", quality=75, method=6)
         tamanos.insert(0, salida.getvalue())
     return tamanos
+
+
+def clave_de(animal):
+    """La dirección de su foto sin la extensión: es la misma aunque cambie el formato."""
+    return os.path.splitext(animal.get("foto") or "")[0]
 
 
 class Repositorio:
@@ -95,10 +100,14 @@ class Repositorio:
             if not animal["fotos"]:
                 continue
             clave = hashlib.sha1(animal["fotos"][0].encode()).hexdigest()[:8]
-            chica, grande = f"{clave}.jpg", f"{clave}-g.jpg"
+            chica, grande, anterior = f"{clave}.webp", f"{clave}-g.webp", f"{clave}-g.jpg"
             if not {chica, grande} <= antes | usadas:
                 try:
-                    contenidos = reducir_foto(descargar(animal))
+                    if anterior in antes:  # guardada antes en JPEG: se convierte, sin volver a pedirla
+                        with open(os.path.join(carpeta, anterior), "rb") as f:
+                            contenidos = reducir_foto(f.read())
+                    else:
+                        contenidos = reducir_foto(descargar(animal))
                 except (OSError, ValueError) as e:
                     fallas.append(f"foto de {animal['nombre']}: {e}")
                     if chica not in antes:
@@ -125,7 +134,7 @@ class Repositorio:
         intentos = 0
         for animal in animales:
             previo = anteriores.get(animal["id"], {})
-            animal["recorte"] = previo.get("recorte") if previo.get("foto") == animal["foto"] else None
+            animal["recorte"] = previo.get("recorte") if clave_de(previo) == clave_de(animal) else None
             if animal["recorte"] and not os.path.exists(os.path.join(self.carpeta, animal["recorte"]["foto"])):
                 animal["recorte"] = None
         # En Wukta publican particulares: sus animales no van en la portada.
@@ -139,7 +148,7 @@ class Repositorio:
                 animal["recorte"] = False
                 continue
             contenido, medidas = resultado
-            nombre = animal["foto"].replace(".jpg", "-r.webp")
+            nombre = f"{clave_de(animal)}-r.webp"
             with open(os.path.join(self.carpeta, nombre), "wb") as f:
                 f.write(contenido)
             animal["recorte"] = {"foto": nombre, **medidas}

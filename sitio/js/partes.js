@@ -32,7 +32,7 @@
   const CABECERA = `<a class="saltar" href="#contenido">Ir al contenido</a>
 <header id="cabecera">${marca}
   <nav id="menu" aria-label="Principal">${SECCIONES.map(([id, url, nombre, corto, dibujo]) =>
-    `<a href="${url}"${id === pagina ? ' aria-current="page"' : ''}>${svg(dibujo)}<span class="largo">${nombre}</span><span class="corto" aria-hidden="true">${corto}</span></a>`).join('')}</nav>
+    `<a href="${url}"${id === pagina ? ' aria-current="page"' : ''}>${svg(dibujo)}<span class="largo">${nombre}</span><span class="corto">${corto}</span></a>`).join('')}</nav>
   <div class="a-mano">${pagina === 'animales' ? '' : `<form class="busqueda" action="animales.html" role="search"><label><span class="oculto">Buscar animales</span>${LUPA}<input type="search" name="q" placeholder="Nombre o ciudad" autocomplete="off"></label></form>`}
     <a class="icono" id="favoritos" href="animales.html?guardados=si"${cuantosGuardados ? ` data-hay="${cuantosGuardados}"` : ''} aria-label="Guardados: ${cuantosGuardados}">${CORAZON}<span>Guardados</span></a></div>
 </header>`;
@@ -157,6 +157,15 @@
       this.append(boton);
     }
   });
+  // La página que se está por abrir se pide desde que el cursor o el dedo se apoya en su enlace.
+  // Los navegadores que no conocen estas reglas las ignoran.
+  if (HTMLScriptElement.supports?.('speculationrules') && !navigator.connection?.saveData) {
+    const reglas = document.createElement('script');
+    reglas.type = 'speculationrules';
+    reglas.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: './*' }, eagerness: 'moderate' }] });
+    document.head.append(reglas);
+  }
+
   parte('sitio-cargador', primera && CARGADOR, seguirCarga);
   parte('sitio-cabecera', CABECERA);
   parte('sitio-pie', PIE);

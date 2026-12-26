@@ -141,7 +141,7 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .cartel #fallo{position:absolute;right:0;bottom:12%;z-index:3;width:min(100%,420px)}
 
 /* La portada es un escenario celeste de lado a lado; el buscador se apoya en su borde */
-.portada{position:relative;isolation:isolate}
+.portada{position:relative;isolation:isolate;overflow-x:clip}
 /* Lo que hay hoy, en cifras: debajo del buscador, en una línea */
 .cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(20px,2vw,30px);min-height:3.5rem}
 .cifras li{display:flex;align-items:center;gap:14px;padding-inline:clamp(14px,1.8vw,28px);border-left:1px solid var(--linea);line-height:1.25}.cifras li:first-child{border:0;padding-left:4px}
@@ -266,6 +266,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 #retirado,#idos{margin-bottom:16px;padding:14px 18px;border-radius:var(--radio-s);background:var(--tono);color:var(--tinta);font-weight:700;line-height:1.4}
 .resumen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-bottom:clamp(12px,1.2vw,18px)}
 #cuenta{flex:0 1 auto;outline:0;font-size:min(clamp(1.375rem,1.1rem + .8vw,1.75rem),8vw);font-variant-numeric:tabular-nums}
+.de-guardados{display:flex;flex-wrap:wrap;gap:0 24px;flex-basis:100%}.de-guardados:not(:has(a:not([hidden]))){display:none}
 .orden{display:flex;align-items:center;gap:10px;margin-left:auto}
 .orden span{color:var(--tenue)}
 #vistas label>span{min-height:2.375rem;gap:8px}#vistas svg{position:relative;width:1.25rem;height:1.25rem}
@@ -276,7 +277,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 .elegido{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px;border-radius:var(--radio-s);background:var(--oscuro);color:#fff;font-weight:650;line-height:1.2;transition:background-color var(--t-color),color var(--t-color)}
 .elegido::after{content:"";width:11px;height:11px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%);transition:rotate var(--t-mover) var(--calma)}
 .tarjetas{display:grid;gap:clamp(20px,2vw,32px) clamp(12px,1.3vw,20px)}
-#lista{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))}
+#lista,#sugeridos .tarjetas{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))}
 /* Uno a uno: una carta grande y, detrás, las que siguen */
 #baraja{display:grid;grid-template-columns:auto minmax(0,62rem) auto;justify-content:center;align-items:center;gap:42px clamp(16px,2.4vw,36px)}
 .mazo{position:relative;grid-area:1/2}
@@ -542,6 +543,7 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
 /* Sin conexión: queda lo que no depende de los datos */
 /* Sin nadie guardado no hay qué filtrar */
 .sin-guardados :is(.barra,#atajos){display:none}
+#sugeridos{margin-top:var(--aire)}#sugeridos h2{margin-bottom:18px;font-size:1.5rem}
 .sin-datos :is(#siluetas,.sol,#compania,.con-datos,#albergues,#fuentes,.barra,.resumen,#atajos,#baraja){display:none}
 
 /* Al pasar el cursor. En pantallas táctiles no existe, así que nada depende de esto. */
@@ -691,7 +693,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
      para que el buscador se vea sin bajar aunque la barra del navegador ocupe espacio. */
   .cartel{container-type:inline-size;display:flex;flex-direction:column;height:auto;padding-top:0}
   .palabra{position:static;margin-top:-.02em;font-size:21.3cqw;translate:none}
-  .grupo{--resto:514px + 14cqw;position:relative;width:100%;height:clamp(170px,min(84cqw,100svh - (var(--resto))),540px);margin-top:-6cqw;clip-path:inset(-60px -20px 0)}
+  .grupo{--resto:544px + 14cqw;position:relative;width:100%;height:clamp(170px,min(84cqw,100svh - (var(--resto))),540px);margin-top:-6cqw;clip-path:inset(-60px -20px 0)}
   #siluetas li:nth-child(1){--x:0%;--w:38%}#siluetas li:nth-child(3){--x:62%;--w:38%}
   #siluetas b{bottom:12px;padding:6px 12px;font-size:min(.875rem,4.3vw)}
   .lema{position:static;display:grid;grid-template:1fr auto/auto minmax(0,1fr);gap:0 clamp(20px,4cqw,44px);width:auto;margin:20px 0 24px}
@@ -745,11 +747,11 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   /* La carta en vertical: la foto arriba y lo esencial debajo */
   .carta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(22rem,100svh - 23rem,38rem)}.c-texto{gap:10px;padding:16px 18px 18px}.c-texto h3{font-size:1.875rem}.c-historia{-webkit-line-clamp:2;font-size:1rem}.c-fuente{display:none}.c-foto img{object-position:50% 45%}.c-texto .boton{width:100%}.carta .rasgos>*{padding:4px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
   #atajos:empty{height:3.375rem}.cara{width:2.75rem;height:2.75rem}.atajo{gap:10px;padding:5px 15px 5px 5px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
-  #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #lista,#sugeridos .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#sugeridos .tarjetas>:last-child:nth-child(odd){display:none}
   .tarjeta,.tarjeta .marco{border-radius:var(--radio-m)}.pie{padding-top:9px}.pie b{font-size:1.125rem}.datos{font-size:.9688rem}.origen{font-size:.875rem}
   .animal>.guardar{right:8px;top:8px}.edad{left:8px;bottom:8px;padding:4px 10px;font-size:.8438rem}.antiguo{left:6px;top:8px;max-width:calc(100% - 12px - 3rem);padding:4px 9px}
   .rasgos>*{padding:3px 8px;font-size:.8125rem}
-  .resumen{gap:4px 16px}#cuenta,#salir-guardados{flex-basis:100%}.orden{flex:1}.orden select{flex:1;width:100%}
+  .resumen{gap:4px 16px}#cuenta{flex-basis:100%}.orden{flex:1}.orden select{flex:1;width:100%}
   .titular .mas{align-self:end;padding-bottom:2px}
   .tambien{grid-template-columns:minmax(0,1fr)}.tambien>*{grid-area:auto!important}
   .mas{white-space:normal;min-height:44px}
@@ -779,7 +781,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .d-foto{height:min((100vw - 24px)/var(--p),42dvh)}#d-salida{display:none}
 }
 @media(max-width:519px) and (max-height:600px){
-  .grupo{--resto:314px + 33cqw}.lema p{display:none}
+  .grupo{--resto:314px + 33cqw;height:clamp(150px,min(84cqw,100svh - (var(--resto))),540px)}.lema p{display:none}
 }
 @media(max-width:380px){
   #especies label>span{padding-inline:7px}
