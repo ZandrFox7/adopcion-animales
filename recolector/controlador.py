@@ -34,8 +34,12 @@ def actualizar(carpeta, limite=None, pausa=1.0):
         return cliente.foto(fuente.miniatura(animal["fotos"][0]))
 
     nuevas, borradas = repositorio.guardar_fotos(animales, descargar, fallas)
+    recortador = None
     try:
         recortador = recortes.Recortador() if recortes.disponible() else None
+    except Exception as e:  # sin el modelo no hay recortes nuevos, pero se conservan los anteriores
+        fallas.append(f"recortes: {e}")
+    try:
         repositorio.guardar_recortes(animales, anteriores, recortador, RECORTES_POR_VEZ)
     except Exception as e:  # la portada funciona sin recortes: no debe impedir publicar
         fallas.append(f"recortes: {e}")
@@ -47,6 +51,7 @@ def actualizar(carpeta, limite=None, pausa=1.0):
         "Por fuente": {f.NOMBRE: sum(a["fuente"] == f.NOMBRE for a in animales) for f in FUENTES},
         "Nuevos": [x["nombre"] for x in animales if x["id"] not in anteriores],
         "Ya no están": [x["nombre"] for i, x in anteriores.items() if i not in ids],
+        "Con silueta": sum(bool(a.get("recorte")) for a in animales),
         "Fotos nuevas": nuevas,
         "Fotos borradas": borradas,
         "Fallas": fallas,

@@ -40,7 +40,7 @@ jobs:
       # Modelo que recorta las siluetas de la portada.
       - uses: actions/cache@v6
         with:
-          path: ~/.u2net
+          path: ~/.rembg/models
           key: u2net-isnet-general-use
 
       # Al subir cambios de diseño se reutilizan los datos del día, sin volver a leer las fuentes.
