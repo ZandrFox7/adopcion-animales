@@ -112,12 +112,12 @@ const paginas = {
   },
 
   albergues: () => vista.mostrarAlbergues(modelo.porFuente()),
-  'como-adoptar'({ guia, casa }) {
-    const [antes, ...otros] = modelo.algunos({}, 3, [guia, ...casa]);
-    vista.mostrarSiluetas(casa);
-    vista.mostrarPasos(guia, otros);
-    vista.mostrarFotoAntes(antes);
-  },
+  'como-adoptar': () => vista.mostrarQuienes((filtros, vuelta) => {
+    const lista = modelo.filtrar(filtros), n = 4;
+    // Los guardados salen todos, también los de particulares: ya los eligió la persona.
+    if (filtros.guardados) return { total: lista.length, hayMas: lista.length > n, animales: lista.map((_, i) => lista[(vuelta * n + i) % lista.length]).slice(0, n) };
+    return { total: lista.length, ...modelo.paraElegir(filtros, n, vuelta) };
+  }, guardados.cuantos() > 0),
   ayudar({ ayuda }) {
     const [a, b, c, d, e, ...fotos] = modelo.algunos({}, 8, ayuda);
     vista.mostrarSiluetas(ayuda);
@@ -145,7 +145,7 @@ function adelantar(compania) {
 async function iniciar() {
   avance(1);
   vista.prepararDudas();
-  vista.prepararMensaje();
+  vista.prepararGuia();
   try {
     await modelo.cargar();
   } catch (e) {

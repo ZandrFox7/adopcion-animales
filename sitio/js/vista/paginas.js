@@ -126,42 +126,109 @@ export function mostrarAlbergues(fuentes) {
   }));
 }
 
-// Cómo adoptar: cada paso se ilustra con animales del día. Es un dibujo de lo que se verá, no un botón.
-export function mostrarPasos(animal, otros) {
-  const [ficha, salida, charla] = document.querySelectorAll('.muestrario');
-  const mini = a => {
-    const tarjeta = nodo('div', '', 'mini'), datos = nodo('p');
-    datos.append(nodo('b', a.nombre), nodo('span', mayus(a.edad?.texto || a.sexo || a.fuente)));
-    tarjeta.append(foto(a), datos);
-    return tarjeta;
-  };
-  ficha.append(...[otros[0], animal, otros[1]].filter(Boolean).map(mini));
-  const ventana = nodo('div', '', 'ventana'), boton = nodo('p', '', 'boton primario');
-  boton.append(nodo('span', `Ver a ${animal.nombre} en ${animal.fuente}`), icono('M13 5h6v6M19 5l-9 9M17 14v5H5V7h5'));
-  ventana.append(nodo('small', new URL(animal.url).host), boton);
-  salida.append(ventana);
-  charla.append(nodo('p', `Hola, vi a ${animal.nombre}. ¿Sigue disponible?`, 'globo'), nodo('p', '', 'globo escribe'));
+// Cómo adoptar: una guía que se sigue con un animal elegido. Lo que no depende de los datos funciona desde el inicio.
+let elegido = null;
+const marcarHecho = (paso, hecho = true) => document.querySelector(`.g-pasos [href="#paso-${paso}"]`).classList.toggle('hecho', hecho);
+
+function escribirMensaje() {
+  const preguntas = new FormData($('armar')).getAll('pregunta'), lista = nodo('ul', '', 'preguntar');
+  lista.append(...preguntas.map(p => nodo('li', p)));
+  $('mensaje').replaceChildren(nodo('p', `Hola${elegido ? `, vi a ${elegido.nombre} y` : ','} me interesa adoptar.${preguntas.length ? ' Quisiera saber:' : ''}`),
+    ...(preguntas.length ? [lista] : []));
 }
 
-export function mostrarFotoAntes(animal) {
-  if (animal) $('foto-antes').append(foto(animal, { grande: true }));
+export function prepararGuia() {
+  if (!$('armar')) return;
+  $('armar').addEventListener('input', escribirMensaje);
+  $('copiar').addEventListener('click', e => {
+    copiar([$('mensaje').firstChild.textContent, ...[...document.querySelectorAll('#mensaje li')].map(li => `- ${li.textContent}`)].join('\n'), e.currentTarget);
+    marcarHecho(3);
+  });
+  const casillas = [...$('listos').elements];
+  const revisar = () => {
+    const n = casillas.filter(c => c.checked).length, todo = n === casillas.length;
+    $('estado').textContent = todo ? 'Están listos. Ya pueden escribir.' : n ? `${n} de ${casillas.length}. Conversen lo que falta antes de escribir.` : 'Nada marcado todavía.';
+    $('estado').classList.toggle('listo', todo);
+    marcarHecho(2, todo);
+  };
+  $('listos').addEventListener('input', revisar);
+  escribirMensaje();
+  // El paso que se está leyendo: el último que ya pasó por el tercio de arriba de la pantalla.
+  const pasos = [...document.querySelectorAll('.g-paso')];
+  const seguir = () => {
+    const actual = pasos.findLast(p => p.getBoundingClientRect().top < innerHeight * 0.4) || pasos[0];
+    for (const p of pasos) {
+      const a = document.querySelector(`.g-pasos [href="#${p.id}"]`);
+      if (p === actual) a.setAttribute('aria-current', 'step');
+      else a.removeAttribute('aria-current');
+    }
+  };
+  addEventListener('scroll', seguir, { passive: true });
+  addEventListener('resize', seguir);
+  seguir();
 }
 
-// El mensaje se arma con lo que se marca y se ve tal como se va a copiar.
-export function prepararMensaje() {
-  const form = $('armar');
-  if (!form) return;
-  const escribir = () => {
-    const datos = new FormData(form), nombre = datos.get('nombre').trim(), preguntas = datos.getAll('pregunta'), lista = nodo('ul', '', 'preguntar');
-    lista.append(...preguntas.map(p => nodo('li', p)));
-    $('mensaje').replaceChildren(nodo('p', `Hola${nombre ? `, vi a ${nombre} y` : ','} me interesa adoptar.${preguntas.length ? ' Quisiera saber:' : ''}`), ...(preguntas.length ? [lista] : []));
+// El animal elegido acompaña toda la guía: al costado, en el mensaje y en el enlace a su publicación.
+function acompanar(animal) {
+  elegido = animal;
+  const nueva = figura(animal, animal.nombre, true);
+  nueva.append(nodo('small', 'Ver su ficha'));
+  $('g-animal').replaceChildren(nodo('span', '', 'sol'), nueva);
+  const para = nodo('span');
+  para.append('Para ', nodo('b', animal.fuente), `, sobre ${animal.nombre}`);
+  $('para').replaceChildren(foto(animal, { pronto: true }), para);
+  $('publicacion').hidden = false;
+  $('publicacion').href = animal.url;
+  $('publicacion').firstElementChild.textContent = 'Ver publicación';
+  escribirMensaje();
+}
+
+// buscar(filtros, vuelta) da los que se muestran, si hay más y cuántos son en total. Cada vuelta trae a los siguientes.
+export function mostrarQuienes(buscar, hayGuardados) {
+  const form = $('elegir'), caja = $('quienes');
+  let vuelta = 0;
+  if (hayGuardados) {
+    const label = nodo('label'), radio = nodo('input');
+    Object.assign(radio, { type: 'radio', name: 'especie', value: 'guardados' });
+    label.append(radio, nodo('span', 'Guardados'));
+    form.querySelector('.segmento').append(label);
+  }
+  const dibujar = () => {
+    const { especie, edad } = Object.fromEntries(new FormData(form));
+    const filtros = Object.fromEntries(Object.entries(especie === 'guardados' ? { guardados: '1', edad } : { especie, edad }).filter(([, v]) => v));
+    const { animales, total, hayMas } = buscar(filtros, vuelta);
+    caja.replaceChildren(...animales.map(a => {
+      const label = nodo('label'), radio = nodo('input'), marco = nodo('span', '', 'marco'), datos = nodo('span', '', 'g-datos');
+      Object.assign(radio, { type: 'radio', name: 'quien', value: a.id });
+      radio.addEventListener('change', () => {
+        acompanar(a);
+        marcarHecho(1);
+      });
+      marco.append(foto(a, { pronto: true }));
+      datos.append(nodo('b', a.nombre), nodo('span', mayus(a.edad?.texto) || 'Edad sin indicar'));
+      label.append(radio, marco, datos);
+      return label;
+    }));
+    if (!animales.length) caja.append(nodo('p', 'No hay nadie así por ahora. Prueba con otra edad.'));
+    $('otros').hidden = !hayMas;
+    $('ver-lista').href = `animales.html${Object.keys(filtros).length ? `?${new URLSearchParams(filtros)}` : ''}`;
+    $('ver-lista').firstElementChild.textContent = total ? `Ver ${total === 1 ? 'la lista' : `los ${total} en la lista`}` : 'Ver la lista completa';
+    // Quien ya estaba elegido sigue marcado; si es la primera vez, empieza uno con silueta.
+    if (!elegido && animales.length) acompanar(animales.find(a => a.recorte) || animales[0]);
+    const puesto = [...caja.querySelectorAll('input')].find(r => r.value === elegido?.id);
+    if (puesto) puesto.checked = true;
   };
-  form.addEventListener('input', escribir);
+  form.addEventListener('change', e => {
+    if (e.target.name === 'quien') return;
+    vuelta = 0;
+    dibujar();
+  });
   form.addEventListener('submit', e => e.preventDefault());
-  $('copiar').addEventListener('click', e => copiar(
-    [$('mensaje').firstChild.textContent, ...[...document.querySelectorAll('#mensaje li')].map(li => `- ${li.textContent}`)].join('\n'),
-    e.currentTarget));
-  escribir();
+  $('otros').addEventListener('click', () => {
+    vuelta++;
+    dibujar();
+  });
+  dibujar();
 }
 
 // Ayudar: animales del listado, cada uno con su botón para enviarlo por WhatsApp.
