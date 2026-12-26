@@ -453,24 +453,20 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 .perdida .busqueda{width:min(34rem,100%)}.perdida p{max-width:52ch}.perdida{display:grid;justify-items:start;gap:18px;padding-block:calc(var(--bajo-cab) + clamp(24px,6vw,84px)) clamp(60px,12vw,160px)}.perdida p{color:var(--tenue)}
 
 /* Pie, igual en todas las páginas */
-footer{--raya:rgb(255 255 255/.15);background:var(--tinta);color:var(--sobre-oscuro)}
-footer :focus-visible{outline-color:#fff}
-footer>.ancho{padding-block:clamp(36px,4.4vw,72px) clamp(18px,1.8vw,28px)}
-/* El siguiente paso, en grande y sin caja */
-.invita{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 28px;padding-bottom:clamp(28px,3.4vw,54px)}
-.invita h2{color:#fff;font-size:min(clamp(2rem,1rem + 2.8vw,3.75rem),10vw);font-family:var(--titular);font-weight:500;line-height:1.08}.invita em{color:var(--vivo)}
-.invita .boton{--relleno:#fff;--sobre:var(--tinta);min-height:3.75rem;padding-inline:2rem;background:var(--vivo);color:var(--tinta);font-size:1.1875rem}
-/* El índice: la marca y tres listas de enlaces */
-.indice{display:grid;grid-template-columns:minmax(0,1.7fr) repeat(2,minmax(0,1fr)) minmax(0,1.35fr);gap:32px clamp(24px,4vw,72px);padding-block:clamp(28px,3.2vw,50px);border-top:1px solid var(--raya)}
-.firma a{display:inline-flex;align-items:center;gap:14px;color:#fff;text-decoration:none}.firma img{width:3.5rem;height:auto}
-.firma b{font-size:1.5rem;font-family:var(--titular);font-weight:600;line-height:1.05}.firma span{display:block;color:var(--vivo)}
-.firma p{max-width:30ch;margin-top:18px;line-height:1.5}
-.indice h3{margin-bottom:10px;color:#fff;font-size:1.0625rem}
-.indice li a{display:flex;align-items:center;width:fit-content;min-height:2.375rem;color:inherit;line-height:1.3;text-decoration:underline transparent;text-underline-offset:.25em;transition:text-decoration-color var(--t-color),color var(--t-color)}
+footer{background:var(--tono);border-radius:clamp(28px,3vw,48px) clamp(28px,3vw,48px) 0 0;overflow:hidden}
+footer>.ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:start;gap:36px clamp(36px,6vw,110px);padding-block:clamp(32px,3.6vw,60px)}
+/* La marca y el siguiente paso, a la izquierda */
+.invita{display:grid;justify-items:start}.invita img{width:auto;height:3.375rem}.invita>a:first-child{border-radius:var(--radio-xs)}
+.invita h2{margin:clamp(20px,2.2vw,36px) 0 clamp(16px,1.6vw,26px);font-size:min(clamp(2rem,1.1rem + 2vw,3.25rem),10vw);font-family:var(--titular);font-weight:500;line-height:1.05}.invita em{display:block;color:var(--acento)}
+/* El índice: tres listas de enlaces */
+.indice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.4fr);gap:28px clamp(20px,3vw,56px);padding-top:.5rem}
+.indice h3{margin-bottom:10px;color:var(--acento);font-size:1.0625rem}
+.indice li a{display:flex;align-items:center;width:fit-content;min-height:2.375rem;font-weight:600;line-height:1.3;text-decoration:underline transparent;text-underline-offset:.25em;transition:text-decoration-color var(--t-color),color var(--t-color)}
 .publican li a{justify-content:space-between;gap:16px;width:100%}
-.indice small{color:var(--vivo);font-size:1rem;font-variant-numeric:tabular-nums}
-/* La base: quién hizo la web, en grande */
-.base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;padding-top:clamp(18px,1.8vw,28px);border-top:1px solid var(--raya)}
+.indice small{color:var(--tenue);font-size:1rem;font-variant-numeric:tabular-nums}
+/* La base, lo único oscuro: quién hizo la web, en grande */
+.base{background:var(--tinta);color:var(--sobre-oscuro)}.base :focus-visible{outline-color:#fff}
+.base>.ancho{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 40px;padding-block:clamp(14px,1.4vw,22px)}
 .creditos{font-size:.9375rem;line-height:1.5;text-align:right}.creditos p{text-wrap:balance}
 .autor{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .6rem;border-radius:var(--radio-xs);color:#fff;font-size:1.125rem;line-height:1.1;text-decoration:none}
 .autor b{font-size:clamp(2.25rem,1.7rem + 1.6vw,3.125rem);font-family:var(--titular);font-weight:500;transition:color var(--t-color)}
@@ -623,7 +619,7 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
   .tarjeta:is(:hover,:focus-visible) .asoma{translate:0}
   .tarjeta:is(:hover,:focus-visible) img{scale:1.05}
   .autor:hover b{color:var(--vivo)}
-  .indice li a:hover{color:#fff;text-decoration-color:var(--vivo)}
+  .indice li a:hover{color:var(--acento);text-decoration-color:currentColor}
   #subir:hover::before{background:var(--vivo)}#subir:hover{color:var(--tinta)}#subir:hover svg{animation:trepar .9s var(--calma)}
 }
 @media(hover:hover) and (min-width:861px){
@@ -673,7 +669,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .lema{width:min(42cqw,34rem)}
   /* Así se adopta: el título y el botón arriba, los pasos debajo */
   .sendero{grid-template-columns:minmax(0,1fr) auto}.sendero h2{align-self:center}.sendero .boton{grid-area:1/2}.sendero ol{grid-area:2/1/auto/-1;margin-left:calc(-1*clamp(16px,2vw,32px))}.sendero ol li:first-child{border-color:transparent}
-  .indice{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.35fr)}.firma{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;grid-column:1/-1}.firma p{max-width:44ch;margin:0}
+  footer>.ancho{grid-template-columns:minmax(0,1fr)}.invita{grid-template-columns:minmax(0,1fr) auto;align-items:center}.invita>a:first-child{grid-column:1/-1}.invita h2{margin:22px 0 0}.invita em{display:inline}.invita .boton{align-self:end}
 }
 @media(min-width:961px) and (max-width:1180px){#especies svg,.orden>span{display:none}#atajos:empty{height:3.25rem}.cara{width:2.625rem;height:2.625rem}.atajo{gap:9px;padding:5px 10px 5px 5px}.atajo b{font-size:1rem}.atajo small{font-size:.8125rem}.f-boton{padding-inline:13px 9px}#lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Ventana baja: sin el botón, para que el titular no toque la palabra. "Cómo adoptar" sigue en el menú. */
@@ -717,7 +713,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 @media(max-width:860px){
   /* El menú pasa abajo, al alcance del pulgar, y la cabecera sube con la página */
   html{scroll-padding-top:20px}
-  .creditos{text-align:left}footer{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .creditos{text-align:left}.base{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
   :root{--cab:4rem;--bajo-cab:4rem}
   #cabecera{position:relative;top:0;grid-template-columns:1fr auto;width:100%;margin:0 0 calc(-1*var(--cab));padding:0 var(--margen);border-radius:0;background:none;backdrop-filter:none;box-shadow:none}[data-pagina=inicio] #favoritos{background:rgb(255 255 255/.8)}
   .marca img{height:48px}
@@ -740,7 +736,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .sin-datos .grupo{height:auto;margin-top:12px}.cartel #fallo{position:static;width:auto}
   #baraja{grid-template-columns:minmax(0,1fr);gap:40px;padding-bottom:52px}.mazo{grid-area:auto}.mandos{display:flex;align-items:center;justify-content:center;gap:18px}
   .muestra b{left:6px;bottom:5px;max-width:calc(100% - 10px);padding:3px 9px;font-size:.8125rem}
-  .indice{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.indice>:nth-child(2){display:none}
+  .indice{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.indice>:first-child{display:none}
   .tambien{grid-template-columns:minmax(0,1fr) auto}.tambien p{grid-area:2/1}.tambien .boton{grid-area:1/2/span 2}
   /* La ficha es una hoja centrada: la foto manda y el texto va debajo */
   dialog{--lado:20px;--alto:min(1040px,100dvh - 48px);width:min(640px,100% - 48px);padding:0;border-radius:var(--radio);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;translate:0 60px}
@@ -768,7 +764,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .grande{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:15rem}.cuenta-de-si{display:none}.presenta{gap:10px;padding-inline:16px 6px}.presenta .boton{min-height:3rem;padding-inline:16px}
   #fuentes{grid-template-columns:minmax(0,1fr);gap:8px}.rostro{width:3.25rem}#fuentes a{padding:6px 14px 6px 6px}
   .cifras{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 0}.cifras li:nth-child(3){border:0;padding-left:4px}.cifras li{gap:10px;padding-inline:14px 0}.cifras b{font-size:1.75rem}.cifras span{font-size:.9375rem}.portada::before{--bajo-portada:calc(20px + 7rem + 14px + 2.75rem)}.cifras{min-height:7rem}
-  .invita .boton{width:100%}.firma p{display:none}
+  .invita{grid-template-columns:minmax(0,1fr)}.invita em{display:block}.invita .boton{width:100%;margin-top:18px}
   .autor{flex-wrap:nowrap}
   .indice{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);column-gap:16px}.publican li a{gap:8px}.creditos{font-size:.875rem}
   /* Primero los pasos y después el botón */
@@ -867,7 +863,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 /* Celular acostado: el alto es lo que falta, así que el menú vuelve a la cabecera, en una sola línea */
 @media(max-height:520px) and (min-width:641px){
   html{scroll-padding-top:68px}
-  footer{padding-bottom:0}
+  .base{padding-bottom:0}
   :root{--cab:3.375rem;--bajo-cab:0px}#cabecera{position:sticky;margin:0;background:#fff;box-shadow:0 1px 0 var(--linea)}
   .marca img{height:42px}
   #menu{position:relative;inset:auto;display:flex;gap:2px;padding:0;background:none;backdrop-filter:none;box-shadow:none}
