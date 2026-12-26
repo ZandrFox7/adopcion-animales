@@ -35,7 +35,7 @@ typography:
 
 **Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: fondo claro, ADÓPTAME en celeste de lado a lado, un círculo durazno y tres animales delante. A la izquierda, el titular con "esperando" en color, la cifra del día y dos botones. Ocupa la primera pantalla y el buscador empieza justo debajo. Al centro va un retrato de cerca y a los lados dos animales de cuerpo entero y distinto pelaje.
 
-**Pie.** Cierra la página con el siguiente paso en grande: ver animales o, si la persona ya está en el listado, cómo adoptar. Por eso ninguna página termina con otro aviso igual. Sobre el borde se apoyan las mascotas del logo, que se mueven solo al pasar el cursor. Debajo van búsquedas directas y quiénes publican, con la cantidad del día; las secciones no se repiten, porque ya están en la cabecera o en la barra de abajo. En fondo oscuro el logo usa solo las letras (`letras.svg`), porque el gato es negro.
+**Pie.** Cierra la página con el siguiente paso en grande: ver animales o, si la persona ya está en el listado, cómo adoptar. Por eso ninguna página termina con otro aviso igual. Sobre el borde se apoyan las mascotas del logo, que se mueven solo al pasar el cursor. Debajo van búsquedas directas y quiénes publican, con la cantidad del día; las secciones no se repiten, porque ya están en la cabecera o en la barra de abajo. Abajo va solo el nombre (`letras.svg`), porque las mascotas ya están sobre el borde.
 
 **Crédito.** Zandro quiere que se note que la web fue creada por [toca.pe](https://toca.pe/): es el último bloque del pie en todas las páginas, la única banda oscura del pie, de lado a lado, con el nombre en blanco y en grande. El botón de volver arriba se aparta para no taparla.
 
