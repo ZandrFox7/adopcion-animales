@@ -34,7 +34,7 @@
 <sitio-cabecera></sitio-cabecera>
 
 <main id="contenido">
-<section class="ancho portada">
+<section class="portada"><div class="ancho">
   <div class="cartel">
     <p class="palabra" aria-hidden="true">Adóptame</p>
     <div class="grupo"><span class="sol"></span><ul id="siluetas" aria-label="Algunos de los animales en adopción"></ul>
@@ -53,13 +53,14 @@
     <label class="campo"><span>Ciudad</span><select name="ciudad"><option value="">Cualquiera</option></select></label>
     <button class="boton primario"><span id="b-cuantos" role="status">Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></button>
   </form>
-</section>
+</div></section>
 
 <section class="franja con-datos conoce" aria-labelledby="t-conoce">
   <div class="ancho">
     <h2 id="t-conoce">Conoce a algunos</h2>
     <fieldset class="segmento" id="grupos-inicio"><legend class="oculto">Qué animales ver</legend></fieldset>
     <ul class="tarjetas" id="conoce"></ul>
+    <a class="mas" id="ver-grupo" href="animales.html"><span>Ver todos</span> <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
   </div>
 </section>
 
@@ -67,9 +68,9 @@
   <div class="ancho sendero">
     <h2 id="t-paso">Así se adopta</h2>
     <ol>
-      <li><b>Elige</b><span>Mira su foto, su edad y su carácter.</span></li>
-      <li><b>Escribe a quien publicó</b><span>Cada ficha te lleva a su página.</span></li>
-      <li><b>Conversa y adopta</b><span>Te dirán qué requisitos piden.</span></li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z"/></svg></i><b>Elige</b><span>Mira su foto, su edad y su carácter.</span></li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16v11h-8.500L7 20v-3.500H4zM8.500 11h.01M12 11h.01M15.500 11h.01"/></svg></i><b>Escribe a quien publicó</b><span>Cada ficha te lleva a su página.</span></li>
+      <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M12 17s-2.800-1.700-2.800-3.700A1.500 1.500 0 0 1 12 12.500a1.500 1.500 0 0 1 2.800.800C14.800 15.300 12 17 12 17Z"/></svg></i><b>Conversa y adopta</b><span>Te dirán qué requisitos piden.</span></li>
     </ol>
     <a class="boton primario" href="como-adoptar.html"><span>Ver los pasos</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
   </div>

@@ -50,7 +50,7 @@ const paginas = {
     const fuentes = modelo.porFuente();
     vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
     vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
-    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 4, portada) }));
+    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 5, portada) }));
     vista.mostrarFuentes(fuentes);
   },
 
