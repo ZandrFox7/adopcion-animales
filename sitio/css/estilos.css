@@ -201,6 +201,7 @@ footer p{max-width:75ch}
   .icono svg{transition:translate .25s cubic-bezier(.16,1,.3,1),rotate .35s cubic-bezier(.16,1,.3,1)}
   #anterior:enabled:hover svg{translate:-4px}#siguiente:enabled:hover svg{translate:4px}#cerrar:hover svg{rotate:90deg}
   .primario{background:linear-gradient(var(--noche),var(--noche)) 0 0/0 100% no-repeat var(--carmin);transition:background-size .4s cubic-bezier(.16,1,.3,1)}
+  .primario{background-origin:border-box}
   .primario:hover{background-color:var(--carmin);background-size:100% 100%}
   nav a{background:linear-gradient(currentColor,currentColor) 0 82%/0 2.5px no-repeat;transition:background-size .3s cubic-bezier(.16,1,.3,1)}
   nav a:hover{background-size:100% 2.5px;text-decoration:none}
