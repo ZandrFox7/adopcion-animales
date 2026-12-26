@@ -20,11 +20,14 @@
   <a class="marca" href="#inicio"><img src="logo.svg" alt="Animales en adopción" width="215" height="54"></a>
   <button type="button" class="menu" popovertarget="menu" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   <nav id="menu" popover aria-label="Secciones">
+    <div class="m-cabeza"><img src="logo.svg" alt="" width="215" height="54">
+      <button type="button" class="icono" popovertarget="menu" popovertargetaction="hide" aria-label="Cerrar menú" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <a href="#conocelos">Conócelos</a>
     <a href="#etapas">Etapas</a>
     <a href="#animales">Buscar</a>
     <a href="#como-adoptar">Cómo adoptar</a>
     <a href="#ayudar">Ayudar</a>
+    <a class="boton primario" href="#animales"><span>Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
   </nav>
   <a class="boton primario" href="#animales"><span>Ver animales</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
 </header>
@@ -83,9 +86,12 @@
   <div class="ancho buscador">
     <form id="filtros" popover role="search" aria-label="Filtros">
       <div class="f-cabeza"><h2>Filtros</h2>
-        <button type="button" class="icono" popovertarget="filtros" popovertargetaction="hide" aria-label="Cerrar filtros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-      <div id="grupos"></div>
-      <button type="button" class="boton primario" id="ver-panel" popovertarget="filtros" popovertargetaction="hide">Ver animales</button>
+        <button type="button" class="icono" popovertarget="filtros" popovertargetaction="hide" aria-label="Cerrar filtros" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div id="grupos" class="desliza"></div>
+      <div class="f-pie">
+        <button type="button" class="boton claro" id="limpiar">Limpiar</button>
+        <button type="button" class="boton primario" id="ver-panel" popovertarget="filtros" popovertargetaction="hide">Ver animales</button>
+      </div>
     </form>
     <div id="resultados">
       <div class="barra">
@@ -175,29 +181,31 @@
   <div class="d-barra">
     <button type="button" class="icono" id="anterior" aria-label="Animal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
     <button type="button" class="icono" id="siguiente" aria-label="Animal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    <p><span id="d-puesto"></span><b id="d-corto" aria-hidden="true"></b></p>
     <button type="button" class="icono" id="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
-  <div class="d-foto"><img id="d-foto" alt=""><p id="d-sinfoto" hidden>Sin foto</p></div>
-  <div class="d-info">
+  <div class="d-foto"><img id="d-fondo" alt=""><img id="d-foto" alt=""><p id="d-sinfoto" hidden>Sin foto</p></div>
+  <div class="d-cuerpo desliza">
     <h2 id="d-nombre" tabindex="-1"></h2>
     <p id="d-origen"></p>
-    <dl id="d-claves"></dl>
     <p id="d-aviso"></p>
+    <dl id="d-claves"></dl>
+    <p id="d-falta"></p>
     <p id="d-texto"></p>
     <a id="d-fotos" target="_blank" rel="noopener"></a>
-    <h3>Pregunta antes de decidir</h3>
-    <ul class="preguntas">
-      <li>¿Sigue disponible?</li>
-      <li>¿Qué requisitos piden para adoptar?</li>
-      <li>¿Cómo se lleva con niños y con otros animales?</li>
-    </ul>
-    <dl id="d-datos"></dl>
+    <div id="d-mas"><h3>Más datos</h3><dl id="d-datos"></dl></div>
+    <div class="preguntas"><h3>Pregunta antes de decidir</h3>
+      <ul>
+        <li>¿Sigue disponible?</li>
+        <li>¿Qué requisitos piden para adoptar?</li>
+        <li>¿Cómo se lleva con niños y con otros animales?</li>
+      </ul></div>
     <div id="d-otros"><h3>También podrían encajar contigo</h3><ul id="parecidos"></ul></div>
-    <div class="d-acciones">
-      <p id="d-salida"></p>
-      <a class="boton primario" id="d-url" target="_blank" rel="noopener" aria-describedby="d-salida"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></svg></i></a>
-      <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">Compartir</a>
-    </div>
+  </div>
+  <div class="d-acciones">
+    <p id="d-salida"></p>
+    <a class="boton primario" id="d-url" target="_blank" rel="noopener" aria-describedby="d-salida"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></svg></i></a>
+    <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 12v8h14v-8"/></svg><span>Compartir</span></a>
   </div>
 </dialog>
 <script type="module" src="js/controlador.js"></script>
