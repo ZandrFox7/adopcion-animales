@@ -92,8 +92,8 @@ function esperar(elementos, tipo) {
 }
 
 function alBajar() {
-  esperar(todos('main h2, .invita h2').filter(h => !h.closest('.albergue, .ayudas, #resultados')), 'titulo');
-  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .mensaje, details, .ayudas > li, .tambien, .pareja .boton'), 'bloque');
+  esperar(todos('main h2, .invita h2').filter(h => !h.closest('.albergue, #resultados')), 'titulo');
+  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .mensaje, details, .forma li, .tambien, .pareja .boton'), 'bloque');
   esperar(todos('#difundir .figura'), 'asomo');
 }
 
