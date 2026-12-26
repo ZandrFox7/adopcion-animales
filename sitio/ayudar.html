@@ -36,63 +36,64 @@
 <sitio-cabecera></sitio-cabecera>
 
 <main id="contenido">
-<header class="encabezado tono-2"><div class="ancho">
-  <h1>Ayudar</h1>
-  <sitio-compania id="compania"></sitio-compania>
-  <div class="bajada"><p>¿No puedes adoptar? También puedes ayudar: comparte a uno de ellos, apadrina, dona o da tu tiempo.</p>
-    <nav class="partes" aria-label="En esta página"><a href="#t-difundir">Compartir</a><a href="#t-apadrinar">Apadrinar</a><a href="#t-donar">Donar</a><a href="#t-tiempo">Dar tu tiempo</a></nav></div>
-</div></header>
+<header class="ancho entrada-ayudar">
+  <h1>Hay más de una forma de ayudar</h1>
+  <p>Si hoy no puedes adoptar, igual puedes hacer algo por uno de ellos.</p>
+</header>
 
-<section class="franja tono con-datos difundir" aria-labelledby="t-difundir">
-  <div class="ancho">
-    <div class="intro"><h2 id="t-difundir">Compártelo con quien pueda darle casa</h2>
-      <p>Elige a uno y envía este mensaje. Puede llegar a su familia.</p></div>
-    <fieldset id="difundir"><legend class="oculto">A quién compartir</legend></fieldset>
-    <div class="envio">
-      <p class="carta-envio" id="mensaje" aria-live="polite"></p>
-      <div class="botones"><a class="boton primario" id="enviar" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
-        <button class="boton claro" id="copiar-mensaje" type="button"><span>Copiar mensaje</span></button></div>
-      <p class="mas-animales"><button class="enlace" id="otros" type="button">Mostrar a otros tres</button><a class="enlace" href="animales.html">Elegir entre todos</a></p>
-    </div>
-  </div>
-</section>
+<div class="ancho paneles" id="paneles">
+  <section class="panel con-datos abierto" id="t-compartir">
+    <h2><button type="button" aria-expanded="true" aria-controls="p-compartir"><i class="p-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 10.500 14.500M21 4l-6.500 17-4-6.500L4 10.500 21 4Z"/></svg></i><span>Compartir</span></button></h2>
+    <div class="p-animal" aria-hidden="true"></div>
+    <div class="p-cuerpo" id="p-compartir"><div>
+      <p class="p-bajada">Elige a uno y envía este mensaje. Puede llegar a su familia.</p>
+      <fieldset id="difundir"><legend class="oculto">A quién compartir</legend></fieldset>
+      <p class="recado" id="mensaje" aria-live="polite"></p>
+      <div class="p-botones"><a class="boton primario" id="enviar" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a>
+        <button class="boton blanco" id="copiar-mensaje" type="button"><span>Copiar mensaje</span></button></div>
+      <a class="enlace" href="animales.html">Elegir entre todos</a>
+    </div></div>
+  </section>
+  <section class="panel" id="t-apadrinar">
+    <h2><button type="button" aria-expanded="false" aria-controls="p-apadrinar"><i class="p-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z"/></svg></i><span>Apadrinar</span></button></h2>
+    <div class="p-animal" aria-hidden="true"></div>
+    <div class="p-cuerpo" id="p-apadrinar"><div>
+      <p class="p-bajada">Das un aporte cada mes para los que todavía esperan una casa.</p>
+      <ul class="aportes">
+        <li><a href="https://www.wuf.pe/clubwuf" target="_blank" rel="noopener"><small>Club WUF</small><b>S/ 9.90 <small>al mes</small></b><span>Equivale a 1.5 kg de comida para perros de albergues. Hay planes mayores.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://www.vozanimalperu.com/apadrina" target="_blank" rel="noopener"><small>Voz Animal</small><b>S/ 100 <small>al mes</small></b><span>Comida, medicinas y cuidado para los perros de su albergue.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://callejeritossinhogar.com/apadrina-un-callejerito/" target="_blank" rel="noopener"><small>Callejeritos sin hogar</small><b>Un perro o un gato</b><span>Aportas para su comida y su salud, y te cuentan cómo sigue.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+      </ul>
+    </div></div>
+  </section>
+  <section class="panel" id="t-donar">
+    <h2><button type="button" aria-expanded="false" aria-controls="p-donar"><i class="p-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2.500 0-5-.8-5-2.500S10.500 2.500 12 7c1.500-4.500 5-4.200 5-2.500S14.500 7 12 7Z"/></svg></i><span>Donar</span></button></h2>
+    <div class="p-animal" aria-hidden="true"></div>
+    <div class="p-cuerpo" id="p-donar"><div>
+      <p class="p-bajada">Aportas para su comida, su salud y su cuidado.</p>
+      <ul class="aportes">
+        <li><a href="https://angelespeludos.org/donaciones/" target="_blank" rel="noopener"><small>Ángeles Peludos</small><b>S/ 9.90 <small>al mes</small></b><span>Para alimento. Con otros montos, vacunas o esterilización.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://callejeritossinhogar.com/apadrina-un-callejerito/" target="_blank" rel="noopener"><small>Callejeritos sin hogar</small><b>S/ 60 <small>una vez</small></b><span>Una bolsa de 3 kg de comida para perros de la calle.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://www.vozanimalperu.com/donaciones" target="_blank" rel="noopener"><small>Voz Animal</small><b>El monto que quieras</b><span>Con tarjeta o con un depósito.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://www.fundacionvako.com/#ayudar" target="_blank" rel="noopener"><small>Fundación Vako</small><b>Comida y medicinas</b><span>Les escribes y te cuentan qué falta hoy en su refugio de Trujillo.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+      </ul>
+    </div></div>
+  </section>
+  <section class="panel" id="t-tiempo">
+    <h2><button type="button" aria-expanded="false" aria-controls="p-tiempo"><i class="p-icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 17 0 8.500 8.500 0 1 0-17 0M12 7v5l3.500 2"/></svg></i><span>Dar tu tiempo</span></button></h2>
+    <div class="p-animal" aria-hidden="true"></div>
+    <div class="p-cuerpo" id="p-tiempo"><div>
+      <p class="p-bajada">Ayudas con tus manos, sin poner dinero.</p>
+      <ul class="aportes">
+        <li><a href="https://www.vozanimalperu.com/voluntariado" target="_blank" rel="noopener"><small>Voz Animal</small><b>Bañarlos y pasearlos</b><span>También jugar con ellos. Los menores de edad van con sus padres o su tutor.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://angelespeludos.org/donaciones/" target="_blank" rel="noopener"><small>Ángeles Peludos</small><b>Apoyar en rescates</b><span>También en sus eventos y en el adiestramiento de perros.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+        <li><a href="https://www.fundacionvako.com/#ayudar" target="_blank" rel="noopener"><small>Fundación Vako</small><b>Ser hogar temporal</b><span>Cuidas a uno en tu casa por un tiempo. Están en Trujillo.</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
+      </ul>
+    </div></div>
+  </section>
+</div>
 
-<section class="franja formas" aria-labelledby="t-formas">
-  <div class="ancho">
-    <h2 id="t-formas">Elige cómo quieres ayudar</h2>
-    <fieldset class="segmento" id="formas"><legend class="oculto">Forma de ayudar</legend>
-      <label><input type="radio" name="forma" value="apadrinar" id="t-apadrinar" checked><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z"/></svg></i>Apadrinar</span></label>
-      <label><input type="radio" name="forma" value="donar" id="t-donar"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2.500 0-5-.8-5-2.500S10.500 2.500 12 7c1.500-4.500 5-4.200 5-2.500S14.500 7 12 7Z"/></svg></i>Donar</span></label>
-      <label><input type="radio" name="forma" value="tiempo" id="t-tiempo"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 12a8.500 8.500 0 1 0 17 0 8.500 8.500 0 1 0-17 0M12 7v5l3.500 2"/></svg></i>Dar tu tiempo</span></label>
-    </fieldset>
-    <section class="forma" data-forma="apadrinar" aria-label="Apadrinar">
-      <p>Das un aporte cada mes para los que todavía esperan una casa.</p>
-      <ul class="ayudas">
-        <li><h3><span class="cara" data-fuente="WUF"></span>Club WUF</h3><p class="logro"><b>S/ 9.90</b> al mes</p><p>Equivale a 1.5 kg de comida para perros de albergues. También hay planes mayores.</p><a class="boton claro" href="https://www.wuf.pe/clubwuf" target="_blank" rel="noopener"><span>Apadrinar con WUF</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Voz Animal"></span>Voz Animal</h3><p class="logro"><b>S/ 100</b> al mes</p><p>Ayuda a pagar la comida, las medicinas y el cuidado de los perros de su albergue.</p><a class="boton claro" href="https://www.vozanimalperu.com/apadrina" target="_blank" rel="noopener"><span>Apadrinar con Voz Animal</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Callejeritos sin hogar"></span>Callejeritos sin hogar</h3><p class="logro"><b>Un perro o un gato</b></p><p>Aportas para su comida, su salud y su refugio, y te cuentan cómo sigue. El monto lo ves con ellos.</p><a class="boton claro" href="https://callejeritossinhogar.com/apadrina-un-callejerito/" target="_blank" rel="noopener"><span>Apadrinar con Callejeritos</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-      </ul>
-    </section>
-    <section class="forma" data-forma="donar" aria-label="Donar">
-      <p>Aportas para su comida, su salud y su cuidado, una vez o cada mes.</p>
-      <ul class="ayudas">
-        <li><h3><span class="cara" data-fuente="Ángeles Peludos"></span>Ángeles Peludos</h3><p class="logro"><b>S/ 9.90</b> al mes</p><p>Para alimento. Con otros montos apoyas las vacunas, la desparasitación o la esterilización.</p><a class="boton claro" href="https://angelespeludos.org/donaciones/" target="_blank" rel="noopener"><span>Donar a Ángeles</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Callejeritos sin hogar"></span>Callejeritos sin hogar</h3><p class="logro"><b>S/ 60</b> una vez</p><p>Alcanza para una bolsa de 3 kg de comida para perros de la calle.</p><a class="boton claro" href="https://callejeritossinhogar.com/apadrina-un-callejerito/" target="_blank" rel="noopener"><span>Donar a Callejeritos</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Voz Animal"></span>Voz Animal</h3><p class="logro"><b>El monto que quieras</b></p><p>Con tarjeta o con un depósito, para sacar a más animales del abandono.</p><a class="boton claro" href="https://www.vozanimalperu.com/donaciones" target="_blank" rel="noopener"><span>Donar a Voz Animal</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Fundación Vako"></span>Fundación Vako</h3><p class="logro"><b>Comida y medicinas</b></p><p>Para su refugio en Trujillo. Les escribes y te cuentan qué necesitan hoy.</p><a class="boton claro" href="https://www.fundacionvako.com/#ayudar" target="_blank" rel="noopener"><span>Donar a Vako</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-      </ul>
-    </section>
-    <section class="forma" data-forma="tiempo" aria-label="Dar tu tiempo">
-      <p>Ayudas con tus manos, sin poner dinero.</p>
-      <ul class="ayudas">
-        <li><h3><span class="cara" data-fuente="Voz Animal"></span>Voz Animal</h3><p class="logro"><b>Bañarlos y pasearlos</b></p><p>También acicalarlos y jugar con ellos. Los menores de edad van con sus padres o su tutor.</p><a class="boton claro" href="https://www.vozanimalperu.com/voluntariado" target="_blank" rel="noopener"><span>Inscribirme en Voz Animal</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Ángeles Peludos"></span>Ángeles Peludos</h3><p class="logro"><b>Apoyar en rescates</b></p><p>También en sus eventos y en el adiestramiento de perros.</p><a class="boton claro" href="https://angelespeludos.org/donaciones/" target="_blank" rel="noopener"><span>Unirme a Ángeles</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-        <li><h3><span class="cara" data-fuente="Fundación Vako"></span>Fundación Vako</h3><p class="logro"><b>Ser hogar temporal</b></p><p>Cuidas a uno en tu casa por un tiempo. También buscan voluntarios para su refugio en Trujillo.</p><a class="boton claro" href="https://www.fundacionvako.com/#ayudar" target="_blank" rel="noopener"><span>Escribir a Vako</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a></li>
-      </ul>
-    </section>
-    <p class="aviso-aportes"><b>Esta web no recibe dinero.</b> Cada botón abre la página de quien recibe tu ayuda. Vimos estos montos el 26 de diciembre de 2026: confírmalos allí antes de aportar.</p>
-  </div>
-</section>
+<p class="ancho aviso-aportes"><b>Esta web no recibe dinero.</b> Cada opción abre la página de quien recibe tu ayuda. Vimos estos montos el 26 de diciembre de 2026: confírmalos allí antes de aportar.</p>
 </main>
 
 <sitio-pie></sitio-pie>

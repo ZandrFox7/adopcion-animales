@@ -194,8 +194,8 @@ export class Animales {
       }
       return grupo;
     };
-    // compania: quienes acompañan los encabezados de las otras páginas. También claros: dos son negros.
-    const compania = [tomar(retrato), tomar(retrato), tomar(retrato)];
+    // compania: quienes acompañan los encabezados de las otras páginas. También claros.
+    const compania = [tomar(retrato), tomar(retrato)];
     const deHoy = variados(5);
     // guia: quien ilustra los pasos para adoptar.
     return { portada, compania, hoy: deHoy, guia: tomar(a => a.recorte && !a.recorte.cortado_abajo) };

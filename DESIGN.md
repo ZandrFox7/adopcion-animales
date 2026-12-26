@@ -57,13 +57,13 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Así se adopta.** En Inicio, tres pasos numerados con su dibujo, en columnas separadas por líneas; uno debajo de otro en el celular.
 
-**Encabezados.** Albergues, Cómo adoptar y Ayudar abren con un panel bajo: a la izquierda el nombre de la página, para qué sirve y enlaces a cada parte de la página; a la derecha, un círculo y un animal, que lleva a su ficha. El contenido empieza en la primera pantalla.
+**Encabezados.** Albergues y Cómo adoptar abren con un panel bajo: a la izquierda el nombre de la página, para qué sirve y enlaces a cada parte de la página; a la derecha, un círculo y un animal, que lleva a su ficha. El contenido empieza en la primera pantalla.
 
 **Albergues.** En Inicio, una lista de tres por línea (una en el celular) con la cara de un animal, el nombre y cuántos tienen. Wukta lleva una huella en lugar de foto y dice que son avisos de personas. En su página, tarjetas de tres por línea: arriba una foto grande y dos chicas, después quién es, y al pie sus dos enlaces. El sitio que solo se enlaza (Patitas Felices) va al final, en una tarjeta baja.
 
 **Cómo adoptar.** Los tres pasos dicen qué hacer con un verbo (Elige, Escribe a quien publicó, Conversa y adopta) y van lado a lado, igual que en Inicio. Cada uno muestra lo que la persona verá, dibujado con un animal del día. Son dibujos, no botones, y por debajo de 600 px se quitan. Debajo, un mensaje listo para enviar, con las preguntas ya escritas y un botón para copiarlo, junto a las dudas comunes. En la ficha el mensaje lleva además el nombre y el enlace del animal.
 
-**Ayudar.** Primero lo que se hace en un toque: se elige a uno de tres animales, se ve el mensaje que saldrá y se envía por WhatsApp o se copia. "Mostrar a otros tres" trae más. Después, tres pestañas (apadrinar, donar, dar tu tiempo) con tarjetas que se comparan: quién recibe, cuánto o qué se hace, para qué sirve y un botón a su página. Los montos salen de las páginas de cada organización y están escritos en `ayudar.html` con la fecha en que se vieron: al cambiarlos, cambia también la fecha. Los números de cuenta y de Yape no se copian aquí, porque una copia vieja mandaría el dinero a otro lado.
+**Ayudar.** Zandro pidió un diseño que se note (2026-12-26): la página es una sola escena de cuatro paneles de color, uno por forma de ayudar, cada uno con un animal. El elegido se abre a lo ancho, con el animal en grande, y los demás se angostan; por debajo de 1100 px van uno debajo de otro. Compartir empieza abierto: se elige a uno de tres animales, se ve el mensaje y se envía por WhatsApp o se copia. Los otros dicen quién recibe, cuánto o qué se hace y para qué sirve; toda la tarjeta lleva a su página. Los montos salen de las páginas de cada organización y están escritos en `ayudar.html` con la fecha en que se vieron: al cambiarlos, cambia también la fecha. Los números de cuenta y de Yape no se copian aquí, porque una copia vieja mandaría el dinero a otro lado.
 
 **Vista previa al compartir.** `sitio/compartir.png` (1200 x 630) usa solo la marca, sin fotos de los albergues.
 
