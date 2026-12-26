@@ -40,6 +40,11 @@ function tarjeta(animal) {
     marco.append(nodo('span', 'Sin foto', 'sinfoto'));
   }
   if (animal.antiguo) marco.append(nodo('span', antiguedad(animal), 'antiguo'));
+  // Asoma sobre la foto al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
+  const asoma = nodo('span', '', 'asoma');
+  asoma.append(nodo('span', [animal.tamano, animal.ciudad].filter(Boolean).join(', ') || 'Tamaño y ciudad sin indicar'),
+    nodo('span', animal.fuente));
+  marco.append(asoma);
   const rasgos = [animal.edad?.texto, animal.sexo?.toLowerCase()].filter(Boolean).join(', ');
   boton.append(marco, nodo('b', animal.nombre), nodo('span', mayus(rasgos) || 'Edad sin indicar', 'rasgos'));
   if (animal === abierto && enPanel.matches) boton.setAttribute('aria-current', 'true');

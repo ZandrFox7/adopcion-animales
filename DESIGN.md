@@ -20,6 +20,6 @@ typography:
 
 **Formas.** Las fotos conservan su proporción (entre 0,62 y 1,5) en filas de igual alto. Fotos con esquinas de 8 px, listas de filtros de 10 px, botones en forma de píldora. Sin tarjetas con borde ni sombras en el muro.
 
-**Movimiento.** Uno solo: la foto elegida crece hasta la ficha. Se desactiva si la persona pide menos movimiento.
+**Movimiento.** La foto elegida crece hasta la ficha. Al pasar el cursor, la foto se acerca, las demás se atenúan y asoman su tamaño, su ciudad y quién la publica; botones y filas de ayuda se llenan de color. En pantallas táctiles no hay efectos de cursor y no se pierde nada, porque todo está en la ficha. El movimiento se desactiva si la persona pide menos movimiento.
 
 **Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original. Lo que la fuente no publica se dice ("No indica"). Los avisos de más de seis meses van al final, con su mes sobre la foto. El animal que se muestra al entrar es siempre de un albergue, nunca de un aviso de particulares (Wukta), porque algunas fotos son afiches con teléfonos; por eso esas fotos se ven enteras en la ficha. No se inventan cifras ni requisitos.
