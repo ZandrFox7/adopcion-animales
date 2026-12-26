@@ -1,5 +1,5 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, presentacion, paraCompartir, LUGAR } from './piezas.js';
 
 // Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
 const GRUPOS = [
@@ -141,16 +141,57 @@ export function prepararCopia() {
     e.currentTarget));
 }
 
-// Ayudar: tres animales listos para enviar por WhatsApp.
-export function mostrarDifundir(animales) {
-  $('difundir').replaceChildren(...animales.map(a => {
-    const li = nodo('li'), envio = enlace('', 'figura', porWhatsApp(a)), nombre = nodo('b', a.nombre);
-    Object.assign(envio, { target: '_blank', rel: 'noopener', ariaLabel: `Compartir a ${a.nombre} por WhatsApp` });
-    nombre.prepend(icono('M12 15V4m-4 4 4-4 4 4M5 12v8h14v-8'));
-    envio.append(silueta(a), nombre);
-    li.append(envio);
-    return li;
-  }));
+// Ayudar: se elige a uno de tres y se ve el mensaje que se enviará. "grupos" son los tríos que se van mostrando.
+export function mostrarDifundir(grupos) {
+  const caja = $('difundir'), leyenda = caja.firstElementChild;
+  let turno = 0, elegido;
+  const elegir = animal => {
+    elegido = animal;
+    $('mensaje').replaceChildren(`${presentacion(animal)} `, nodo('span', new URL(animal.url).host.replace(/^www\./, '')));
+    $('enviar').href = porWhatsApp(animal);
+  };
+  const mostrar = () => {
+    const grupo = grupos[turno % grupos.length], medio = grupo[1] || grupo[0];
+    caja.replaceChildren(leyenda, ...grupo.map(a => {
+      const label = nodo('label', '', 'figura'), radio = nodo('input');
+      Object.assign(radio, { type: 'radio', name: 'difundir', value: a.id, checked: a === medio });
+      radio.addEventListener('change', () => elegir(a));
+      label.append(radio, silueta(a), nodo('b', a.nombre));
+      return label;
+    }));
+    elegir(medio);
+  };
+  $('otros').hidden = grupos.length < 2;
+  $('otros').addEventListener('click', () => {
+    turno++;
+    caja.classList.add('otros');
+    mostrar();
+  });
+  $('copiar-mensaje').addEventListener('click', e => copiar(paraCompartir(elegido), e.currentTarget));
+  mostrar();
+}
+
+// Las formas de ayudar están escritas en la página. Los enlaces del encabezado eligen la suya.
+export function prepararFormas() {
+  const seguir = () => {
+    const forma = document.querySelector(`#formas input[id="${CSS.escape(location.hash.slice(1))}"]`);
+    if (!forma || forma.checked) return;
+    forma.checked = true;
+    forma.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  // El clic, además del cambio de dirección: así también responde al tocar dos veces el mismo enlace.
+  for (const a of document.querySelectorAll('.partes a')) a.addEventListener('click', () => setTimeout(seguir));
+  addEventListener('hashchange', seguir);
+  seguir();
+}
+
+// Junto a cada organización, uno de los animales que cuida.
+export function mostrarCaras(fuentes) {
+  const caras = new Map(fuentes.map(f => [f.fuente, f.cara]));
+  for (const e of document.querySelectorAll('.cara[data-fuente]')) {
+    const animal = caras.get(e.dataset.fuente);
+    if (animal) e.replaceChildren(foto(animal));
+  }
 }
 
 // La silueta que acompaña el encabezado de una página. Si partes.js ya la puso, solo falta que abra la ficha.

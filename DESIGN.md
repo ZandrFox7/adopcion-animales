@@ -63,7 +63,7 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Cómo adoptar.** Los tres pasos dicen qué hacer con un verbo (Elige, Escribe a quien publicó, Conversa y adopta) y van lado a lado, igual que en Inicio. Cada uno muestra lo que la persona verá, dibujado con un animal del día. Son dibujos, no botones, y por debajo de 600 px se quitan. Debajo, un mensaje listo para enviar, con las preguntas ya escritas y un botón para copiarlo, junto a las dudas comunes. En la ficha el mensaje lleva además el nombre y el enlace del animal.
 
-**Ayudar.** Primero lo que se hace en un toque: tres animales del día para compartir por WhatsApp. Después, apadrinar, donar y dar tiempo, tres tarjetas lado a lado con sus enlaces.
+**Ayudar.** Primero lo que se hace en un toque: se elige a uno de tres animales, se ve el mensaje que saldrá y se envía por WhatsApp o se copia. "Mostrar a otros tres" trae más. Después, tres pestañas (apadrinar, donar, dar tu tiempo) con tarjetas que se comparan: quién recibe, cuánto o qué se hace, para qué sirve y un botón a su página. Los montos salen de las páginas de cada organización y están escritos en `ayudar.html` con la fecha en que se vieron: al cambiarlos, cambia también la fecha. Los números de cuenta y de Yape no se copian aquí, porque una copia vieja mandaría el dinero a otro lado.
 
 **Vista previa al compartir.** `sitio/compartir.png` (1200 x 630) usa solo la marca, sin fotos de los albergues.
 

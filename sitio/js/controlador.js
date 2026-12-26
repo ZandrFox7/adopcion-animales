@@ -113,7 +113,13 @@ const paginas = {
 
   albergues: () => vista.mostrarAlbergues(modelo.porFuente()),
   'como-adoptar': ({ guia }) => vista.mostrarPasos(guia),
-  ayudar: ({ hoy }) => vista.mostrarDifundir(hoy.filter(a => a.recorte).slice(0, 3)),
+  ayudar({ hoy }) {
+    // Primero los del día y después los demás con silueta, de tres en tres.
+    const conSilueta = [...new Set([...hoy, ...modelo.lista])].filter(a => a.recorte && !a.antiguo);
+    const trios = Array.from({ length: Math.floor(conSilueta.length / 3) }, (_, i) => conSilueta.slice(i * 3, i * 3 + 3));
+    vista.mostrarDifundir(trios.length ? trios : [hoy.slice(0, 3)]);
+    vista.mostrarCaras(modelo.porFuente());
+  },
 };
 
 // Las páginas con un animal en el encabezado, en el orden de "compania".
@@ -136,6 +142,7 @@ async function iniciar() {
   avance(1);
   vista.prepararDudas();
   vista.prepararCopia();
+  if (pagina === 'ayudar') vista.prepararFormas();
   try {
     await modelo.cargar();
   } catch (e) {
