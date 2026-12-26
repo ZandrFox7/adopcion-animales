@@ -33,20 +33,25 @@
 <sitio-cabecera></sitio-cabecera>
 
 <main id="contenido">
-<div class="ancho con-indice"><header class="encabezado negro">
-  <div><h1>Albergues y sitios de adopción</h1>
-  <p>Aquí reunimos lo que ellos publican. La adopción se coordina directo con cada uno.</p></div>
+<header class="encabezado negro"><div class="ancho">
+  <h1>Albergues</h1>
   <sitio-compania id="compania"></sitio-compania>
-</header>
-<nav id="saltos" class="con-datos" aria-label="Ir a quien publica"><ul></ul></nav></div>
+  <div class="bajada"><p>Aquí reunimos lo que publican albergues y sitios de adopción. La adopción se coordina directo con cada uno.</p></div>
+</div></header>
 
-<section class="ancho seccion" aria-label="Quiénes publican">
-  <div id="fallo" role="alert" hidden></div>
-  <ul id="albergues"></ul>
-  <div class="panel suelto menta">
-    <div><h2>Patitas Felices, Surco</h2>
+<section class="franja" aria-label="Quiénes publican">
+  <div class="ancho directorio">
+    <nav id="saltos" class="con-datos" aria-label="Ir a quien publica"><ul></ul></nav>
+    <div><div id="fallo" role="alert" hidden></div>
+    <ul id="albergues"></ul></div>
+  </div>
+</section>
+
+<section class="franja naranja" aria-labelledby="t-tambien">
+  <div class="ancho tambien">
+    <div><h2 id="t-tambien">Patitas Felices, Surco</h2>
     <p>También tienen animales en adopción. Por ahora solo se ven en su propio sitio.</p></div>
-    <a class="boton claro" href="https://www.munisurco.gob.pe/patitasfelices/" target="_blank" rel="noopener">Ir a su sitio</a>
+    <a class="boton primario" href="https://www.munisurco.gob.pe/patitasfelices/" target="_blank" rel="noopener"><span>Ir a su sitio</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 17 7M9.500 7H17v7.500"/></svg></i></a>
   </div>
 </section>
 </main>

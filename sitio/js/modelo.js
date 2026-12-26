@@ -180,7 +180,7 @@ export class Animales {
     };
     // compania: quienes acompañan los encabezados de las otras páginas. También claros: dos son negros.
     const compania = [tomar(retrato), tomar(retrato), tomar(retrato)];
-    const deHoy = variados(4);
+    const deHoy = variados(5);
     // guia: quien ilustra los pasos para adoptar.
     return { portada, compania, hoy: deHoy, guia: tomar(a => a.recorte && !a.recorte.cortado_abajo) };
   }
@@ -190,7 +190,9 @@ export class Animales {
   representante(filtro, usados) {
     const libres = this.filtrar(filtro).filter(a => a.foto && !a.particular && !a.antiguo && !usados.includes(a));
     const conEspecie = libres.filter(a => a.especie), aptos = conEspecie.length ? conEspecie : libres;
-    const ambiente = aptos.filter(a => !a.recorte), lista = ambiente.length ? ambiente : aptos;
+    // Las tiras son altas y angostas: con una foto vertical se ve al animal casi entero.
+    const ambiente = aptos.filter(a => !a.recorte), hasta = tope => ambiente.filter(a => a.proporcion <= tope);
+    const lista = [hasta(0.76), hasta(1), ambiente, aptos].find(l => l.length) ?? [];
     return lista[Math.floor(lista.length / 2)];
   }
 

@@ -84,7 +84,7 @@ export function silueta(animal, pronto = false) {
 }
 
 // Las primeras frases de su descripción, sin cortar palabras.
-function extracto(texto, largo) {
+export function extracto(texto, largo) {
   const limpio = texto.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu, '').replace(/([^\s.,;:!?…])\s*\n+/g, '$1. ').replace(/\s+/g, ' ').trim();
   if (limpio.length <= largo) return limpio;
   const corte = limpio.slice(0, largo), frase = Math.max(corte.lastIndexOf('. '), corte.lastIndexOf('! '), corte.lastIndexOf('? '));
