@@ -96,8 +96,8 @@ function alBajar() {
   esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.albergue, .ayudas, #resultados')), 'titulo');
   esperar(todos('.asomados svg'), 'asomo');
   esperar(todos('#entradas li'), 'foto');
-  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .preguntar li, details, .ayudas > li, .tambien .boton, .dos .boton'), 'bloque');
-  esperar(todos('#guia .figura, #difundir .figura'), 'asomo');
+  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .preguntar li, details, .ayudas > li, .tambien .boton, .pareja .boton'), 'bloque');
+  esperar(todos('#difundir .figura'), 'asomo');
 }
 
 // Animales: las tarjetas entran escalonadas, también al filtrar o al pedir más.

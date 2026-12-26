@@ -69,15 +69,10 @@ export function mostrarFuentes(fuentes) {
     // Las fotos de particulares no van en Inicio: en su lugar se dice qué son.
     if (particular) caras.append(nodo('span', 'Avisos de personas'));
     else caras.append(...muestra.slice(0, 3).map(animal => foto(animal)));
-    a.append(nodo('b', fuente), caras, nodo('small', cuantos(n)), flecha());
+    a.append(nodo('b', fuente), nodo('small', cuantos(n)), caras, flecha());
     li.append(a);
     return li;
   }));
-}
-
-// Quien acompaña los pasos para adoptar, en Inicio.
-export function mostrarGuia(animal) {
-  if (animal?.recorte) $('guia').replaceChildren(figura(animal, `Conoce a ${animal.nombre}`));
 }
 
 const varios = (n, uno, muchos) => n && `${n} ${n === 1 ? uno : muchos}`;
@@ -85,34 +80,24 @@ const juntar = new Intl.ListFormat('es');
 
 // Albergues: solo lo que se puede contar en los datos del día.
 export function mostrarAlbergues(fuentes) {
-  const ancla = fuente => fuente.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-');
-  $('saltos').firstElementChild.replaceChildren(...fuentes.map(({ fuente, cuantos: n }) => {
-    const li = nodo('li'), a = enlace(fuente, '', `#${ancla(fuente)}`);
-    a.append(nodo('small', n));
-    a.ariaLabel = `${fuente}, ${cuantos(n)}`;
-    li.append(a);
-    return li;
-  }));
   $('albergues').replaceChildren(...fuentes.map(({ fuente, cuantos: n, perros, gatos, ciudades, particular, sitio, muestra }) => {
-    const li = nodo('li', '', 'albergue'), quien = nodo('div', '', 'quien'), datos = nodo('div'), fotos = nodo('ul', '', 'muestra'), acciones = nodo('p', '', 'acciones');
-    li.id = ancla(fuente);
+    const li = nodo('li', '', 'albergue'), quien = nodo('div', '', 'quien'), fotos = nodo('ul', '', 'muestra'), acciones = nodo('p', '', 'acciones');
     const callan = n - perros - gatos;
-    datos.append(nodo('p', callan === n ? `${cuantos(n)}, sin indicar la especie`
+    quien.append(nodo('h2', fuente), nodo('p', callan === n ? `${cuantos(n)}, sin indicar la especie`
       : juntar.format([varios(perros, 'perro', 'perros'), varios(gatos, 'gato', 'gatos'), callan && `${callan} sin especie indicada`].filter(Boolean)), 'cuenta'));
     if (ciudades.length) {
       const lugar = nodo('p', juntar.format(ciudades), 'ciudad');
       lugar.prepend(icono(LUGAR));
-      datos.append(lugar);
+      quien.append(lugar);
     }
-    quien.append(nodo('h2', fuente), datos);
+    if (particular) quien.append(nodo('p', 'Avisos de personas que buscan casa para un animal. Contactas a quien publicó.', 'nota'));
     fotos.append(...muestra.map(retrato));
     const ver = enlace('', 'boton primario', deFuente(fuente)), fuera = enlace('Su sitio', 'boton claro', sitio);
     ver.append(nodo('span', `Ver ${cuantos(n)}`), flecha());
     Object.assign(fuera, { target: '_blank', rel: 'noopener', ariaLabel: `Su sitio: ${fuente}` });
     acciones.append(ver, fuera);
+    quien.append(acciones);
     li.append(quien, fotos);
-    if (particular) li.append(nodo('p', 'Avisos de personas que buscan casa para un animal. Contactas a quien publicó.', 'nota'));
-    li.append(acciones);
     return li;
   }));
 }
@@ -189,22 +174,4 @@ export function mostrarFallo(reintentar) {
   aviso.hidden = false;
   aviso.append(nodo('h2', 'No pudimos cargar los animales'), nodo('p', 'Revisa tu conexión a internet.'),
     botonNuevo('Intentar de nuevo', 'boton primario', reintentar));
-}
-
-// Albergues: el índice marca al que se está leyendo, el último que ya pasó la parte de arriba de la pantalla.
-export function seguirIndice() {
-  const enlaces = [...$('saltos').querySelectorAll('a')], filas = [...$('albergues').children];
-  let pedido = 0, puesto;
-  const mirar = () => {
-    pedido = 0;
-    const i = Math.max(0, filas.findLastIndex(li => li.getBoundingClientRect().top < innerHeight * .4));
-    if (i === puesto) return;
-    enlaces[puesto]?.removeAttribute('aria-current');
-    enlaces[puesto = i].setAttribute('aria-current', 'true');
-    // En pantallas chicas el índice se desliza: se trae a la vista sin mover la página.
-    const tira = enlaces[i].closest('ul');
-    tira.scrollTo({ left: enlaces[i].offsetLeft - (tira.clientWidth - enlaces[i].offsetWidth) / 2, behavior: 'smooth' });
-  };
-  addEventListener('scroll', () => { pedido ||= requestAnimationFrame(mirar); }, { passive: true });
-  mirar();
 }

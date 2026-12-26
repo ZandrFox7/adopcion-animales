@@ -33,8 +33,8 @@
 <header id="cabecera">${marca}
   <nav id="menu" aria-label="Principal">${SECCIONES.map(([id, url, nombre, corto, dibujo]) =>
     `<a href="${url}"${id === pagina ? ' aria-current="page"' : ''}>${svg(dibujo)}<span class="largo">${nombre}</span><span class="corto" aria-hidden="true">${corto}</span></a>`).join('')}</nav>
-  <div class="a-mano">${pagina === 'animales' ? '' : `<form class="busqueda" action="animales.html" role="search"><label><span class="oculto">Buscar animales</span>${LUPA}<input type="search" name="q" placeholder="Gato, Lima…" autocomplete="off"></label></form>`}
-    <a class="icono" id="favoritos" href="animales.html?guardados=si"${cuantosGuardados ? ` data-hay="${cuantosGuardados}"` : ''} aria-label="Guardados: ${cuantosGuardados}">${CORAZON}</a></div>
+  <div class="a-mano">${pagina === 'animales' ? '' : `<form class="busqueda" action="animales.html" role="search"><label><span class="oculto">Buscar animales</span>${LUPA}<input type="search" name="q" placeholder="Nombre o ciudad" autocomplete="off"></label></form>`}
+    <a class="icono" id="favoritos" href="animales.html?guardados=si"${cuantosGuardados ? ` data-hay="${cuantosGuardados}"` : ''} aria-label="Guardados: ${cuantosGuardados}">${CORAZON}<span>Guardados</span></a></div>
 </header>`;
 
   const FICHA = `<dialog id="ficha" aria-labelledby="d-nombre">
@@ -85,7 +85,6 @@
     <div class="indice">
       <div><a class="letras" href="./"><img src="letras.svg" alt="Animales en adopción, ir al inicio" width="146" height="52"></a>
         <p>Perros y gatos que publican albergues y sitios de adopción del Perú, reunidos en un solo lugar.</p></div>
-      <nav aria-label="Pie de página"><h3>Secciones</h3><ul>${enlaces(SECCIONES.map(([, url, nombre]) => [url, nombre]))}</ul></nav>
       <div><h3>Buscar</h3><ul>${enlaces([['animales.html?especie=perro', 'Perros'], ['animales.html?especie=gato', 'Gatos'],
         ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más']])}</ul></div>
       <div><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>

@@ -13,7 +13,7 @@ function ajustar(nombre, telon) {
     return nombre.offsetWidth / 100;
   };
   const angosto = medir(ANGOSTA), amplio = medir(ANCHA), { clientWidth: largo, clientHeight: alto } = telon;
-  const letra = Math.min(alto * .5, largo * .34), pide = largo / letra;
+  const letra = Math.min(alto * .6, largo * .34), pide = largo / letra;
   const ancho = Math.min(ANCHA, Math.max(ANGOSTA, ANGOSTA + (pide - angosto) / (amplio - angosto) * (ANCHA - ANGOSTA)));
   nombre.style.fontSize = `${Math.min(letra, largo / medir(ancho))}px`;
 }
@@ -28,7 +28,8 @@ export function mostrarEscenario(animales) {
     actor.replaceChildren(silueta(animal, true));
     const conocer = botonNuevo('', 'boton primario', () => abrir(animal, conocer));
     conocer.append(nodo('span', `Conocer a ${animal.nombre}`), flecha());
-    dialogo.replaceChildren(nodo('h3', animal.nombre), nodo('p', `${mayus(rasgosDe(animal))}. ${animal.fuente}`),
+    // El nombre ya está en grande detrás: aquí solo lo oyen los lectores de pantalla.
+    dialogo.replaceChildren(nodo('h3', animal.nombre, 'oculto'), nodo('p', `${mayus(rasgosDe(animal))}. ${animal.fuente}`),
       nodo('p', extracto(animal.descripcion, 120), 'extracto'), conocer);
   };
 

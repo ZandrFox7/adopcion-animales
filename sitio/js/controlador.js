@@ -46,13 +46,12 @@ function seguirDireccion() {
 }
 
 const paginas = {
-  async inicio({ portada, hoy, guia }) {
+  async inicio({ portada, hoy }) {
     const { mostrarEscenario } = await import('./vista/escenario.js');
     const usados = [...portada, ...hoy], fuentes = modelo.porFuente();
     vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
     vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
     mostrarEscenario(hoy);
-    vista.mostrarGuia(guia);
     vista.mostrarEntradas(filtro => {
       const animal = modelo.representante(filtro, usados);
       usados.push(animal);
@@ -111,10 +110,7 @@ const paginas = {
     });
   },
 
-  albergues() {
-    vista.mostrarAlbergues(modelo.porFuente());
-    vista.seguirIndice();
-  },
+  albergues: () => vista.mostrarAlbergues(modelo.porFuente()),
   'como-adoptar': ({ guia }) => vista.mostrarPasos(guia),
   ayudar: ({ hoy }) => vista.mostrarDifundir(hoy.filter(a => a.recorte).slice(0, 3)),
 };

@@ -18,7 +18,7 @@
   /* El margen esquiva la muesca de los celulares acostados */
   --margen:max(clamp(14px,3.4vw,48px),env(safe-area-inset-left),env(safe-area-inset-right));
   --tope:1360px;
-  --aire:clamp(44px,5vw,76px); --franja:clamp(56px,7.4vw,124px);
+  --aire:clamp(36px,4vw,60px); --franja:clamp(36px,4.2vw,64px);
 }
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -27,7 +27,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:92px;scrollbar-gutter:stable;scrollbar-color:var(--control) var(--papel);-webkit-text-size-adjust:100%}
 body{display:flex;flex-direction:column;min-height:100dvh;margin:0;background:var(--papel);color:var(--tinta);font:1.0625rem/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 sitio-cabecera,sitio-pie,sitio-ficha,sitio-cargador{display:contents}
-main{flex:1;padding-bottom:var(--aire)}
+/* El hueco del final es para las mascotas del pie; si la última sección no tiene color, su propio aire ya les hace sitio */
+main{flex:1;padding-bottom:clamp(24px,3.4vw,48px)}main:has(>:is(.blanca,.naranja):last-child){padding-bottom:clamp(84px,8.6vw,124px)}
 ::selection{background:var(--naranja);color:var(--tinta)}
 h1,h2,h3,p,ul,ol,dl,dd,fieldset,legend{margin:0;padding:0;border:0}
 ul,ol{list-style:none}
@@ -82,6 +83,9 @@ svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:1.
 .marca img{height:3.375rem;width:auto;transform-origin:18% 80%;transition:rotate var(--t-mover) var(--calma)}
 .a-mano{justify-self:end;display:flex;align-items:center;justify-content:flex-end;gap:10px;width:100%}
 #favoritos{position:relative;text-decoration:none}
+/* Con lugar, el corazón lleva su nombre al lado */
+#favoritos span{display:none}
+@media(min-width:1400px),(min-width:1100px) and (max-width:1180px),(min-width:390px) and (max-width:860px) and (min-height:521px){#favoritos:has(span){display:flex;align-items:center;gap:8px;width:auto;padding-inline:14px 18px;border-radius:99px;font-weight:650}#favoritos span{display:block}}
 #favoritos[data-hay]::after{content:attr(data-hay);box-sizing:border-box;position:absolute;right:-5px;top:-5px;display:grid;place-items:center;min-width:1.375rem;height:1.375rem;padding-inline:5px;border:2px solid #fff;border-radius:99px;background:var(--naranja);color:var(--tinta);font-size:.75rem;font-weight:750;line-height:1;font-variant-numeric:tabular-nums}
 #menu{position:relative;display:flex;gap:4px;align-self:stretch}
 #menu a{position:relative;display:flex;align-items:center;padding:8px 1.125rem;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:color var(--t-color)}
@@ -92,9 +96,9 @@ svg{width:1.375rem;height:1.375rem;fill:none;stroke:currentColor;stroke-width:1.
 .busqueda{position:relative;display:block}
 .busqueda svg{position:absolute;left:18px;top:50%;translate:0 -50%;pointer-events:none}
 input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5px solid var(--control);border-radius:var(--radio-s);background:#fff;transition:border-color var(--t-color)}
-#cabecera .busqueda{width:min(15rem,100%);transition:width var(--t-mover) var(--calma)}
+#cabecera .busqueda{flex:0 1 auto;width:min(15rem,100%);transition:width var(--t-mover) var(--calma)}
 #cabecera .busqueda:focus-within{width:min(20rem,100%)}
-#cabecera input{height:2.875rem;padding-left:3rem;border-color:transparent;border-radius:99px;background:var(--papel)}
+#cabecera input{height:2.875rem;padding:0 .5rem 0 2.75rem;border-color:transparent;border-radius:99px;background:var(--papel)}
 ::placeholder{color:var(--tenue);opacity:1}
 ::-webkit-search-cancel-button{filter:grayscale(1)}
 
@@ -137,27 +141,26 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .franja.blanca{background:#fff}
 .franja.negra{background:var(--negro);color:#fff;--foco:var(--naranja)}
 .franja.naranja{background:var(--naranja)}
-.franja h2{font-size:min(clamp(2.25rem,1.3rem + 3.2vw,4.5rem),11vw);font-weight:850;line-height:.96;letter-spacing:-.045em}
-.titular{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(20px,2.8vw,44px)}
+.franja h2{font-size:min(clamp(1.875rem,1.4rem + 1.7vw,3rem),9.4vw);font-weight:850;line-height:1;letter-spacing:-.045em}
+.titular{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:clamp(16px,1.8vw,28px)}
 .titular h2{flex:1 1 8em}
 .mas{display:flex;align-items:center;gap:12px;font-weight:650;text-decoration:none;white-space:nowrap}
 .mas i{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;transition:background-color var(--t-color),color var(--t-color),translate var(--t-mover) var(--calma)}
 
 /* El escenario: un animal a la vez, con su nombre de lado a lado detrás (escenario.js ajusta el ancho de la letra) */
-.escenario{padding-bottom:0;overflow:clip}
-.escenario .titular{margin-bottom:clamp(8px,1vw,16px)}
+.escenario{padding-block:clamp(22px,2.6vw,38px) 0;overflow:clip}
+.escenario .titular{margin-bottom:clamp(4px,.6vw,10px)}
 .escenario h2{font-size:clamp(1.375rem,1.1rem + .9vw,1.875rem);font-weight:750;letter-spacing:-.03em}
-.tablado{--mx:0;--my:0;position:relative;height:clamp(30rem,min(46vw,100svh - 12.5rem),44rem)}
+.tablado{--mx:0;--my:0;position:relative;height:26.5rem}
 .telon{position:absolute;inset:0}
 .nombre{position:absolute;left:50%;top:0;translate:calc(-50% + var(--mx)*10px) 0;width:max-content;font-weight:900;font-size:16rem;line-height:.86;letter-spacing:-.045em;text-transform:uppercase;white-space:nowrap;transition:translate var(--t-cursor)}
-.actor{position:absolute;inset:7% 0 0;margin-inline:auto;width:46%;translate:calc(var(--mx)*-16px) 0;transition:translate var(--t-cursor)}
+.actor{position:absolute;inset:3% 0 0;margin-inline:auto;width:42%;translate:calc(var(--mx)*-16px) 0;transition:translate var(--t-cursor)}
 .actor img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 2px var(--naranja)) drop-shadow(0 0 5px var(--naranja)) drop-shadow(0 10px 22px #11111138)} /* el borde del color del fondo despega al animal oscuro de las letras */
-.dialogo{position:absolute;left:0;bottom:clamp(24px,3.4vw,52px);z-index:2;width:min(30%,23rem)}
-.dialogo h3{font-size:clamp(1.75rem,1.2rem + 1.3vw,2.5rem);font-weight:850;line-height:1;letter-spacing:-.04em}
-.dialogo p{margin-top:10px;line-height:1.45}
+.dialogo{position:absolute;left:0;bottom:clamp(20px,2.4vw,36px);z-index:2;width:min(31%,25rem)}
+.dialogo p{line-height:1.4}.dialogo .extracto{display:-webkit-box;overflow:hidden;margin-top:6px;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .dialogo p:first-of-type{font-weight:650}
-.dialogo .boton{margin-top:20px;min-width:min(16rem,100%)}
-.reparto{position:absolute;right:0;bottom:clamp(24px,3.4vw,52px);z-index:2;display:grid;justify-items:end;gap:18px}
+.dialogo .boton{margin-top:16px;min-width:min(16rem,100%)}
+.reparto{position:absolute;right:0;bottom:clamp(20px,2.4vw,36px);z-index:2;display:grid;justify-items:end;gap:14px}
 #hoy{display:flex;gap:8px}
 #hoy button{position:relative;display:block;width:clamp(3.5rem,5vw,4.75rem);aspect-ratio:1/1.2;overflow:hidden;border-radius:14px;background:var(--naranja-claro);transition:background-color var(--t-color),translate var(--t-mover) var(--calma)}
 #hoy img{position:absolute;inset:10% 6% 0;width:88%;height:90%;object-fit:contain;object-position:50% 100%;transition:scale var(--t-mover) var(--calma);transform-origin:50% 100%}
@@ -167,57 +170,49 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .pasar .icono{background:var(--negro);color:#fff}
 
 /* Entradas al buscador: tiras altas que comparten el ancho. La que se señala se abre y las demás ceden. */
-#entradas{display:flex;gap:clamp(6px,.7vw,10px);height:clamp(23rem,38vw,36rem)}
+#entradas{display:flex;gap:clamp(6px,.7vw,10px);height:clamp(16rem,22vw,20rem)}
 #entradas li{flex:1;transition:flex-grow var(--t-foto) var(--calma)}
 #entradas li:first-child{flex-grow:2.2}
 .entrada{position:relative;display:block;height:100%;overflow:hidden;border-radius:var(--radio-m);background:var(--linea);text-decoration:none}
 .entrada img{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;object-position:50% 25%;transition:scale var(--t-foto) var(--calma)}
-.entrada i{position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;transition:background-color var(--t-color),rotate var(--t-mover) var(--calma)}
-.entrada>span{position:absolute;left:0;bottom:0;z-index:1;display:grid;max-width:100%;padding:14px 22px 14px 18px;border-radius:0 var(--radio-m) 0 0;background:#fff;line-height:1.25;white-space:nowrap;transition:background-color var(--t-color),padding var(--t-mover) var(--calma)}
-.entrada b{font-size:clamp(1.0625rem,.8rem + .55vw,1.375rem);font-weight:800;letter-spacing:-.025em}
+.entrada i{position:absolute;right:12px;top:12px;z-index:1;display:grid;place-items:center;width:2.625rem;height:2.625rem;border-radius:50%;background:#fff;transition:background-color var(--t-color),rotate var(--t-mover) var(--calma)}
+.entrada>span{position:absolute;left:0;bottom:0;z-index:1;display:grid;max-width:100%;padding:10px 20px 10px 16px;border-radius:0 var(--radio-m) 0 0;background:#fff;line-height:1.25;white-space:nowrap;transition:background-color var(--t-color),padding var(--t-mover) var(--calma)}
+.entrada b{font-size:clamp(1.0625rem,.85rem + .4vw,1.25rem);font-weight:800;letter-spacing:-.025em}
 .entrada small{color:var(--tenue);font-size:.9375rem;font-variant-numeric:tabular-nums;transition:color var(--t-color)}
 
-/* Adoptar, paso a paso: el título con un animal a un lado y los tres pasos en grande al otro */
-.sendero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,88px);--negra-aire:var(--franja)}
-.sendero>div{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.sendero .boton{min-width:min(17rem,100%)}
-#guia{position:relative;flex:1;width:100%;min-height:clamp(15rem,24vw,23rem);margin-bottom:calc(-1*var(--franja));clip-path:inset(-40px 0 0)}
-#guia:empty{display:none}
-#guia::before{content:"";position:absolute;left:0;bottom:0;width:min(100%,27rem);aspect-ratio:2/1;border-radius:99rem 99rem 0 0;background:var(--naranja)}
-#guia .figura{position:absolute;inset:0 auto 0 0;width:min(100%,27rem);height:100%}
-.sendero ol{display:grid;align-content:space-between;counter-reset:paso}
-.sendero ol li{display:grid;grid-template-columns:clamp(4.5rem,9vw,9rem) minmax(0,1fr);align-items:center;column-gap:clamp(14px,2vw,32px);padding-block:clamp(20px,2.4vw,38px);border-top:1px solid var(--filo);color:var(--sobre-negro);line-height:1.45;counter-increment:paso;transition:padding var(--t-mover) var(--calma)}
-.sendero ol li:last-child{border-bottom:1px solid var(--filo)}
-.sendero ol li::before{content:counter(paso);grid-row:1/3;font-size:min(clamp(4.5rem,9.4vw,9.5rem),19vw);font-weight:900;font-stretch:78%;line-height:.76;letter-spacing:-.06em;color:var(--naranja)}
-.sendero ol b{align-self:end;color:#fff;font-size:min(clamp(1.375rem,1rem + 1.4vw,2.25rem),7.4vw);font-weight:800;line-height:1.1;letter-spacing:-.035em}
-.sendero ol span{align-self:start;margin-top:8px;font-size:1.125rem}
+/* Adoptar, paso a paso: todo en una línea, el título con su botón y los tres pasos al lado */
+.sendero{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);align-items:center;gap:clamp(24px,4vw,72px)}
+.sendero>div{display:grid;justify-items:start;gap:20px}
+.sendero .boton{min-width:min(14rem,100%)}
+.sendero ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px);counter-reset:paso}
+.sendero ol li{display:grid;grid-template-rows:auto auto 1fr;color:var(--sobre-negro);line-height:1.4;counter-increment:paso;transition:translate var(--t-mover) var(--calma)}
+.sendero ol li::before{content:counter(paso);margin-bottom:16px;font-size:min(clamp(4rem,6.4vw,6.25rem),19vw);font-weight:900;font-stretch:78%;line-height:.76;letter-spacing:-.06em;color:var(--naranja)}
+.sendero ol b{color:#fff;font-size:min(clamp(1.1875rem,1rem + .7vw,1.5rem),7.4vw);font-weight:800;line-height:1.15;letter-spacing:-.025em}
+.sendero ol span{margin-top:6px}
 
-/* Quiénes publican: cada nombre en grande, con sus animales asomados en la fila */
-#fuentes{border-top:2px solid var(--negro)}
-#fuentes a{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto 8.5rem 3rem;align-items:center;gap:clamp(12px,2vw,32px);min-height:clamp(5.25rem,8vw,7.75rem);padding:10px 0;border-bottom:1px solid var(--control);text-decoration:none;transition:padding var(--t-mover) var(--calma),color var(--t-color)}
+/* Quiénes publican: dos por línea, con su nombre, cuántos tienen y las caras de algunos */
+#fuentes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,.8vw,12px)}
+#fuentes a{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto 2.625rem;align-items:center;gap:2px clamp(12px,1.6vw,24px);min-height:clamp(5rem,6.6vw,6rem);padding:12px clamp(14px,1.5vw,22px);border-radius:var(--radio-m);background:#fff;text-decoration:none;transition:color var(--t-color)}
 /* El fondo sube desde la línea */
 #fuentes a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--negro);clip-path:inset(100% 0 0);transition:clip-path var(--t-mover) var(--calma)}
-#fuentes b{font-size:min(clamp(1.625rem,1rem + 3vw,3.75rem),8.6vw);font-weight:850;line-height:1;letter-spacing:-.045em}
-#fuentes small{font-size:1.0625rem;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-#fuentes i{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#fff;color:var(--tinta);transition:background-color var(--t-color),rotate var(--t-mover) var(--calma)}
+#fuentes b{align-self:end;font-size:min(clamp(1.25rem,1rem + .9vw,1.75rem),7.4vw);font-weight:850;line-height:1.05;letter-spacing:-.035em}
+#fuentes small{grid-area:2/1;align-self:start;color:var(--tenue);font-size:1rem;font-variant-numeric:tabular-nums;transition:color var(--t-color)}
+#fuentes .caras{grid-area:1/2/span 2}
+#fuentes i{grid-area:1/3/span 2;display:grid;place-items:center;width:2.625rem;height:2.625rem;border-radius:50%;background:var(--papel);color:var(--tinta);transition:background-color var(--t-color),rotate var(--t-mover) var(--calma)}
 .caras{display:flex}
-.caras img{width:clamp(3.25rem,5vw,4.75rem);aspect-ratio:1;margin-left:-14px;border:3px solid var(--papel);border-radius:50%;object-fit:cover;object-position:50% 25%;transition:margin var(--t-mover) var(--calma),border-color var(--t-color)}
+.caras img{width:clamp(2.75rem,3.8vw,3.5rem);aspect-ratio:1;margin-left:-12px;border:3px solid #fff;border-radius:50%;object-fit:cover;object-position:50% 25%;transition:margin var(--t-mover) var(--calma),border-color var(--t-color)}
 .caras span{color:var(--tenue);line-height:1.35;transition:color var(--t-color)}
 
-/* Encabezado de las otras páginas: la misma composición de la portada, con el nombre de la página */
+/* Encabezado de las otras páginas: una franja baja, con el nombre y para qué sirve a un lado y un animal al otro */
 .encabezado{overflow:clip;background:var(--naranja)}
 .encabezado.negro{background:var(--negro);color:#fff;--foco:var(--naranja)}
-.encabezado>.ancho{--mx:0;--my:0;position:relative;height:clamp(23rem,39vw,36rem);container-type:inline-size}
-/* Cada palabra tiene su ancho de letra, para que todas lleguen de lado a lado con el mismo alto */
-.encabezado h1{position:absolute;left:-.02em;top:clamp(20px,2.4vw,36px);font-weight:900;font-size:19.7cqw;font-stretch:78%;line-height:.86;letter-spacing:-.045em;white-space:nowrap;translate:calc(var(--mx)*8px) 0;transition:translate var(--t-cursor)}
-[data-pagina=como-adoptar] h1{font-size:18.3cqw;font-stretch:62%}[data-pagina=ayudar] h1{font-size:19.95cqw;font-stretch:118%}
-/* Lleva tilde y más letras: baja un poco y el animal las deja leer */
-[data-pagina=como-adoptar] h1{top:clamp(30px,3.8vw,58px)}[data-pagina=como-adoptar] #compania{--alto:69%}
-.bajada{position:absolute;left:0;bottom:clamp(26px,3.4vw,52px);z-index:2;width:min(48%,34rem)}
-.bajada p{font-size:clamp(1.125rem,.95rem + .7vw,1.5rem);font-weight:550;line-height:1.35;text-wrap:pretty}
-.bajada .boton{margin-top:20px}
-#compania{position:absolute;right:clamp(0px,5cqw,90px);bottom:0;display:block;width:38cqw;height:var(--alto,82%)}
-#compania::before{content:"";position:absolute;left:50%;bottom:0;width:min(100%,34rem);aspect-ratio:2/1;translate:calc(-50% - var(--mx)*12px) 0;border-radius:99rem 99rem 0 0;background:var(--naranja);transition:translate var(--t-cursor)}
+.encabezado>.ancho{--mx:0;--my:0;position:relative;display:grid;align-content:center;gap:clamp(12px,1.3vw,20px);min-height:clamp(14.5rem,22vw,19rem);padding-block:clamp(20px,2.2vw,32px);container-type:inline-size}
+/* Cada palabra tiene su ancho de letra, para que todas midan lo mismo: --mide es lo que ocupa a 100cqw */
+.encabezado h1{margin-left:-.02em;font-weight:900;font-size:calc(var(--mide,19.7cqw)*.55);font-stretch:78%;line-height:.86;letter-spacing:-.045em;white-space:nowrap;translate:calc(var(--mx)*8px) 0;transition:translate var(--t-cursor)}
+[data-pagina=como-adoptar] h1{--mide:17.9cqw;padding-top:.1em;word-spacing:.06em;font-stretch:62%}[data-pagina=ayudar] h1{--mide:19.95cqw;font-stretch:118%}
+.bajada p{max-width:min(32em,55cqw);font-size:clamp(1.0625rem,.95rem + .45vw,1.3125rem);font-weight:550;line-height:1.4;text-wrap:balance}
+#compania{position:absolute;right:clamp(0px,3cqw,48px);bottom:0;display:block;width:34cqw;height:94%}
+#compania::before{content:"";position:absolute;left:50%;bottom:0;width:min(100%,29rem);aspect-ratio:2/1;translate:calc(-50% - var(--mx)*12px) 0;border-radius:99rem 99rem 0 0;background:var(--naranja);transition:translate var(--t-cursor)}
 .encabezado.naranja #compania::before{background:var(--naranja-claro)}
 #compania .figura{translate:calc(var(--mx)*-14px) calc(max(0,var(--my))*6px);transition:translate var(--t-cursor)}
 #compania img{filter:drop-shadow(0 0 2px var(--negro)) drop-shadow(0 0 5px var(--negro))}.naranja #compania img{filter:drop-shadow(0 0 2px var(--naranja)) drop-shadow(0 0 5px var(--naranja))}
@@ -228,13 +223,13 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 
 /* Animales: arriba el título con el buscador; debajo, una barra con todos los filtros que acompaña al bajar */
 .cabezal{background:var(--negro);color:#fff;--foco:var(--naranja)}
-.cabezal>.ancho{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px clamp(24px,5vw,88px);padding-block:clamp(22px,2.8vw,44px)}
-.cabezal h1{font-size:min(clamp(2.25rem,1.1rem + 3.4vw,4.25rem),11vw);font-weight:900;font-stretch:78%;line-height:.9;letter-spacing:-.04em}
-.cabezal input{height:4rem;border-color:#fff;color:var(--tinta);font-size:1.125rem}.cabezal .busqueda svg{color:var(--tinta)}
+.cabezal>.ancho{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px clamp(24px,5vw,88px);padding-block:clamp(16px,1.8vw,28px)}
+.cabezal h1{font-size:min(clamp(1.75rem,1.1rem + 2.4vw,3.25rem),7.7vw);font-weight:900;font-stretch:78%;line-height:.9;letter-spacing:-.04em}
+.cabezal input{height:3.5rem;border-color:#fff;color:var(--tinta);font-size:1.125rem}.cabezal .busqueda svg{color:var(--tinta)}
 [data-pagina=animales] #cabecera{position:static}
 .barra{position:sticky;top:0;z-index:4;background:var(--papel)}
 .barra::after{content:"";position:absolute;inset:100% 0 auto;height:14px;background:linear-gradient(var(--papel),transparent);pointer-events:none}
-.barra>.ancho{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:14px 10px}
+.barra>.ancho{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:12px 8px}
 #especies .segmento{padding:4px;border-radius:99px;background:#fff}#especies .segmento::before{top:4px;bottom:4px;border-radius:99px}
 #especies label>span{min-height:2.5rem;gap:8px;border-radius:99px}#especies svg{width:1.25rem;height:1.25rem}
 /* Los animales sin especie se ofrecen al final de la lista; aquí solo se ven si se eligieron */
@@ -276,7 +271,7 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 #elegidos{display:none;flex-wrap:wrap;gap:8px}
 .elegido{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px;border-radius:99px;background:var(--negro);color:#fff;font-weight:600;line-height:1.2;transition:background-color var(--t-color),color var(--t-color)}
 .elegido::after{content:"";width:11px;height:11px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%);transition:rotate var(--t-mover) var(--calma)}
-#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(17.5rem,100%),1fr));gap:clamp(24px,2.6vw,44px) clamp(12px,1.4vw,22px)}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr));gap:clamp(22px,2.2vw,34px) clamp(12px,1.2vw,18px)}
 #lista>li{display:grid}
 /* La tarjeta: la foto manda y debajo se lee igual en todas: quién es, cómo es y dónde está */
 .animal{position:relative;transition:translate var(--t-mover) var(--calma)}
@@ -284,8 +279,8 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .tarjeta .marco{position:relative;display:block;aspect-ratio:1/1.16;overflow:hidden;border-radius:var(--radio-m);background:var(--linea);transition:box-shadow var(--t-mover) var(--calma)}
 .tarjeta img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:scale var(--t-foto) var(--calma)}
 .asoma{display:none}
-.pie{display:grid;align-content:start;gap:4px;padding:16px 2px 0;line-height:1.35}
-.pie b{font-size:1.625rem;font-weight:850;line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere}
+.pie{display:grid;align-content:start;gap:3px;padding:12px 2px 0;line-height:1.35}
+.pie b{font-size:1.4375rem;font-weight:850;line-height:1.1;letter-spacing:-.035em;overflow-wrap:anywhere}
 .origen{display:flex;flex-wrap:wrap;gap:0 12px;color:var(--tenue);font-size:.9375rem}
 .ciudad{display:inline-flex;align-items:center;gap:4px}.ciudad svg{display:block;width:1rem;height:1rem}
 /* El corazón: contorno sobre blanco; al guardar se llena */
@@ -309,73 +304,65 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 #sin-datos:not(:empty){display:grid;gap:4px;margin-top:clamp(24px,3vw,40px);padding:18px 22px;border-radius:var(--radio-m);background:#fff;color:var(--tenue)}
 #sin-datos button{color:var(--tinta)}
 
-/* Albergues: el índice acompaña al bajar y marca en cuál se está */
-.directorio{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:start}
-#saltos{position:sticky;top:7rem}
-#saltos a{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:3.25rem;padding:6px 0;border-bottom:1px solid var(--linea);color:var(--tenue);font-weight:650;line-height:1.2;text-decoration:none;transition:color var(--t-color),padding var(--t-mover) var(--calma)}
-#saltos a::before{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;border-radius:50%;background:var(--naranja);translate:0 -50%;scale:0;transition:scale var(--t-mover) var(--calma)}
-#saltos small{font-size:.9375rem;font-weight:550;font-variant-numeric:tabular-nums}
-#saltos [aria-current]{padding-left:22px;color:var(--tinta)}#saltos [aria-current]::before{scale:1}
-#albergues{display:grid;gap:clamp(48px,6vw,96px)}
-.albergue{display:grid;gap:18px;scroll-margin-top:20px}
-.quien{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px}
-.albergue h2{font-size:min(clamp(2.25rem,1.2rem + 3.4vw,4.5rem),11vw);font-weight:850;line-height:.92;letter-spacing:-.05em}
-.quien div{display:grid;gap:2px;line-height:1.4}
+/* Albergues: uno por fila. A un lado quién es y sus botones; al otro, cuatro de sus animales */
+#albergues{display:grid;gap:clamp(10px,1vw,14px)}
+.albergue{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:stretch;gap:14px clamp(18px,2.6vw,44px);padding:clamp(14px,1.4vw,20px);border-radius:var(--radio);background:#fff}
+.quien{display:grid;align-content:center;gap:4px;padding:4px clamp(0px,.6vw,10px);line-height:1.4}
+.albergue h2{margin-bottom:6px;font-size:min(clamp(1.625rem,1.2rem + 1.3vw,2.5rem),8.4vw);font-weight:850;line-height:1;letter-spacing:-.04em}
 .quien .cuenta{font-weight:650}
 .quien .ciudad{display:flex;align-items:center;gap:6px;color:var(--tenue)}.quien .ciudad svg{width:1.125rem;height:1.125rem;color:var(--acento)}
-.albergue .nota{max-width:60ch;color:var(--tenue)}
+.albergue .nota{max-width:46ch;color:var(--tenue);font-size:1rem}
 /* Las cuatro fotos comparten el ancho: la que se señala se abre y las demás ceden */
-.muestra{display:flex;gap:clamp(6px,.7vw,10px)}
+.muestra{display:flex;gap:clamp(6px,.6vw,8px)}
 .muestra li{flex:1;transition:flex-grow var(--t-foto) var(--calma)}
-.muestra li:first-child{flex-grow:1.8}
+.muestra li:first-child{flex-grow:1.5}
 .muestra button{position:relative;height:100%}
-.acciones{display:flex;flex-wrap:wrap;gap:10px}
-.acciones .primario{min-width:min(16rem,100%)}
-.tambien{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
-.tambien p{max-width:46ch;margin-top:12px;font-size:1.125rem}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acciones .boton{min-height:3rem}.acciones .boton i{width:2.25rem;height:2.25rem}
+.tambien{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.tambien p{max-width:62ch;margin-top:8px}
 
-/* Cómo adoptar: los pasos son láminas que se apilan al bajar */
-.pasos{display:grid;gap:clamp(12px,1.4vw,20px);counter-reset:paso}
-.pasos li{position:sticky;top:calc(6.25rem + var(--orden)*1.125rem);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:clamp(18px,3vw,56px);min-height:clamp(22rem,34vw,31rem);padding:clamp(12px,1.2vw,18px);border-radius:var(--radio);background:#fff;box-shadow:0 -14px 40px -28px #11111180;counter-increment:paso}
-.pasos li:nth-child(2){--orden:1;background:var(--naranja)}.pasos li:nth-child(3){--orden:2;background:var(--negro);color:#fff}.pasos li{--orden:0}
-.pasos li:nth-child(2){--orden:1}.pasos li:nth-child(3){--orden:2}
-.pasos li>div:last-child{display:grid;align-content:end;padding:clamp(6px,2vw,32px) clamp(6px,1vw,18px) clamp(10px,2vw,32px)}
-.pasos li>div:last-child::before{content:counter(paso);align-self:start;margin-bottom:auto;font-size:clamp(5rem,12vw,12rem);font-weight:900;font-stretch:78%;line-height:.76;letter-spacing:-.06em;color:var(--naranja)}
+/* Cómo adoptar: los tres pasos, uno al lado del otro */
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,16px);counter-reset:paso}
+.pasos li{display:grid;grid-template-rows:auto 1fr;padding:clamp(10px,.8vw,12px);border-radius:var(--radio);background:#fff;counter-increment:paso}
+.pasos li:nth-child(2){background:var(--naranja)}.pasos li:nth-child(3){background:var(--negro);color:#fff}
+.pasos li>div:last-child{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;column-gap:clamp(12px,1.2vw,18px);padding:clamp(16px,1.6vw,24px) clamp(6px,.8vw,12px) clamp(12px,1.2vw,18px)}
+.pasos li>div:last-child::before{content:counter(paso);grid-row:1/3;font-size:min(clamp(3.75rem,5.6vw,5.5rem),20vw);font-weight:900;font-stretch:78%;line-height:.76;letter-spacing:-.06em;color:var(--naranja)}
 .pasos li:nth-child(2)>div:last-child::before{color:var(--negro)}
-.pasos h3{margin-top:28px;font-size:min(clamp(1.75rem,1.2rem + 2vw,3rem),7.6vw);font-weight:850;line-height:1;letter-spacing:-.045em;text-wrap:balance}
-.pasos li>div>p{max-width:40ch;margin-top:14px;font-size:1.125rem;line-height:1.5}
+.pasos h3{font-size:min(clamp(1.25rem,1rem + .8vw,1.625rem),7.6vw);font-weight:850;line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
+.pasos li>div>p{margin-top:8px;line-height:1.45}
 /* Lo que se verá en cada paso, dibujado con un animal del día */
-.muestrario{display:grid;place-content:center;justify-items:center;padding:20px;overflow:hidden;border-radius:18px;background:var(--naranja);line-height:1.3}
+.muestrario{display:grid;place-content:center;justify-items:center;height:clamp(12rem,15vw,13.25rem);padding:12px;overflow:hidden;border-radius:18px;background:var(--naranja);line-height:1.3}
 li:nth-child(2)>.muestrario{background:var(--negro)}li:nth-child(3)>.muestrario{background:var(--carbon)}
-.mini{width:clamp(11rem,18vw,16.5rem);padding:10px 10px 16px;border-radius:20px;background:#fff;box-shadow:0 30px 44px -24px #111111a6;rotate:-5deg;transition:rotate var(--t-foto) var(--calma),scale var(--t-foto) var(--calma)}
-.mini img{width:100%;aspect-ratio:1/.86;object-fit:cover;object-position:50% 12%;border-radius:12px}
-.mini p{display:grid;padding:10px 8px 0;color:var(--tenue);font-size:1rem}.mini b{color:var(--tinta);font-size:1.5rem;font-weight:850;letter-spacing:-.03em}
-.ventana{display:grid;gap:clamp(36px,5vw,72px);width:min(25rem,100%);padding:16px;border-radius:20px;background:#fff;color:var(--tinta);transition:translate var(--t-foto) var(--calma)}
+.mini{width:10.25rem;padding:8px 8px 12px;border-radius:18px;background:#fff;box-shadow:0 30px 44px -24px #111111a6;rotate:-5deg;transition:rotate var(--t-foto) var(--calma),scale var(--t-foto) var(--calma)}
+.mini img{width:100%;aspect-ratio:1/.6;object-fit:cover;object-position:50% 12%;border-radius:12px}
+.mini p{display:grid;padding:8px 6px 0;color:var(--tenue);font-size:.9375rem;white-space:nowrap}.mini b{color:var(--tinta);font-size:1.25rem;font-weight:850;letter-spacing:-.03em}
+.ventana{display:grid;gap:clamp(12px,1.4vw,20px);width:min(20rem,100%);padding:12px;border-radius:20px;background:#fff;color:var(--tinta);transition:translate var(--t-foto) var(--calma)}
 .ventana small{padding:9px 16px;border-radius:99px;background:var(--papel);color:var(--tenue);font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ventana .boton{text-align:left}
-.globo{justify-self:end;max-width:21rem;padding:18px 24px;border-radius:26px 26px 6px;background:#fff;color:var(--tinta);font-size:clamp(1.0625rem,.9rem + .5vw,1.375rem);font-weight:650;transition:translate var(--t-foto) var(--calma)}
-.escribe{display:flex;gap:6px;justify-self:start;margin-top:14px;padding:19px 22px;border-radius:26px 26px 26px 6px;background:var(--naranja)}
+.globo{justify-self:end;max-width:18rem;padding:14px 20px;border-radius:22px 22px 6px;background:#fff;color:var(--tinta);font-size:clamp(1rem,.9rem + .25vw,1.125rem);font-weight:650;transition:translate var(--t-foto) var(--calma)}
+.escribe{display:flex;gap:6px;justify-self:start;margin-top:10px;padding:16px 18px;border-radius:22px 22px 22px 6px;background:var(--naranja)}
 .escribe::before{content:"";width:10px;height:10px;margin-right:34px;border-radius:50%;background:var(--negro);box-shadow:17px 0 var(--negro),34px 0 var(--negro)}
-.sin-datos .muestrario{display:none}.sin-datos .pasos li{grid-template-columns:minmax(0,1fr);min-height:0}
+.sin-datos .muestrario{display:none}.sin-datos .pasos li{grid-template-rows:1fr}
 
-/* Dos columnas: el título se queda a la vista mientras se lee la lista */
-.dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,88px);align-items:start}
-.dos>div:first-child{position:sticky;top:7rem;display:grid;justify-items:start;gap:18px}
-.dos>div:first-child p{max-width:38ch;color:var(--tenue);font-size:1.125rem}
-.dos .boton{margin-top:6px;min-width:min(19rem,100%)}
+/* Las preguntas para copiar y las dudas, lado a lado */
+.pareja{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,88px);align-items:start}
+.pareja h2{margin-bottom:clamp(14px,1.4vw,20px)}
+.pareja .boton{margin-top:20px;min-width:min(19rem,100%)}
 .preguntar{border-top:2px solid var(--negro)}
-.preguntar li{overflow-wrap:break-word;position:relative;padding:clamp(18px,1.9vw,28px) 0;border-bottom:1px solid var(--linea);font-size:clamp(1.1875rem,1rem + .95vw,1.75rem);font-weight:700;line-height:1.2;letter-spacing:-.025em;transition:padding var(--t-mover) var(--calma)}
-.preguntar li::before{content:"";position:absolute;left:0;top:50%;width:14px;height:14px;border-radius:50%;background:var(--naranja);translate:0 -50%;scale:0;transition:scale var(--t-mover) var(--calma)}
+.preguntar li{overflow-wrap:break-word;position:relative;padding:clamp(13px,1.1vw,16px) 0;border-bottom:1px solid var(--linea);font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);font-weight:650;line-height:1.3;letter-spacing:-.015em;transition:padding var(--t-mover) var(--calma)}
+.preguntar li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:12px;border-radius:50%;background:var(--naranja);translate:0 -50%;scale:0;transition:scale var(--t-mover) var(--calma)}
 /* Una respuesta abierta a la vez, todas del mismo alto: lo de abajo no se mueve (paginas.js mide) */
 .dudas details p{min-height:var(--respuesta,0)}
-.lista-dudas{position:relative;min-height:var(--lista,0);box-shadow:0 -2px var(--negro)}
-.medida{position:absolute;inset:0 0 auto;height:0;overflow:hidden;visibility:hidden}.medida p{max-width:58ch;padding-bottom:24px;font-size:1.125rem}
+.lista-dudas{position:relative;min-height:var(--lista,0)}
+.lista-dudas::before{content:"";position:absolute;inset:-2px 0 auto;height:2px;background:var(--negro)}
+.medida{position:absolute;inset:0 0 auto;height:0;overflow:hidden;visibility:hidden}.medida p{max-width:58ch;padding-bottom:18px}
 details{border-bottom:1px solid var(--control)}
-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(16px,1.5vw,22px) 0;font-size:clamp(1.125rem,1rem + .5vw,1.4375rem);font-weight:700;line-height:1.25;letter-spacing:-.02em;cursor:pointer;list-style:none;overflow-wrap:anywhere}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(10px,.8vw,12px) 0;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);font-weight:650;line-height:1.3;letter-spacing:-.015em;cursor:pointer;list-style:none;overflow-wrap:anywhere}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";flex:none;width:min(2.625rem,12vw);height:min(2.625rem,12vw);border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/20px no-repeat;transition:rotate var(--t-mover) var(--calma),background-color var(--t-color)}
+summary::after{content:"";flex:none;width:min(2.25rem,12vw);height:min(2.25rem,12vw);border-radius:50%;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/20px no-repeat;transition:rotate var(--t-mover) var(--calma),background-color var(--t-color)}
 [open]>summary::after{rotate:135deg;background-color:var(--naranja)}
-details p{max-width:58ch;padding-bottom:24px;color:var(--tenue);font-size:1.125rem}
+details p{max-width:58ch;padding-bottom:18px;color:var(--tenue)}
 :root{interpolate-size:allow-keywords}
 details::details-content{height:0;overflow:clip;transition:height .6s var(--calma),content-visibility .6s allow-discrete}
 details[open]::details-content{height:auto}
@@ -384,15 +371,15 @@ details[open]::details-content{height:auto}
 .difundir{padding-bottom:0;overflow:clip}
 .difundir>.ancho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center;gap:20px clamp(20px,4vw,64px)}
 .difundir>.ancho>div{padding-bottom:var(--franja)}
-.difundir p{max-width:34ch;margin:18px 0 26px;font-size:1.1875rem}
-#difundir{align-self:end;display:grid;grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));height:clamp(19rem,36vw,34rem)}
+.difundir p{max-width:40ch;margin:12px 0 20px}
+#difundir{align-self:end;display:grid;grid-template:minmax(0,1fr)/repeat(3,minmax(0,1fr));height:clamp(15rem,23vw,20.5rem)}
 #difundir .figura{text-decoration:none}
-#difundir b{display:flex;align-items:center;gap:8px;bottom:28px;padding:11px 20px 11px 14px;font-size:1.0625rem}
+#difundir b{display:flex;align-items:center;gap:8px;bottom:18px;padding:9px 18px 9px 12px;font-size:1rem}
 #difundir svg{display:block;width:1.25rem;height:1.25rem}
 .ayudas{border-top:2px solid var(--negro)}
-.ayudas>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);align-items:center;gap:16px clamp(20px,4vw,64px);padding-block:clamp(26px,3.4vw,52px);border-bottom:1px solid var(--control)}
-.ayudas h2{font-size:min(clamp(2.25rem,1.2rem + 4vw,5.25rem),12vw);transition:translate var(--t-mover) var(--calma),color var(--t-color)}
-.ayudas p{max-width:30ch;font-size:1.125rem;line-height:1.45}
+.ayudas>li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,7fr);align-items:center;gap:16px clamp(20px,4vw,64px);padding-block:clamp(18px,1.7vw,26px);border-bottom:1px solid var(--control)}
+.ayudas h2{font-size:min(clamp(1.75rem,1.3rem + 1.4vw,2.625rem),9.4vw);transition:translate var(--t-mover) var(--calma),color var(--t-color)}
+.ayudas p{max-width:42ch;line-height:1.4;text-wrap:balance}
 .ayudas ul{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .ayudas a{display:flex;align-items:center;gap:10px;min-height:3rem;padding:6px 14px 6px 20px;border-radius:99px;background:#fff;font-weight:650;line-height:1.2;text-decoration:none;transition:background-color var(--t-color),color var(--t-color)}
 .ayudas a svg{width:1.25rem;height:1.25rem;transition:translate var(--t-mover) var(--calma)}
@@ -400,27 +387,28 @@ details[open]::details-content{height:auto}
 .perdida .busqueda{width:min(34rem,100%)}.perdida p{max-width:52ch}.perdida{display:grid;justify-items:start;gap:18px;padding-block:clamp(60px,12vw,160px)}.perdida p{color:var(--tenue)}
 
 /* Pie, igual en todas las páginas */
-footer{--foco:var(--naranja);position:relative;margin-top:clamp(56px,6vw,96px);background:var(--negro);color:#fff}
-footer .ancho{position:relative;padding-block:clamp(36px,4.6vw,72px) 26px}
+footer{--foco:var(--naranja);position:relative;background:var(--negro);color:#fff}
+footer .ancho{position:relative;padding-block:clamp(26px,2.8vw,40px) 20px}
 /* Las mascotas del logo, apoyadas en el borde */
-.asomados{position:absolute;right:clamp(0px,3vw,48px);bottom:100%;width:clamp(124px,13vw,184px);overflow:hidden}
+.asomados{position:absolute;right:clamp(0px,3vw,48px);bottom:100%;width:clamp(96px,9vw,132px);overflow:hidden}
 .asomados svg{display:block;width:100%;height:auto;fill:initial;stroke:none;stroke-width:initial;margin-bottom:-2.4%}
 .asomados g{animation:none}
-.cierre{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px 48px}
-.cierre h2{max-width:11em;font-size:min(clamp(2.125rem,1.2rem + 3vw,4rem),10vw);font-weight:850;line-height:.98;letter-spacing:-.04em;text-transform:uppercase}.cierre em{color:var(--naranja)}
+.cierre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px}
+.cierre h2{font-size:min(clamp(1.625rem,1.1rem + 1.8vw,2.75rem),8.4vw);font-weight:850;line-height:1;letter-spacing:-.04em;text-transform:uppercase}.cierre em{color:var(--naranja)}
 .cierre .boton{min-width:min(14.375rem,100%)}
-.indice{display:grid;grid-template-columns:1.9fr 1fr 1fr 1.3fr;gap:32px clamp(24px,4vw,72px);margin-top:clamp(32px,4vw,60px);padding-top:clamp(28px,3vw,44px);border-top:1px solid var(--filo)}
-.indice p{max-width:36ch;margin-top:18px;text-wrap:balance}.indice p,.creditos{color:var(--sobre-negro)}
+.indice{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,3fr) minmax(0,5fr);gap:24px clamp(24px,4vw,72px);margin-top:clamp(20px,2vw,30px);padding-top:clamp(20px,2vw,30px);border-top:1px solid var(--filo)}
+.indice p{max-width:36ch;margin-top:12px;line-height:1.45;text-wrap:balance}.indice p,.creditos{color:var(--sobre-negro)}
 .letras{display:inline-block;border-radius:4px}
-.indice h3{margin-bottom:8px;font-size:1.0625rem}
+.indice h3{margin-bottom:4px;font-size:1.0625rem}
+.indice ul{columns:2;column-gap:clamp(16px,2vw,32px)}.indice li{break-inside:avoid}
 .indice li a{display:inline-block;padding-block:6px;background:linear-gradient(var(--naranja),var(--naranja)) 0 calc(100% - 4px)/0 2px no-repeat;color:var(--sobre-negro);text-decoration:none;transition:background-size var(--t-mover) var(--calma),color var(--t-color)}
-.indice small{margin-left:8px;color:#a09c97;font-size:.875rem;font-variant-numeric:tabular-nums}
+.indice small{margin-left:6px;color:#a09c97;font-size:.875rem;font-variant-numeric:tabular-nums}
 .creditos p{text-wrap:balance}
-.creditos{display:flex;flex-wrap:wrap;gap:4px 36px;margin-top:clamp(28px,3vw,44px);padding-top:22px;border-top:1px solid var(--filo);font-size:.9375rem}
+.creditos{display:flex;flex-wrap:wrap;gap:4px 36px;margin-top:clamp(18px,1.8vw,26px);padding-top:16px;border-top:1px solid var(--filo);font-size:.9375rem}
 /* Quién hizo la web: la última línea del pie, en grande */
-.autor{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding:clamp(14px,1.5vw,20px) clamp(16px,1.9vw,28px);border-radius:var(--radio-m);background:#fff;color:var(--tinta);text-decoration:none;transition:background-color var(--t-color)}
+.autor{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding:10px 12px 10px clamp(16px,1.6vw,24px);border-radius:var(--radio-m);background:#fff;color:var(--tinta);text-decoration:none;transition:background-color var(--t-color)}
 .autor span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .55em;font-size:clamp(1.0625rem,.9rem + .5vw,1.375rem);font-weight:600;line-height:1.1}
-.autor b{font-size:clamp(1.875rem,1.4rem + 1.7vw,3rem);font-weight:900;letter-spacing:-.045em}
+.autor b{font-size:clamp(1.75rem,1.4rem + 1.2vw,2.375rem);font-weight:900;letter-spacing:-.045em}
 .autor i{flex:none;display:grid;place-items:center;width:3rem;height:3rem;border-radius:12px;background:var(--naranja);transition:background-color var(--t-color),color var(--t-color),rotate var(--t-mover) var(--calma)}.autor svg{width:1.625rem;height:1.625rem}
 
 /* Volver arriba: el anillo marca cuánto va de la página */
@@ -488,7 +476,7 @@ dt{color:var(--tenue);font-size:.9375rem;line-height:1.3}dd{overflow-wrap:anywhe
 
 .marco{display:block}
 .muestra button,#parecidos button{display:block;width:100%}
-.muestra .marco{position:relative;height:100%;min-height:clamp(11rem,21vw,21rem);overflow:hidden;border-radius:18px;background:var(--linea)}
+.muestra .marco{position:relative;height:100%;min-height:clamp(10rem,14.5vw,13rem);overflow:hidden;border-radius:16px;background:var(--linea)}
 .muestra img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;transition:scale var(--t-foto) var(--calma)}
 .muestra b{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);overflow:hidden;padding:4px 11px;border-radius:99px;background:#fff;font-weight:650;font-size:.875rem;line-height:1.35;white-space:nowrap;text-overflow:ellipsis;transition:background-color var(--t-color),color var(--t-color)}
 
@@ -527,7 +515,7 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
 /* Sin conexión: queda lo que no depende de los datos */
 /* Sin nadie guardado no hay qué filtrar */
 .sin-guardados .barra{display:none}
-.sin-datos :is(#siluetas,.sol,#compania,.con-datos,#albergues,#fuentes,.barra,.resumen){display:none}.sin-datos .directorio{grid-template-columns:minmax(0,1fr)}
+.sin-datos :is(#siluetas,.sol,#compania,.con-datos,#albergues,#fuentes,.barra,.resumen){display:none}
 
 /* Al pasar el cursor. En pantallas táctiles no existe, así que nada depende de esto. */
 @media(hover:hover){
@@ -549,15 +537,14 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
   /* La tira señalada se abre; si no hay ninguna, la primera */
   #entradas:has(li:hover) li{flex-grow:1}#entradas li:hover{flex-grow:2.2!important}
   .entrada:hover img{scale:1.05}.entrada:hover>span{background:var(--naranja);padding-right:34px}.entrada:hover small{color:var(--tinta)}.entrada:hover i{background:var(--naranja);rotate:-45deg}
-  .sendero ol li:hover{padding-left:18px}
-  #fuentes a:hover{padding-inline:clamp(12px,2vw,32px);color:#fff}#fuentes a:hover::before{clip-path:inset(0)}
-  #fuentes a:hover i{background:var(--naranja);rotate:-45deg}#fuentes a:hover .caras img{margin-left:4px;border-color:var(--naranja)}#fuentes a:hover .caras span{color:var(--sobre-negro)}
-  #saltos a:not([aria-current]):hover{padding-left:10px;color:var(--tinta)}
-  .muestra:has(li:hover) li{flex-grow:1}.muestra li:hover{flex-grow:1.8!important}
+  .sendero ol li:hover{translate:0 -6px}
+  #fuentes a:hover{color:#fff}#fuentes a:hover small{color:var(--sobre-negro)}#fuentes a:hover::before{clip-path:inset(0)}
+  #fuentes a:hover i{background:var(--naranja);rotate:-45deg}#fuentes a:hover .caras img{margin-left:-4px;border-color:var(--naranja)}#fuentes a:hover .caras span{color:var(--sobre-negro)}
+  .muestra:has(li:hover) li{flex-grow:1}.muestra li:hover{flex-grow:1.5!important}
   .muestra button:hover img,#parecidos button:hover img{scale:1.05}
   .muestra button:hover b{background:var(--negro);color:#fff}#parecidos button:hover b{color:var(--acento)}
-  .pasos li:hover .mini{rotate:0deg;scale:1.04}.pasos li:hover .ventana{translate:0 -10px}.pasos li:hover .globo:first-child{translate:-10px 0}
-  .preguntar li:hover{padding-left:32px}.preguntar li:hover::before{scale:1}
+  .pasos li:hover .mini{rotate:0deg;scale:1.04}.pasos li:hover .ventana{translate:0 -6px}.pasos li:hover .globo:first-child{translate:-10px 0}
+  .preguntar li:hover{padding-left:26px}.preguntar li:hover::before{scale:1}
   .ayudas>li:hover h2{translate:14px 0;color:var(--acento)}
   .ayudas a:hover{background:var(--negro);color:#fff}.ayudas a:hover svg{translate:3px -3px}
   .opciones label:hover input:enabled+span{background:var(--papel)}
@@ -623,6 +610,8 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 
 /* Pantallas medianas y chicas */
 @media(max-width:1180px){
+  .tablado{height:22rem}.dialogo .extracto{display:none}
+  .indice{grid-template-columns:minmax(0,12rem) auto minmax(0,1fr)}.indice>:nth-child(2) ul{columns:auto}
   #cabecera{grid-template-columns:1fr auto auto}#cabecera .busqueda{display:none}
   .lema{width:min(42cqw,34rem)}.puertas{gap:8px}.puertas .boton{font-size:1rem}.puertas .claro{padding-inline:16px}
 }
@@ -636,15 +625,9 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .d-acciones .claro{padding-inline:15px}.d-acciones .claro span{display:none}
 }
 @media(max-width:1080px){
-  /* El índice de albergues pasa a una línea que se desliza y se queda arriba */
-  .directorio{grid-template-columns:minmax(0,1fr)}
-  #saltos{top:4.625rem;z-index:3;margin-inline:calc(-1*var(--margen));background:var(--papel)}
-  #saltos ul{display:flex;gap:8px;padding:12px var(--margen);overflow-x:auto;scrollbar-width:none}
-  #saltos li{flex:none}#saltos a,#saltos [aria-current]{min-height:2.75rem;padding:6px 18px;border:0;border-radius:99px;background:#fff;color:var(--tinta);white-space:nowrap}
-  #saltos a::before{display:none}#saltos [aria-current]{background:var(--negro);color:#fff}
-  .albergue{scroll-margin-top:62px}
+  .sendero{grid-template-columns:minmax(0,1fr)}.sendero>div{grid-template-columns:1fr auto;align-items:center;width:100%}
+  .pareja{gap:32px}.albergue{grid-template-columns:repeat(2,minmax(0,1fr))}.muestra li:nth-child(4){display:none}.difundir>.ancho{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ayudas>li{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.ayudas p{grid-area:2/1;max-width:40ch}.ayudas ul{grid-area:1/2/span 2}
-  .sendero{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:32px}
   dialog[open]{grid-template-columns:clamp(32%,(var(--alto) - 24px)*var(--p),48%) minmax(0,1fr)}
 }
 @media(max-width:1000px){#menu a{padding-inline:clamp(10px,4.4vw - 28px,14px)}#menu a[aria-current]::after{inset-inline:clamp(10px,4.4vw - 28px,14px)}#cabecera{gap:14px}}
@@ -685,7 +668,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   #menu a[aria-current]::after{display:none}#menu a[aria-current] svg{background:var(--naranja)}
   #menu a:active svg{scale:.86}#subir{display:none}
   .largo{display:none}.corto{display:block}
-  .cabezal>.ancho{grid-template-columns:minmax(0,1fr)}.cabezal input{height:3.5rem}
+  .cabezal>.ancho{grid-template-columns:minmax(0,1fr)}.cabezal input{height:3.25rem}
   /* En columna: la palabra, los animales y el titular. Los animales toman el alto que sobra,
      para que "Encontrar compañero" se vea sin bajar aunque la barra del navegador ocupe espacio. */
   .cartel{container-type:inline-size;display:flex;flex-direction:column;height:auto;padding-top:4px}
@@ -696,24 +679,20 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .lema{position:static;display:grid;grid-template:1fr auto/auto minmax(0,1fr);gap:0 clamp(20px,4cqw,44px);width:auto;margin:20px 0 24px}
   .lema h1{grid-row:1/3;max-width:6.8em;font-size:min(7cqw,3.6rem)}.lema p{align-self:end;max-width:44ch;margin:0}.puertas{align-self:end;margin-top:14px}.puertas .primario{gap:10px;padding-left:16px;font-size:min(1.0625rem,3cqw)}
   .sin-datos .grupo{height:auto;margin-top:12px}.cartel #fallo{position:static;width:auto}
-  #saltos{top:0}
-  .dos{grid-template-columns:minmax(0,1fr)}.dos>div:first-child{position:static}
-  /* Los pasos ya no se apilan: uno debajo de otro, con el dibujo arriba */
-  .pasos li{position:static;grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.muestrario{height:clamp(15rem,58vw,22rem)}
-  .pasos li>div:last-child{grid-template-columns:auto minmax(0,1fr);gap:0 18px;padding:20px 8px 14px}.pasos li>div:last-child::before{grid-row:1/3;margin:0;font-size:min(5rem,20vw)}
-  .mini{width:min(10.75rem,56vw);padding:8px 8px 12px}.mini img{aspect-ratio:1/.7}.mini p{padding:8px 6px 0;font-size:min(.875rem,4.4vw);white-space:nowrap}.mini b{font-size:1.25rem}
-  .pasos h3{align-self:center;margin:0}.pasos li>div>p{grid-column:2;margin-top:10px}
-  /* El título, los pasos, el botón y, al final, el animal sobre el borde */
-  .sendero{display:flex;flex-direction:column;gap:26px}.sendero>div{display:contents}.sendero ol{order:1}.sendero .boton{order:2;align-self:flex-start}
-  #guia{order:3;flex:none;height:min(78vw,24rem);min-height:0;margin-top:14px}#guia::before,#guia .figura{left:50%;translate:-50% 0}
-  .sendero ol li{grid-template-columns:min(4rem,16vw) minmax(0,1fr)}
+  .pareja{grid-template-columns:minmax(0,1fr);gap:40px}
+  /* Los pasos, uno debajo de otro: el dibujo a un lado y el texto al otro */
+  .pasos{grid-template-columns:minmax(0,1fr)}.pasos li{grid-template:auto/repeat(2,minmax(0,1fr));align-items:center}
+  .muestrario{height:12rem}.pasos li>div:last-child{align-content:center;padding:14px 10px 14px 20px}
   /* La primera entrada en grande; las otras cuatro, debajo */
-  #entradas{display:grid;grid-template:clamp(15rem,60vw,26rem) clamp(12rem,34vw,17rem)/repeat(4,minmax(0,1fr));height:auto}#entradas li:first-child{grid-column:1/-1}
+  #entradas{display:grid;grid-template:clamp(11rem,30vw,16rem) clamp(9.5rem,22vw,12rem)/repeat(4,minmax(0,1fr));height:auto}#entradas li:first-child{grid-column:1/-1}
   .entrada>span{padding:10px 14px 9px 12px;border-radius:0 14px 0 0}#entradas li:not(:first-child) i{display:none}
-  #fuentes a{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding-block:16px}#fuentes b{grid-area:1/1;align-self:end}#fuentes small{grid-area:2/1;justify-self:start;color:var(--tenue)}#fuentes .caras{grid-area:1/2/span 2}#fuentes i{display:none}
-  .caras span{max-width:9em;font-size:.9375rem;text-align:right}
-  .asomados{right:0}.cierre h2{max-width:9em}
-  .indice{grid-template-columns:1.6fr 1fr 1.3fr}.indice nav{display:none}
+  #fuentes a{grid-template-columns:minmax(0,1fr) auto}#fuentes i{display:none}
+  .caras span{max-width:7em;font-size:.9375rem;text-align:right}
+  .asomados{right:0}
+  .muestra{gap:6px}.muestra li:first-child{flex-grow:1}.muestra b{left:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 9px;font-size:.8125rem}
+  .indice{grid-template-columns:auto minmax(0,1fr)}.indice>:first-child{display:none}
+  .albergue{grid-template-columns:minmax(0,11fr) minmax(0,10fr)}.acciones .boton{font-size:1rem}.acciones .primario{gap:10px;padding-left:16px}.acciones .claro{padding-inline:14px}
+  #difundir b{bottom:14px;gap:5px;padding:7px 12px 7px 8px;font-size:min(.9375rem,3.7vw)}#difundir svg{width:1.0625rem;height:1.0625rem}
   /* La ficha es una hoja centrada: la foto manda y el texto va debajo */
   dialog{--lado:20px;--alto:min(1040px,100dvh - 48px);width:min(640px,100% - 48px);padding:0;border-radius:var(--radio);overflow:auto;overscroll-behavior:contain;scrollbar-width:none;translate:0 60px}
   dialog[open]{display:block}
@@ -727,9 +706,9 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 /* El escenario en vertical: el animal arriba y, sobre el negro, los demás y sus datos */
 @media(max-width:860px) and (min-height:521px),(max-width:640px){
   .tablado{height:auto}
-  .telon{position:relative;inset:auto;height:clamp(17rem,min(88vw,100svh - 24rem),32rem)}
-  .actor{inset:9% 0 0;width:min(84%,26rem)}
-  .bambalina{display:flex;flex-direction:column;gap:22px;margin-inline:calc(-1*var(--margen));padding:20px var(--margen) var(--franja);background:var(--negro);color:#fff;--foco:var(--naranja)}
+  .telon{position:relative;inset:auto;height:clamp(14rem,64vw,24rem)}
+  .actor{inset:5% 0 0;width:min(76%,24rem)}
+  .bambalina{display:flex;flex-direction:column;gap:14px;margin-inline:calc(-1*var(--margen));padding:14px var(--margen) 24px;background:var(--negro);color:#fff;--foco:var(--naranja)}
   .reparto,.dialogo{position:static;width:auto}
   .reparto{display:flex;align-items:center;justify-content:space-between;gap:12px}
   #hoy{flex:0 1 25rem;gap:6px}#hoy li{flex:1}#hoy button{width:100%;background:var(--carbon)}#hoy [aria-pressed=true]{background:var(--naranja)}
@@ -738,15 +717,21 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 }
 /* Tablets angostas y plegables: las secciones pasan a una columna */
 @media(max-width:699px){
-  .difundir>.ancho{grid-template-columns:minmax(0,1fr)}.difundir>.ancho>div{padding-bottom:0}#difundir{height:min(74vw,26rem);margin-inline:-8px}
-  #difundir b{bottom:14px;gap:5px;padding:7px 12px 7px 8px;font-size:min(.9375rem,3.7vw)}#difundir svg{width:1.0625rem;height:1.0625rem}
+  .difundir>.ancho{grid-template-columns:minmax(0,1fr)}.difundir>.ancho>div{padding-bottom:0}#difundir{height:min(54vw,20rem);margin-inline:-8px}
   .ayudas>li{grid-template-columns:minmax(0,1fr);gap:12px}.ayudas>li>*{grid-area:auto}.ayudas ul{justify-content:flex-start;margin-top:6px}
-  .encabezado>.ancho{display:flex;flex-direction:column;height:auto;padding-block:18px 32px}.encabezado h1{position:static;translate:none}
-  #compania{position:relative;inset:auto;width:100%;height:clamp(12rem,74cqw,24rem);margin-top:-5cqw}
-  .bajada{position:static;width:auto;margin-top:20px}
-  #entradas{grid-template:clamp(15rem,78vw,27rem)/repeat(2,minmax(0,1fr));grid-auto-rows:clamp(10.5rem,54vw,17rem)}
+  /* El nombre de lado a lado; debajo, el texto y el animal comparten la línea */
+  .encabezado>.ancho{align-content:start;gap:0;min-height:0;padding-block:16px 0}.encabezado h1{font-size:var(--mide,19.7cqw)}
+  .bajada{display:grid;align-content:center;width:56cqw;min-height:clamp(9.5rem,42cqw,15rem);padding-block:16px 20px}.bajada p{max-width:none}
+  #compania{right:-2cqw;width:43cqw;height:clamp(9.5rem,46cqw,16rem)}
+  #entradas{grid-template:clamp(11rem,46vw,18rem)/repeat(2,minmax(0,1fr));grid-auto-rows:clamp(8.5rem,37vw,14rem)}
   .cierre .boton{flex:1 1 230px;max-width:420px}
-  .indice{grid-template-columns:1fr 1.25fr;gap:30px 20px}.indice>:first-child{grid-column:1/-1}
+  /* En el celular el pie va a lo suyo: las dos listas, lado a lado */
+  .indice{gap:16px}.indice ul{columns:auto}
+  .albergue{grid-template-columns:minmax(0,1fr);gap:12px}.quien{padding:4px 4px 0}
+  #fuentes{grid-template-columns:minmax(0,1fr)}
+  /* Primero los pasos y después el botón */
+  .sendero{display:flex;flex-direction:column;align-items:stretch;gap:20px}.sendero>div{display:contents}.sendero .boton{order:1}.sendero ol{grid-template-columns:minmax(0,1fr);gap:18px}
+  .sendero ol li{grid-template:auto 1fr/min(3.25rem,16vw) minmax(0,1fr);column-gap:14px}.sendero ol li::before{grid-row:1/3;margin:0;font-size:min(3.75rem,19vw)}.sendero ol span{margin-top:3px}
 }
 @media(max-width:640px){
   #especies small{display:none}
@@ -757,12 +742,15 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .resumen{gap:4px 16px}#cuenta,#salir-guardados{flex-basis:100%}.orden{flex:1}.orden select{flex:1}
   .entrada small{font-size:.875rem}
   .puertas .boton{flex:1 1 220px}
-  .acciones .primario{flex:1 1 200px;gap:8px;padding-left:16px}.acciones .claro{flex-grow:1;padding-inline:14px}
-  /* Tres fotos iguales: con cuatro, los nombres no entran */
-  .muestra{gap:6px}.muestra li:first-child{flex-grow:1}.muestra li:nth-child(4){display:none}.muestra b{left:5px;bottom:5px;max-width:calc(100% - 10px);padding:3px 9px;font-size:.8125rem}
+  .acciones .boton{flex:1 1 auto}.acciones .claro{padding-inline:11px}
   .titular .mas{align-self:end;padding-bottom:2px}
+  .muestra .marco{min-height:min(36vw,10rem)}
   .mas i{display:none}.mas{white-space:normal;min-height:44px;text-decoration:underline}
-  .tambien .boton,.sendero .boton,.dos .boton,.dialogo .boton,.difundir .boton{width:100%}
+  .tambien .boton,.sendero .boton,.pareja .boton,.dialogo .boton,.difundir .boton{width:100%}
+}
+@media(max-width:599px){
+  /* Sin lugar para el dibujo: el número y el texto bastan */
+  .muestrario{display:none}.pasos li{grid-template:auto/minmax(0,1fr);padding:6px}.pasos li>div:last-child{padding:16px 14px 16px 16px}
 }
 @media(max-width:519px){
   .grupo{--resto:300px + 48cqw}
@@ -788,6 +776,8 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   #abrir-filtros:has(#activos:not(:empty)) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-width:400px){
+  #compania b{padding:6px 11px;font-size:.8125rem}.bajada{width:53cqw}
+  .indice{font-size:min(1.0625rem,4.4vw)}
   #d-claves div{padding:10px 8px 10px 52px}#d-claves i{left:10px;width:34px;height:34px}
   #siluetas b{padding:5px 9px;font-size:min(.8125rem,4.1vw)}
   .campo select{padding:22px 26px 6px 12px;background-position:right 7px center;background-size:16px}.campo span{left:12px}
@@ -809,10 +799,8 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .palabra{position:absolute;font-size:min(20.9cqw,38cqh)}
   .grupo{position:absolute;width:54cqw;height:88%;margin:0}
   .lema{position:absolute;display:block;bottom:16px;width:46cqw;margin:0}.lema h1{font-size:min(4.3cqw,10cqh)}.lema p,.puertas .claro{display:none}.puertas{margin-top:12px}
-  .encabezado>.ancho{height:max(17rem,100svh - 6rem)}.bajada p{font-size:1rem}.bajada .boton{margin-top:12px}
-  .tablado{height:max(18rem,100svh - 6.5rem)}.escenario{padding-top:18px}.dialogo :is(.extracto,h3){display:none}
-  #saltos{top:3.375rem}
-  .pasos li{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.muestrario{height:auto;min-height:15rem}
+  .encabezado>.ancho{min-height:11rem}.bajada p{font-size:1rem}
+  .tablado{height:max(17rem,100svh - 6.5rem)}.escenario{padding-top:14px}.reparto{gap:8px;bottom:12px}.dialogo{bottom:12px;width:36%}.dialogo .extracto{display:none}
   dialog{--alto:100dvh;width:100%;height:100dvh;padding:8px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));border-radius:0;overflow:hidden}
   dialog[open]{display:grid}
   .d-barra{position:static;padding:0 0 2px var(--lado)}
