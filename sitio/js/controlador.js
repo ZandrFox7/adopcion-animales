@@ -144,7 +144,6 @@ function adelantar(compania) {
 
 async function iniciar() {
   avance(1);
-  vista.prepararDudas();
   vista.prepararGuia();
   try {
     await modelo.cargar();
