@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-26T00:37:13Z",
+  "title": "Design System: Animales en adopción",
+  "extensions": {
+    "colorMeta": {
+      "cielo": {
+        "role": "secondary",
+        "displayName": "Cielo",
+        "canonical": "#8fcbf7",
+        "tonalRamp": [
+          "oklch(15% 0.039 241.0)",
+          "oklch(26% 0.061 241.0)",
+          "oklch(38% 0.079 241.0)",
+          "oklch(50% 0.088 241.0)",
+          "oklch(62% 0.088 241.0)",
+          "oklch(74% 0.075 241.0)",
+          "oklch(85% 0.048 241.0)",
+          "oklch(95% 0.022 241.0)"
+        ]
+      },
+      "cielo-claro": {
+        "role": "secondary",
+        "displayName": "Cielo claro",
+        "canonical": "#b9dffb",
+        "tonalRamp": [
+          "oklch(15% 0.025 240.2)",
+          "oklch(26% 0.039 240.2)",
+          "oklch(38% 0.050 240.2)",
+          "oklch(50% 0.056 240.2)",
+          "oklch(62% 0.056 240.2)",
+          "oklch(74% 0.047 240.2)",
+          "oklch(85% 0.031 240.2)",
+          "oklch(95% 0.014 240.2)"
+        ]
+      },
+      "carmin": {
+        "role": "primary",
+        "displayName": "Carmín",
+        "canonical": "#c4123c",
+        "tonalRamp": [
+          "oklch(15% 0.091 17.6)",
+          "oklch(26% 0.142 17.6)",
+          "oklch(38% 0.183 17.6)",
+          "oklch(50% 0.203 17.6)",
+          "oklch(62% 0.203 17.6)",
+          "oklch(74% 0.172 17.6)",
+          "oklch(85% 0.112 17.6)",
+          "oklch(95% 0.051 17.6)"
+        ]
+      },
+      "noche": {
+        "role": "neutral",
+        "displayName": "Noche",
+        "canonical": "#0a1c2e",
+        "tonalRamp": [
+          "oklch(15% 0.019 250.3)",
+          "oklch(26% 0.030 250.3)",
+          "oklch(38% 0.038 250.3)",
+          "oklch(50% 0.043 250.3)",
+          "oklch(62% 0.043 250.3)",
+          "oklch(74% 0.036 250.3)",
+          "oklch(85% 0.024 250.3)",
+          "oklch(95% 0.011 250.3)"
+        ]
+      },
+      "fondo": {
+        "role": "neutral",
+        "displayName": "Fondo",
+        "canonical": "light-dark(#fff,#0a1622)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(50% 0.000 0.0)",
+          "oklch(62% 0.000 0.0)",
+          "oklch(74% 0.000 0.0)",
+          "oklch(85% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "fondo-oscuro": {
+        "role": "neutral",
+        "displayName": "Fondo (modo oscuro)",
+        "canonical": "light-dark(#fff,#0a1622)",
+        "tonalRamp": [
+          "oklch(15% 0.013 249.6)",
+          "oklch(26% 0.021 249.6)",
+          "oklch(38% 0.027 249.6)",
+          "oklch(50% 0.030 249.6)",
+          "oklch(62% 0.030 249.6)",
+          "oklch(74% 0.025 249.6)",
+          "oklch(85% 0.016 249.6)",
+          "oklch(95% 0.007 249.6)"
+        ]
+      },
+      "suave": {
+        "role": "neutral",
+        "displayName": "Suave",
+        "canonical": "light-dark(#e6f3fd,#152838)",
+        "tonalRamp": [
+          "oklch(15% 0.009 240.7)",
+          "oklch(26% 0.014 240.7)",
+          "oklch(38% 0.017 240.7)",
+          "oklch(50% 0.019 240.7)",
+          "oklch(62% 0.019 240.7)",
+          "oklch(74% 0.016 240.7)",
+          "oklch(85% 0.011 240.7)",
+          "oklch(95% 0.005 240.7)"
+        ]
+      },
+      "suave-oscuro": {
+        "role": "neutral",
+        "displayName": "Suave (modo oscuro)",
+        "canonical": "light-dark(#e6f3fd,#152838)",
+        "tonalRamp": [
+          "oklch(15% 0.018 245.4)",
+          "oklch(26% 0.027 245.4)",
+          "oklch(38% 0.035 245.4)",
+          "oklch(50% 0.039 245.4)",
+          "oklch(62% 0.039 245.4)",
+          "oklch(74% 0.033 245.4)",
+          "oklch(85% 0.021 245.4)",
+          "oklch(95% 0.010 245.4)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "light-dark(#0a1c2e,#eaf4fc)",
+        "tonalRamp": [
+          "oklch(15% 0.019 250.3)",
+          "oklch(26% 0.030 250.3)",
+          "oklch(38% 0.038 250.3)",
+          "oklch(50% 0.043 250.3)",
+          "oklch(62% 0.043 250.3)",
+          "oklch(74% 0.036 250.3)",
+          "oklch(85% 0.024 250.3)",
+          "oklch(95% 0.011 250.3)"
+        ]
+      },
+      "tinta-oscuro": {
+        "role": "neutral",
+        "displayName": "Tinta (modo oscuro)",
+        "canonical": "light-dark(#0a1c2e,#eaf4fc)",
+        "tonalRamp": [
+          "oklch(15% 0.007 241.8)",
+          "oklch(26% 0.011 241.8)",
+          "oklch(38% 0.014 241.8)",
+          "oklch(50% 0.015 241.8)",
+          "oklch(62% 0.015 241.8)",
+          "oklch(74% 0.013 241.8)",
+          "oklch(85% 0.008 241.8)",
+          "oklch(95% 0.004 241.8)"
+        ]
+      },
+      "tenue": {
+        "role": "neutral",
+        "displayName": "Tenue",
+        "canonical": "light-dark(#4b6072,#a3b9cb)",
+        "tonalRamp": [
+          "oklch(15% 0.017 244.6)",
+          "oklch(26% 0.027 244.6)",
+          "oklch(38% 0.035 244.6)",
+          "oklch(50% 0.039 244.6)",
+          "oklch(62% 0.039 244.6)",
+          "oklch(74% 0.033 244.6)",
+          "oklch(85% 0.021 244.6)",
+          "oklch(95% 0.010 244.6)"
+        ]
+      },
+      "tenue-oscuro": {
+        "role": "neutral",
+        "displayName": "Tenue (modo oscuro)",
+        "canonical": "light-dark(#4b6072,#a3b9cb)",
+        "tonalRamp": [
+          "oklch(15% 0.016 242.8)",
+          "oklch(26% 0.025 242.8)",
+          "oklch(38% 0.032 242.8)",
+          "oklch(50% 0.035 242.8)",
+          "oklch(62% 0.035 242.8)",
+          "oklch(74% 0.030 242.8)",
+          "oklch(85% 0.019 242.8)",
+          "oklch(95% 0.009 242.8)"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Línea",
+        "canonical": "light-dark(#c9dceb,#2b4358)",
+        "tonalRamp": [
+          "oklch(15% 0.013 241.6)",
+          "oklch(26% 0.020 241.6)",
+          "oklch(38% 0.026 241.6)",
+          "oklch(50% 0.029 241.6)",
+          "oklch(62% 0.029 241.6)",
+          "oklch(74% 0.025 241.6)",
+          "oklch(85% 0.016 241.6)",
+          "oklch(95% 0.007 241.6)"
+        ]
+      },
+      "linea-oscuro": {
+        "role": "neutral",
+        "displayName": "Línea (modo oscuro)",
+        "canonical": "light-dark(#c9dceb,#2b4358)",
+        "tonalRamp": [
+          "oklch(15% 0.021 245.9)",
+          "oklch(26% 0.033 245.9)",
+          "oklch(38% 0.042 245.9)",
+          "oklch(50% 0.047 245.9)",
+          "oklch(62% 0.047 245.9)",
+          "oklch(74% 0.040 245.9)",
+          "oklch(85% 0.026 245.9)",
+          "oklch(95% 0.012 245.9)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "Control",
+        "canonical": "light-dark(#6c8396,#6f8a9f)",
+        "tonalRamp": [
+          "oklch(15% 0.018 243.4)",
+          "oklch(26% 0.028 243.4)",
+          "oklch(38% 0.035 243.4)",
+          "oklch(50% 0.039 243.4)",
+          "oklch(62% 0.039 243.4)",
+          "oklch(74% 0.034 243.4)",
+          "oklch(85% 0.022 243.4)",
+          "oklch(95% 0.010 243.4)"
+        ]
+      },
+      "control-oscuro": {
+        "role": "neutral",
+        "displayName": "Control (modo oscuro)",
+        "canonical": "light-dark(#6c8396,#6f8a9f)",
+        "tonalRamp": [
+          "oklch(15% 0.020 241.8)",
+          "oklch(26% 0.031 241.8)",
+          "oklch(38% 0.040 241.8)",
+          "oklch(50% 0.044 241.8)",
+          "oklch(62% 0.044 241.8)",
+          "oklch(74% 0.038 241.8)",
+          "oklch(85% 0.024 241.8)",
+          "oklch(95% 0.011 241.8)"
+        ]
+      },
+      "foco": {
+        "role": "neutral",
+        "displayName": "Foco",
+        "canonical": "light-dark(#0b5cad,#8fcbf7)",
+        "tonalRamp": [
+          "oklch(15% 0.066 254.3)",
+          "oklch(26% 0.103 254.3)",
+          "oklch(38% 0.133 254.3)",
+          "oklch(50% 0.147 254.3)",
+          "oklch(62% 0.147 254.3)",
+          "oklch(74% 0.125 254.3)",
+          "oklch(85% 0.081 254.3)",
+          "oklch(95% 0.037 254.3)"
+        ]
+      },
+      "foco-oscuro": {
+        "role": "neutral",
+        "displayName": "Foco (modo oscuro)",
+        "canonical": "light-dark(#0b5cad,#8fcbf7)",
+        "tonalRamp": [
+          "oklch(15% 0.039 241.0)",
+          "oklch(26% 0.061 241.0)",
+          "oklch(38% 0.079 241.0)",
+          "oklch(50% 0.088 241.0)",
+          "oklch(62% 0.088 241.0)",
+          "oklch(74% 0.075 241.0)",
+          "oklch(85% 0.048 241.0)",
+          "oklch(95% 0.022 241.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Título de la página",
+        "purpose": "El título de la página. Uno solo."
+      },
+      "nombre": {
+        "displayName": "Nombre",
+        "purpose": "El nombre del animal en la ficha."
+      },
+      "headline": {
+        "displayName": "Título de sección",
+        "purpose": "\"Cómo adoptar\" y \"Ayudar\"."
+      },
+      "title": {
+        "displayName": "Título menor",
+        "purpose": "Pasos para adoptar y otros títulos menores."
+      },
+      "dato": {
+        "displayName": "Dato",
+        "purpose": "Edad, tamaño, sexo y ciudad en la ficha."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Texto general."
+      },
+      "boton": {
+        "displayName": "Botón",
+        "purpose": "Botones, chips y enlaces de acción."
+      },
+      "label": {
+        "displayName": "Etiqueta",
+        "purpose": "Rasgos bajo la foto."
+      }
+    },
+    "shadows": [
+      {
+        "name": "panel-filtros",
+        "value": "0 -12px 50px #0a1c2e40",
+        "purpose": "Solo el panel de filtros que sube desde abajo."
+      }
+    ],
+    "motion": [
+      {
+        "name": "salida-suave",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "La curva de casi todos los efectos."
+      },
+      {
+        "name": "foto-a-ficha",
+        "value": ".45s cubic-bezier(.16,1,.3,1)",
+        "purpose": "La foto elegida crece hasta la ficha."
+      },
+      {
+        "name": "llenar-boton",
+        "value": ".4s cubic-bezier(.16,1,.3,1)",
+        "purpose": "El botón principal se llena de noche con el cursor."
+      },
+      {
+        "name": "asomar",
+        "value": ".35s cubic-bezier(.16,1,.3,1)",
+        "purpose": "La franja con tamaño, ciudad y fuente sube sobre la foto."
+      },
+      {
+        "name": "balanceo-marca",
+        "value": ".5s cubic-bezier(.3,2.2,.5,1)",
+        "purpose": "El icono de la marca se balancea con el cursor."
+      },
+      {
+        "name": "color",
+        "value": ".15s",
+        "purpose": "Cambios de color en botones, chips y enlaces."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "celular",
+        "value": "600px"
+      },
+      {
+        "name": "pasos",
+        "value": "760px"
+      },
+      {
+        "name": "dos-paneles",
+        "value": "1024px"
+      },
+      {
+        "name": "filtros-a-la-vista",
+        "value": "1361px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "boton-primario",
+      "description": "La acción principal: ir a la publicación original.",
+      "html": "<button class=\"ds-primario\">Adoptar en WUF</button>",
+      "css": ".ds-primario{font-family:\"Mona Sans\",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:10px 22px;border:1.5px solid transparent;border-radius:24px;font-size:16px;font-weight:650;line-height:1.2;cursor:pointer;color:#fff;background:linear-gradient(var(--noche),var(--noche)) 0 0/0 100% no-repeat var(--carmin);background-origin:border-box;transition:background-size .4s cubic-bezier(.16,1,.3,1)}.ds-primario:hover,.ds-primario:active{background-size:100% 100%}.ds-primario:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Botón claro",
+      "kind": "button",
+      "refersTo": "boton-claro",
+      "description": "Acciones secundarias.",
+      "html": "<button class=\"ds-claro\">Mostrar 40 más</button>",
+      "css": ".ds-claro{font-family:\"Mona Sans\",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:10px 22px;border:1.5px solid transparent;border-radius:24px;font-size:16px;font-weight:650;line-height:1.2;cursor:pointer;color:var(--tinta);background:transparent;border-color:var(--control);transition:background-color .15s,border-color .15s,color .15s}.ds-claro:hover,.ds-claro:active{background:var(--tinta);border-color:var(--tinta);color:var(--fondo)}.ds-claro:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Botón de icono",
+      "kind": "button",
+      "refersTo": "boton-icono",
+      "description": "Pasar al animal anterior o siguiente, y cerrar.",
+      "html": "<button class=\"ds-icono\" aria-label=\"Animal siguiente\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9.5 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-icono{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--noche);color:#fff;cursor:pointer}.ds-icono svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s cubic-bezier(.16,1,.3,1)}.ds-icono:hover,.ds-icono:active{background:var(--carmin)}.ds-icono:hover svg{translate:4px}.ds-icono:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Chip de especie",
+      "kind": "chip",
+      "refersTo": "chip-especie",
+      "description": "Elegir especie, con su conteo.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Todos <small class=\"ds-chip-n\">282</small></button><button class=\"ds-chip\" aria-pressed=\"false\">Gatos <small class=\"ds-chip-n\">22</small></button></div>",
+      "css": ".ds-chips{display:flex;gap:6px}.ds-chip{font-family:\"Mona Sans\",system-ui,sans-serif;display:flex;align-items:center;gap:6px;height:44px;padding:0 15px;border:0;border-radius:22px;background:var(--suave);color:var(--tinta);font-size:16px;font-weight:650;cursor:pointer;transition:background-color .15s}.ds-chip-n{color:var(--tenue);font-size:14px;font-weight:450;font-variant-numeric:tabular-nums}.ds-chip:hover,.ds-chip:active{background:var(--cielo);color:var(--noche)}.ds-chip[aria-pressed=true]{background:var(--tinta);color:var(--fondo)}.ds-chip:hover .ds-chip-n,.ds-chip[aria-pressed=true] .ds-chip-n{color:inherit}.ds-chip:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Lista de filtro",
+      "kind": "input",
+      "refersTo": "lista-filtro",
+      "description": "Edad, tamaño, sexo, ciudad y quién publica.",
+      "html": "<label class=\"ds-filtro\"><span class=\"ds-filtro-t\">Edad</span><select class=\"ds-filtro-s\"><option>Todas</option><option>Menos de 1 año</option></select></label>",
+      "css": ".ds-filtro{font-family:\"Mona Sans\",system-ui,sans-serif;position:relative;display:block;width:172px}.ds-filtro-t{position:absolute;left:14px;top:5px;color:var(--tenue);font-size:12px;line-height:1.3;pointer-events:none}.ds-filtro::after{content:\"\";position:absolute;right:14px;top:18px;width:7px;height:7px;border:solid var(--tinta);border-width:0 2px 2px 0;rotate:45deg;pointer-events:none}.ds-filtro-s{box-sizing:border-box;width:100%;height:48px;padding:17px 24px 0 13px;border:1.5px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--tinta);font:600 15px \"Mona Sans\",system-ui,sans-serif;letter-spacing:-.01em;appearance:none;cursor:pointer}.ds-filtro-s:hover,.ds-filtro-s:active{border-color:var(--control)}.ds-filtro-s:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Búsqueda",
+      "kind": "input",
+      "refersTo": "busqueda",
+      "description": "Buscar por nombre o palabra.",
+      "html": "<label class=\"ds-busca\"><svg class=\"ds-busca-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg><input class=\"ds-busca-c\" type=\"search\" aria-label=\"Buscar\" placeholder=\"Nombre o palabra\"></label>",
+      "css": ".ds-busca{position:relative;display:block;width:265px}.ds-busca-i{position:absolute;left:14px;top:11px;width:22px;height:22px;fill:none;stroke:var(--tenue);stroke-width:2;stroke-linecap:round;pointer-events:none}.ds-busca-c{box-sizing:border-box;width:100%;height:44px;padding:0 12px 0 44px;border:1.5px solid var(--control);border-radius:22px;background:var(--fondo);color:var(--tinta);font:16px \"Mona Sans\",system-ui,sans-serif}.ds-busca-c::placeholder{color:var(--tenue);opacity:1}.ds-busca-c:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Navegación",
+      "kind": "nav",
+      "description": "Marca y dos enlaces.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-a\" href=\"#\">Cómo adoptar</a><a class=\"ds-nav-a\" href=\"#\">Ayudar</a></nav>",
+      "css": ".ds-nav{font-family:\"Mona Sans\",system-ui,sans-serif;display:flex;gap:24px}.ds-nav-a{padding:10px 0;color:var(--tinta);font-size:16px;font-weight:600;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 82%/0 2.5px no-repeat;transition:background-size .3s cubic-bezier(.16,1,.3,1)}.ds-nav-a:hover,.ds-nav-a:active{background-size:100% 2.5px}.ds-nav-a:focus-visible{outline:3px solid var(--foco);outline-offset:2px}"
+    },
+    {
+      "name": "Foto del muro",
+      "kind": "card",
+      "refersTo": "foto-muro",
+      "description": "Un animal en el muro, con la franja que asoma y la fecha si el aviso es antiguo.",
+      "html": "<button class=\"ds-foto\"><span class=\"ds-marco\"><svg viewBox=\"0 0 120 160\" aria-hidden=\"true\"><path d=\"M30 48 24 20l22 14h28l22-14-6 28c6 34-10 52-30 52S24 82 30 48Z\" fill=\"currentColor\"/></svg><span class=\"ds-antiguo\">Aviso de marzo de 2026</span><span class=\"ds-asoma\"><span>Mediano, Lima</span><span>Nombre de la fuente</span></span></span><b class=\"ds-foto-n\">Nombre</b><span class=\"ds-foto-r\">3 años, hembra</span></button>",
+      "css": ".ds-foto{font-family:\"Mona Sans\",system-ui,sans-serif;display:flex;flex-direction:column;width:188px;padding:0;border:0;background:none;color:var(--tinta);text-align:left;cursor:pointer}.ds-marco{position:relative;display:block;width:100%;aspect-ratio:.75;overflow:hidden;border-radius:8px;background:var(--suave);color:var(--tenue)}.ds-marco svg{position:absolute;inset:0;width:100%;height:100%;transition:scale .5s cubic-bezier(.16,1,.3,1)}.ds-antiguo{position:absolute;left:6px;top:6px;padding:3px 9px;border-radius:6px;background:var(--noche);color:#fff;font-size:13px;font-weight:600;line-height:1.35}.ds-asoma{position:absolute;inset:auto 0 0;display:grid;padding:10px 12px;background:var(--cielo);color:var(--noche);font-size:14px;font-weight:600;line-height:1.35;translate:0 101%;transition:translate .35s cubic-bezier(.16,1,.3,1)}.ds-asoma span:last-child{font-weight:450}.ds-foto-n{padding-top:8px;font-size:17px;font-weight:750;font-stretch:108%;line-height:1.2;letter-spacing:-.01em}.ds-foto-r{margin-top:2px;color:var(--tenue);font-size:15px;line-height:1.35}.ds-foto:hover .ds-asoma,.ds-foto:focus-visible .ds-asoma,.ds-foto:active .ds-asoma{translate:0}.ds-foto:hover svg,.ds-foto:focus-visible svg{scale:1.07}.ds-foto:hover .ds-foto-n{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}.ds-foto:focus-visible{outline:3px solid var(--foco);outline-offset:4px;border-radius:8px}"
+    },
+    {
+      "name": "Ficha (cabecera)",
+      "kind": "custom",
+      "refersTo": "ficha",
+      "description": "Nombre y datos clave sobre azul cielo.",
+      "html": "<section class=\"ds-ficha\"><h2 class=\"ds-ficha-n\">Nombre</h2><dl class=\"ds-ficha-d\"><div class=\"ds-ficha-f\"><dt class=\"ds-ficha-t\">Edad</dt><dd class=\"ds-ficha-v\">Unos 3 años</dd></div><div class=\"ds-ficha-f\"><dt class=\"ds-ficha-t\">Ciudad</dt><dd class=\"ds-ficha-v ds-ficha-falta\">No indica</dd></div></dl></section>",
+      "css": ".ds-ficha{font-family:\"Mona Sans\",system-ui,sans-serif;width:340px;box-sizing:border-box;padding:22px 28px;background:var(--cielo);color:var(--noche)}.ds-ficha-n{margin:0 0 16px;font-size:56px;font-weight:850;font-stretch:118%;line-height:.95;letter-spacing:-.03em}.ds-ficha-d{margin:0}.ds-ficha-f{padding:10px 0 12px;border-top:1.5px solid #0a1c2e4d}.ds-ficha-t{font-size:14px;line-height:1.3}.ds-ficha-v{margin:0;font-size:19px;font-weight:750;font-stretch:108%;line-height:1.2;letter-spacing:-.01em}.ds-ficha-falta{font-weight:450}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El explorador a dos paneles",
+    "overview": "A la izquierda queda fija la ficha de un animal; a la derecha, el muro de fotos con sus filtros. Elegir otra foto cambia la ficha sin tapar la lista, así se pueden comparar animales. En pantallas de menos de 1024 px la ficha se abre a pantalla completa.\n\nLas fotos llevan el peso de la página. El azul cielo identifica la ficha, el carmín señala qué hacer y el resto se queda en blanco o azul noche. Los títulos y los nombres de los animales van anchos y muy pesados; todo lo demás, en letra normal.\n\nLa página no gestiona adopciones: cada ficha lleva a la publicación original. Lo que la fuente no publica se dice (\"No indica\"). Los avisos de más de seis meses van al final, con su mes sobre la foto. El animal que se muestra al entrar es siempre de un albergue, nunca de un aviso de particulares (Wukta), porque algunas fotos son afiches con teléfonos; por eso esas fotos se ven enteras en la ficha.",
+    "keyCharacteristics": [
+      "Dos paneles desde 1024 px; ficha a pantalla completa por debajo.",
+      "Muro de fotos en filas de igual alto, sin tarjetas.",
+      "Dos colores con función: cielo para la ficha, carmín para la acción.",
+      "Una sola familia tipográfica, con contraste de ancho y peso.",
+      "Modo claro y oscuro; la ficha no cambia de color."
+    ],
+    "rules": [
+      {
+        "name": "The Carmín Rule",
+        "body": "El carmín solo marca la acción principal, lo elegido, los filtros activos y la sección \"Cómo adoptar\". Al pasar el cursor puede llenar un botón de icono o un enlace de ayuda; no se usa de adorno.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ficha Celeste Rule",
+        "body": "La ficha es azul cielo con texto noche en modo claro y en modo oscuro. Dentro de ella, `--tinta`, `--control` y `--foco` pasan a noche y `--fondo` a blanco.",
+        "section": "colors"
+      },
+      {
+        "name": "The Carmín sobre Cielo Rule",
+        "body": "Carmín y cielo juntos dan 3,4:1: sirven para formas y bordes, no para texto de lectura.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ancho y Pesado Rule",
+        "body": "Solo los títulos y los nombres de animales se ensanchan. La jerarquía sale del ancho, el peso y el tamaño, nunca de otra familia ni de mayúsculas.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do dejar que las fotos conserven su proporción, entre 0,62 y 1,5.",
+      "Do escribir \"No indica\" cuando la fuente no publica un dato.",
+      "Do mostrar enteras en la ficha las fotos de Wukta, porque pueden ser afiches.",
+      "Do poner al final los avisos de más de seis meses, con su mes sobre la foto.",
+      "Do probar cada cambio en modo claro y oscuro, y con teclado.",
+      "Do usar las variables de `:root`; ahí se cambia la identidad de la página."
+    ],
+    "donts": [
+      "Don't usar carmín de adorno ni para texto sobre cielo.",
+      "Don't poner bordes ni sombras a las fotos del muro.",
+      "Don't abrir la página con un animal de Wukta.",
+      "Don't esconder información que solo aparezca al pasar el cursor.",
+      "Don't agregar otra familia tipográfica.",
+      "Don't inventar cifras, requisitos ni historias de adopción."
+    ]
+  }
+}
