@@ -1,5 +1,5 @@
 // Controlador: une el modelo con la vista. Cada página del sitio tiene su función en "paginas".
-import { Animales } from './modelo.js';
+import { Animales, hoy } from './modelo.js';
 import { alElegir } from './vista/piezas.js';
 import { mostrarFicha, cerrarFicha, alCerrarFicha, ponerVecinos } from './vista/ficha.js';
 import * as vista from './vista/paginas.js';
@@ -108,13 +108,24 @@ const paginas = {
     });
   },
 
-  albergues({ compania }) {
-    vista.mostrarCompania(compania[0]);
-    vista.mostrarAlbergues(modelo.porFuente());
-  },
-  'como-adoptar': ({ compania }) => vista.mostrarCompania(compania[1]),
-  ayudar: ({ compania }) => vista.mostrarCompania(compania[2]),
+  albergues: () => vista.mostrarAlbergues(modelo.porFuente()),
 };
+
+// Las páginas con un animal en el encabezado, en el orden de "compania".
+const CON_COMPANIA = ['albergues', 'como-adoptar', 'ayudar'];
+
+// Anota a los animales de los otros encabezados y trae sus fotos, para que ya estén al cambiar de página.
+function adelantar(compania) {
+  const listos = compania.map((a, i) => [CON_COMPANIA[i], a]).filter(([, a]) => a?.recorte);
+  try {
+    localStorage.setItem('compania', JSON.stringify({
+      dia: hoy(),
+      animales: Object.fromEntries(listos.map(([p, { id, nombre, recorte }]) => [p, { id, nombre, foto: recorte.foto }])),
+    }));
+  } catch { /* sin almacenamiento, cada página lo elige al llegar */ }
+  if (navigator.connection?.saveData) return;
+  for (const [p, a] of listos) if (p !== pagina) Object.assign(new Image(), { fetchPriority: 'low', src: a.recorte.foto });
+}
 
 async function iniciar() {
   avance(1);
@@ -131,7 +142,9 @@ async function iniciar() {
   vista.mostrarPie(modelo.actualizado, modelo.porFuente());
   alElegir(abrir);
   alCerrarFicha(cerrar);
-  await paginas[pagina]?.(modelo.destacados());
+  const destacados = modelo.destacados(), acompanante = destacados.compania[CON_COMPANIA.indexOf(pagina)];
+  if (acompanante) vista.mostrarCompania(acompanante);
+  await paginas[pagina]?.(destacados);
   descubierta().then(seguirDireccion); // un enlace a un animal abre su ficha
   addEventListener('popstate', seguirDireccion);
   avance(4);
@@ -140,6 +153,7 @@ async function iniciar() {
   const alaVista = [...document.images].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
   await Promise.allSettled(alaVista.map(i => i.decode()));
   avance(5);
+  adelantar(destacados.compania);
 }
 
 iniciar();

@@ -57,7 +57,8 @@ export function silueta(animal, pronto = false) {
     return img;
   }
   const img = nodo('img', '', 'silueta');
-  if (!pronto) img.loading = 'lazy';
+  if (pronto) img.fetchPriority = 'high';
+  else img.loading = 'lazy';
   img.alt = '';
   img.src = animal.recorte.foto;
   return img;
