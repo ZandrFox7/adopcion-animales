@@ -12,6 +12,7 @@
 <link rel="preload" href="animales.json" as="fetch" crossorigin>
 <link rel="modulepreload" href="js/controlador.js">
 <link rel="modulepreload" href="js/modelo.js">
+<link rel="modulepreload" href="js/guardados.js">
 <link rel="modulepreload" href="js/efectos.js">
 <link rel="modulepreload" href="js/rueda.js">
 <link rel="modulepreload" href="js/vista/piezas.js">
@@ -52,11 +53,13 @@
   </div>
   <div class="dudas">
     <h2>Dudas comunes</h2>
-    <details open><summary>¿Esta web entrega a los animales?</summary><p>No. Solo reúne lo que publican albergues, fundaciones y personas. La adopción se coordina con quien publicó.</p></details>
-    <details><summary>¿Cómo sé si sigue disponible?</summary><p>Pregunta a quien lo publicó. La lista se actualiza una vez al día, así que puede haber encontrado hogar hace poco.</p></details>
-    <details><summary>¿Por qué algunas fichas tienen pocos datos?</summary><p>Mostramos solo lo que cada fuente publica. Si no indica la edad, el tamaño o la ciudad, la ficha lo dice.</p></details>
-    <details><summary>¿Qué es un aviso de más de seis meses?</summary><p>Uno que sigue publicado desde hace tiempo. Van al final de la lista, con su fecha, porque el animal quizá ya tiene casa.</p></details>
-    <details><summary>¿Cuánto cuesta adoptar?</summary><p>Lo define cada albergue o persona. Pregúntalo junto con los requisitos.</p></details>
+    <div class="lista-dudas">
+    <details name="dudas" open><summary>¿Esta web entrega a los animales?</summary><p>No. Solo reúne lo que publican albergues, fundaciones y personas. La adopción se coordina con quien publicó.</p></details>
+    <details name="dudas"><summary>¿Cómo sé si sigue disponible?</summary><p>Pregunta a quien lo publicó. La lista se actualiza una vez al día, así que puede haber encontrado hogar hace poco.</p></details>
+    <details name="dudas"><summary>¿Por qué algunas fichas tienen pocos datos?</summary><p>Mostramos solo lo que cada fuente publica. Si no indica la edad, el tamaño o la ciudad, la ficha lo dice.</p></details>
+    <details name="dudas"><summary>¿Qué es un aviso de más de seis meses?</summary><p>Uno que sigue publicado desde hace tiempo. Van al final de la lista, con su fecha, porque el animal quizá ya tiene casa.</p></details>
+    <details name="dudas"><summary>¿Cuánto cuesta adoptar?</summary><p>Lo define cada albergue o persona. Pregúntalo junto con los requisitos.</p></details>
+    </div>
   </div>
 </section>
 </main>

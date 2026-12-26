@@ -207,16 +207,31 @@ export class Animales {
     return { pedidos, sueltas };
   }
 
-  filtrar({ q = '', ...campos }) {
+  // guardado(id) lo pone el controlador: quién está guardado en este navegador.
+  guardado = () => false;
+
+  filtrar({ q = '', guardados = '', ...campos }) {
     const { pedidos, sueltas } = this.interpretar(q);
     const puestos = CAMPOS.filter(c => campos[c]);
     return this.lista.filter(a =>
+      (!guardados || this.guardado(a.id)) &&
       puestos.every(c => cumple(a, c, campos[c])) &&
       sueltas.every(p => a.buscar.includes(` ${p}`)) &&
       // "perro o gato" acepta cualquiera de los dos. También vale el nombre: hay quien se llama Cachorro.
       Object.entries(pedidos).every(([campo, terminos]) => terminos.some(({ palabra, valor }) =>
         campo === 'ciudad' ? a.buscar.includes(` ${palabra}`)
           : cumple(a, campo, valor) || a.buscarNombre.includes(` ${palabra}`))));
+  }
+
+  // Los que no indican su edad van después, y los avisos de más de seis meses siguen al final.
+  ordenar(animales, orden) {
+    const edad = (a, falta) => a.edad?.anios ?? falta;
+    const comparar = {
+      jovenes: (a, b) => edad(a, 99) - edad(b, 99),
+      mayores: (a, b) => edad(b, -1) - edad(a, -1),
+      nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es'),
+    }[orden];
+    return comparar ? [...animales].sort((a, b) => a.antiguo - b.antiguo || comparar(a, b)) : animales;
   }
 
   // No indicar un dato no es no cumplir: por cada dato pedido, en los filtros o al escribir,

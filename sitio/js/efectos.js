@@ -123,21 +123,26 @@ function asomar(fila) {
   }, { rootMargin: '0px 0px -18%' }).observe(fila);
 }
 
-// Animales: las tarjetas entran escalonadas, también al filtrar o cambiar de página.
+// Animales: las tarjetas entran escalonadas, también al filtrar o al pedir más.
 function listado(lista) {
   esperar([...lista.children], 'bloque');
-  new MutationObserver(() => {
-    const vistas = [...lista.children].filter(li => li.getBoundingClientRect().top < innerHeight);
+  new MutationObserver(cambios => {
+    const nuevas = cambios.flatMap(c => [...c.addedNodes]).filter(li => li.isConnected);
+    const vistas = nuevas.filter(li => li.getBoundingClientRect().top < innerHeight);
     for (const [i, li] of vistas.entries()) {
       li.animate([{ opacity: 0, translate: '0 28px' }, {}], { duration: 500, delay: Math.min(i, 8) * 35, easing: SUAVE, fill: 'backwards' });
     }
-    esperar([...lista.children], 'bloque');
+    esperar(nuevas, 'bloque');
   }).observe(lista, { childList: true });
 }
 
 export function animar() {
-  const $ = id => document.getElementById(id), subir = $('subir');
-  const mirar = porCuadro(() => subir.classList.toggle('visible', scrollY > innerHeight));
+  const $ = id => document.getElementById(id), subir = $('subir'), autor = document.querySelector('.autor');
+  const mirar = porCuadro(() => {
+    subir.classList.toggle('visible', scrollY > innerHeight);
+    // Al final de la página se aparta para no tapar la última línea del pie.
+    subir.classList.toggle('alto', autor.getBoundingClientRect().top < innerHeight - 30);
+  });
   addEventListener('scroll', mirar, { passive: true });
   subir.addEventListener('click', () => scrollTo({ top: 0, behavior: quieto.matches ? 'instant' : 'smooth' }));
   for (const caja of todos('.segmento')) {

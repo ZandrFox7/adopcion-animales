@@ -120,6 +120,23 @@ export function mostrarCompania(animal) {
   caja.replaceChildren(nueva);
 }
 
+// Cómo adoptar: el atributo "name" deja una sola duda abierta. Aquí todas las respuestas toman el alto
+// de la más larga y la lista reserva ese lugar, para que lo de abajo no se mueva al cambiar de una a otra.
+export function prepararDudas() {
+  const caja = document.querySelector('.dudas');
+  if (!caja) return;
+  const respuestas = [...caja.querySelectorAll('details p')], medida = nodo('div', '', 'medida');
+  medida.ariaHidden = 'true';
+  medida.append(...respuestas.map(p => nodo('p', p.textContent)));
+  caja.append(medida);
+  new ResizeObserver(() => {
+    const alto = Math.max(...[...medida.children].map(p => p.offsetHeight));
+    const preguntas = [...caja.querySelectorAll('details')].reduce((t, d) => t + d.firstElementChild.offsetHeight + 1, 0);
+    caja.style.setProperty('--respuesta', `${alto}px`);
+    caja.style.setProperty('--lista', `${preguntas + alto}px`);
+  }).observe(medida);
+}
+
 export function mostrarFallo(reintentar) {
   document.body.classList.add('sin-datos');
   const aviso = $('fallo');

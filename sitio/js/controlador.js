@@ -1,6 +1,7 @@
 // Controlador: une el modelo con la vista. Cada página del sitio tiene su función en "paginas".
 import { Animales, hoy } from './modelo.js';
-import { alElegir } from './vista/piezas.js';
+import { guardados } from './guardados.js';
+import { alElegir, conGuardados, mostrarGuardados } from './vista/piezas.js';
 import { mostrarFicha, cerrarFicha, alCerrarFicha, ponerVecinos } from './vista/ficha.js';
 import * as vista from './vista/paginas.js';
 import { animar } from './efectos.js';
@@ -58,52 +59,52 @@ const paginas = {
     vista.mostrarFuentes(fuentes);
   },
 
-  // Los filtros y el número de página también quedan en la dirección.
+  // Los filtros, el orden y cuánto se ha pedido ver también quedan en la dirección.
   async animales() {
     const buscador = await import('./vista/buscador.js');
     const leer = () => new URLSearchParams(location.search);
-    const paginaPedida = () => Math.max(1, Math.trunc(leer().get('pagina')) || 1);
-    const conFiltros = n => {
-      const datos = new URLSearchParams(Object.entries(buscador.leerFiltros()).filter(([, v]) => v));
-      if (n > 1) datos.set('pagina', n);
-      return location.pathname + (datos.size ? `?${datos}` : '');
-    };
-    const dibujar = n => {
-      const filtros = buscador.leerFiltros(), animales = modelo.filtrar(filtros);
-      const actual = Math.min(n, Math.ceil(animales.length / buscador.POR_PAGINA) || 1);
+    const tandaPedida = () => Math.max(1, Math.trunc(leer().get('pagina')) || 1);
+    // sumar: agrega la tanda siguiente sin volver a dibujar las tarjetas que ya están.
+    const dibujar = (n, sumar = false) => {
+      const filtros = buscador.leerFiltros(), animales = modelo.ordenar(modelo.filtrar(filtros), filtros.orden);
+      if (sumar) {
+        buscador.sumarTanda(animales, n);
+        ponerVecinos(animales);
+        return n;
+      }
+      const tandas = Math.min(n, Math.ceil(animales.length / buscador.medirTanda()) || 1);
       buscador.mostrarLista(animales, modelo.lista.length, {
-        pagina: actual,
-        direccion: conFiltros,
+        tandas,
         contar: (campo, valor) => modelo.contar(filtros, campo, valor),
         sinIndicar: modelo.sinIndicar(filtros),
       });
+      buscador.mostrarIdos(filtros.guardados ? guardados.todos().filter(g => !modelo.buscarPorId(g.id)) : [], ids => guardados.quitar(ids));
       ponerVecinos(animales);
-      return actual;
+      return tandas;
     };
     // dibujada: la búsqueda que muestra la lista. Abrir o cerrar una ficha no la cambia.
-    let dibujada;
-    const guardar = (n, metodo = 'replaceState') => {
-      const nueva = metodo === 'pushState';
-      history[metodo](nueva ? null : history.state, '', conFiltros(n) + (nueva ? '' : location.hash));
+    let dibujada, tandas;
+    const guardar = n => {
+      const datos = new URLSearchParams(Object.entries(buscador.leerFiltros()).filter(([, v]) => v));
+      if (n > 1) datos.set('pagina', n);
+      history.replaceState(history.state, '', location.pathname + (datos.size ? `?${datos}` : '') + location.hash);
       dibujada = location.search;
+      tandas = n;
     };
     buscador.mostrarOpciones({ fuente: modelo.fuentes(), ciudad: modelo.ciudades() });
     buscador.ponerFiltros(Object.fromEntries(leer()));
-    guardar(dibujar(paginaPedida()));
+    guardar(dibujar(tandaPedida()));
     buscador.mostrarRetirado(location.hash.startsWith('#animal=') && !direccion.animal());
     buscador.alFiltrar(() => {
       guardar(dibujar(1));
       buscador.mostrarRetirado(false);
       buscador.volverAlInicio();
     });
-    buscador.alPaginar(n => {
-      guardar(dibujar(n), 'pushState');
-      buscador.volverAlInicio();
-    });
+    buscador.alPedirMas(() => guardar(dibujar(tandas + 1, true)));
     addEventListener('popstate', () => {
       if (location.search === dibujada) return;
-      buscador.ponerFiltros({ ...Object.fromEntries(buscador.FILTROS.map(f => [f, ''])), ...Object.fromEntries(leer()) });
-      dibujar(paginaPedida());
+      buscador.ponerFiltros({ ...buscador.NADA, ...Object.fromEntries(leer()) });
+      tandas = dibujar(tandaPedida());
       dibujada = location.search;
     });
   },
@@ -129,6 +130,7 @@ function adelantar(compania) {
 
 async function iniciar() {
   avance(1);
+  vista.prepararDudas();
   try {
     await modelo.cargar();
   } catch (e) {
@@ -140,6 +142,9 @@ async function iniciar() {
   }
   avance(3);
   vista.mostrarPie(modelo.actualizado, modelo.porFuente());
+  modelo.guardado = guardados.tiene;
+  conGuardados(guardados);
+  guardados.alCambiar(() => mostrarGuardados(guardados.cuantos()));
   alElegir(abrir);
   alCerrarFicha(cerrar);
   const destacados = modelo.destacados(), acompanante = destacados.compania[CON_COMPANIA.indexOf(pagina)];
