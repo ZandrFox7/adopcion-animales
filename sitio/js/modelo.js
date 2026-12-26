@@ -151,18 +151,21 @@ export class Animales {
       quedan = quedan.filter(a => a !== animal);
       return animal;
     };
-    // Delante de las letras negras se ven mejor los de pelaje claro; al centro, uno en primer plano.
-    const claro = a => a.recorte?.claridad > 95;
-    const centro = tomar(a => claro(a) && a.recorte.cortado_abajo && a.recorte.proporcion < 0.8);
-    const deCuerpo = a => claro(a) && !a.recorte.cortado_abajo && a.recorte.proporcion < 0.7;
-    const lado = tomar(deCuerpo);
-    // Los hermanos de camada son casi iguales: a los lados van dos de distinto pelaje.
-    const distinto = a => deCuerpo(a) && Math.abs(a.recorte.claridad - lado.recorte?.claridad) > 25;
-    const portada = [lado, centro, tomar(distinto)].filter(Boolean);
+    // La portada muestra uno a la vez, en grande: solo retratos de cerca, y el primero de pelaje claro.
     const cerca = a => a.recorte?.cortado_abajo;
+    const retrato = a => cerca(a) && a.recorte.proporcion < 0.8;
+    // Los hermanos de camada son casi iguales: en cada grupo van de distinto pelaje.
+    const variados = (cantidad, margen, sirve) => {
+      const grupo = [];
+      while (grupo.length < cantidad && quedan.length) {
+        grupo.push(tomar(a => sirve(a, grupo.length) && grupo.every(o => Math.abs(a.recorte.claridad - o.recorte?.claridad) > margen)));
+      }
+      return grupo;
+    };
+    const portada = variados(3, 25, (a, puesto) => retrato(a) && (puesto > 0 || a.recorte.claridad > 95));
     // compania: quienes acompañan los encabezados de las otras páginas.
     const compania = [tomar(cerca), tomar(cerca), tomar(cerca)];
-    return { portada, compania, hoy: quedan.slice(0, 4) };
+    return { portada, compania, hoy: variados(4, 12, a => a.recorte) };
   }
 
   // Quién ilustra una entrada al buscador: de un albergue, que no salga ya más arriba
