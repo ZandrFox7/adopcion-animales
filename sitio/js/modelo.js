@@ -198,7 +198,13 @@ export class Animales {
     const compania = [tomar(retrato), tomar(retrato)];
     const deHoy = variados(5);
     // guia: quien ilustra los pasos para adoptar.
-    return { portada, compania, hoy: deHoy, guia: tomar(a => a.recorte && !a.recorte.cortado_abajo) };
+    const guia = tomar(a => a.recorte && !a.recorte.cortado_abajo);
+    // ayuda: los tres de la portada de Ayudar, siempre con silueta y el de primer plano al centro.
+    const angosto = a => a.recorte && a.recorte.proporcion < 0.8;
+    const medio = tomar(quedan.some(retrato) ? retrato : a => angosto(a) && a.recorte.cortado_abajo);
+    const alLado = () => tomar(quedan.some(deCuerpo) ? deCuerpo : angosto);
+    const ayuda = [alLado(), medio, alLado()].filter(a => a?.recorte);
+    return { portada, compania, hoy: deHoy, guia, ayuda };
   }
 
   // Algunos de un grupo para mostrar en Inicio: de albergues y sin repetir a los de la portada. Cambian cada día.

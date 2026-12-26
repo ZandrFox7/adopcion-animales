@@ -111,12 +111,11 @@ export async function copiar(texto, boton) {
 }
 
 // Lo que se envía para que alguien conozca a un animal: solo con los datos que la fuente publica.
-export function presentacion({ nombre, edad, ciudad }) {
+function presentacion({ nombre, edad, ciudad }) {
   const datos = [edad && `tiene ${edad.texto.toLowerCase()}`, ciudad && `está en ${ciudad}`].filter(Boolean).join(' y ');
   return `${nombre} busca un hogar. ${datos && `${mayus(datos)}. `}Mira su publicación:`;
 }
-export const paraCompartir = animal => `${presentacion(animal)} ${animal.url}`;
-export const porWhatsApp = animal => `https://wa.me/?text=${encodeURIComponent(paraCompartir(animal))}`;
+export const porWhatsApp = animal => `https://wa.me/?text=${encodeURIComponent(`${presentacion(animal)} ${animal.url}`)}`;
 
 // Los guardados, en un solo mensaje para la familia. Hasta 20, para que el enlace no sea larguísimo.
 export const listaPorWhatsApp = animales => 'https://wa.me/?text=' + encodeURIComponent([

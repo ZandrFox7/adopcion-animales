@@ -1,5 +1,5 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, presentacion, paraCompartir, LUGAR } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
 
 // Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
 const GRUPOS = [
@@ -22,13 +22,18 @@ export function mostrarPie(fecha, fuentes) {
   }));
 }
 
-// Inicio: tres siluetas delante de la palabra; la más grande, al centro.
-export function mostrarPortada(animales, total, fuentes, mayores) {
+// Tres siluetas delante de la palabra; la más grande, al centro.
+export function mostrarSiluetas(animales) {
   $('siluetas').replaceChildren(...animales.map(a => {
     const li = nodo('li');
     li.append(figura(a, a.nombre, true));
     return li;
   }));
+}
+
+// Inicio: la portada y lo que hay hoy, en cifras.
+export function mostrarPortada(animales, total, fuentes, mayores) {
+  mostrarSiluetas(animales);
   $('resumen').textContent = `${cuantos(total)} de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
   $('cifras').replaceChildren(...[[total, 'animales buscan casa'], [fuentes, 'albergues y sitios reunidos'], [mayores, 'tienen 8 años o más'], [1, 'vez al día se actualiza']].map(([n, texto]) => {
     const li = nodo('li');
@@ -141,76 +146,19 @@ export function prepararCopia() {
     e.currentTarget));
 }
 
-// Ayudar: se elige a uno de tres, que aparece en grande, y se ve el mensaje que se enviará.
-// "grupos" son los tríos que se van mostrando.
-export function mostrarDifundir(grupos) {
-  const caja = $('difundir'), leyenda = caja.firstElementChild, grande = document.querySelector('#t-compartir .p-animal');
-  let turno = 0, elegido;
-  const elegir = animal => {
-    elegido = animal;
-    grande.replaceChildren(silueta(animal, true));
-    $('mensaje').replaceChildren(`${presentacion(animal)} `, nodo('span', new URL(animal.url).host.replace(/^www\./, '')));
-    $('enviar').href = porWhatsApp(animal);
-  };
-  const otros = botonNuevo('', 'otros', () => {
-    turno++;
-    mostrar();
-    caja.querySelector('input').focus({ preventScroll: true });
-  });
-  otros.append(icono('M20 11a8 8 0 0 0-14.500-3.500L4 9M4 4v5h5M4 13a8 8 0 0 0 14.500 3.500L20 15M20 20v-5h-5'), nodo('span', 'Ver otros'));
-  function mostrar() {
-    const grupo = grupos[turno % grupos.length];
-    caja.replaceChildren(leyenda, ...grupo.map((a, i) => {
-      const label = nodo('label'), radio = nodo('input'), cara = nodo('span');
-      Object.assign(radio, { type: 'radio', name: 'difundir', value: a.id, checked: !i });
-      radio.addEventListener('change', () => elegir(a));
-      cara.append(foto(a));
-      label.append(radio, cara, nodo('b', a.nombre));
-      return label;
-    }), ...(grupos.length > 1 ? [otros] : []));
-    elegir(grupo[0]);
-  }
-  $('copiar-mensaje').addEventListener('click', e => copiar(paraCompartir(elegido), e.currentTarget));
-  mostrar();
+// Ayudar: animales del listado, cada uno con su botón para enviarlo por WhatsApp.
+export function mostrarDifundir(animales) {
+  $('difundir').replaceChildren(...animales.map(a => {
+    const li = tarjeta(a), enviar = enlace('', 'boton claro', porWhatsApp(a));
+    Object.assign(enviar, { target: '_blank', rel: 'noopener', ariaLabel: `Enviar a ${a.nombre} por WhatsApp` });
+    enviar.append(nodo('span', 'Enviar'), icono('M21 4 10.500 14.500M21 4l-6.500 17-4-6.500L4 10.500 21 4Z'));
+    li.append(enviar);
+    return li;
+  }));
 }
 
-// Los demás paneles de Ayudar, cada uno con un animal.
-export function mostrarEnPaneles(animales) {
-  for (const [i, caja] of [...document.querySelectorAll('.panel:not(#t-compartir) .p-animal')].entries()) {
-    if (animales[i]) caja.replaceChildren(silueta(animales[i], true));
-  }
-}
-
-// Un solo panel abierto a la vez. Cada uno tiene su enlace: ayudar.html#t-donar.
-export function abrirPanel(id) {
-  const elegido = document.querySelector(`.panel[id="${CSS.escape(id)}"]`);
-  if (!elegido) return;
-  for (const panel of document.querySelectorAll('.panel')) {
-    panel.classList.toggle('abierto', panel === elegido);
-    panel.querySelector('h2 button').setAttribute('aria-expanded', panel === elegido);
-  }
-}
-// Uno debajo de otro, al cerrarse el de arriba el elegido subiría fuera de la pantalla: se va adonde quedará su título.
-function acercar(panel) {
-  const caja = panel.parentElement;
-  if (getComputedStyle(caja).flexDirection !== 'column') return;
-  const antes = [...caja.children].slice(0, [...caja.children].indexOf(panel)).filter(p => p.offsetParent).length;
-  const margen = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-  scrollTo({ top: caja.getBoundingClientRect().top + scrollY - margen + antes * (5.75 * parseFloat(getComputedStyle(document.documentElement).fontSize) + parseFloat(getComputedStyle(caja).gap)) });
-}
-export function prepararPaneles() {
-  for (const boton of document.querySelectorAll('.panel h2 button')) {
-    const { id } = boton.closest('.panel');
-    boton.addEventListener('click', () => {
-      if (boton.ariaExpanded === 'true') return;
-      abrirPanel(id);
-      history.replaceState(history.state, '', `#${id}`);
-      acercar(boton.closest('.panel'));
-    });
-  }
-  const seguir = () => abrirPanel(location.hash.slice(1));
-  addEventListener('hashchange', seguir);
-  seguir();
+export function mostrarFormas(animales) {
+  for (const [i, caja] of document.querySelectorAll('.f-foto').entries()) if (animales[i]) caja.append(foto(animales[i], { grande: true }));
 }
 
 // La silueta que acompaña el encabezado de una página. Si partes.js ya la puso, solo falta que abra la ficha.
