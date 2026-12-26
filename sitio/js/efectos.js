@@ -92,8 +92,7 @@ function esperar(elementos, tipo) {
 }
 
 function alBajar() {
-  esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.albergue, .ayudas, #resultados')), 'titulo');
-  esperar(todos('.asomados svg'), 'asomo');
+  esperar(todos('main h2, .invita h2').filter(h => !h.closest('.albergue, .ayudas, #resultados')), 'titulo');
   esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .mensaje, details, .ayudas > li, .tambien, .pareja .boton'), 'bloque');
   esperar(todos('#difundir .figura'), 'asomo');
 }
@@ -112,11 +111,10 @@ function listado(lista) {
 }
 
 export function animar() {
-  const $ = id => document.getElementById(id), subir = $('subir'), autor = document.querySelector('.autor');
+  const $ = id => document.getElementById(id), subir = $('subir'), pie = document.querySelector('footer');
   const mirar = porCuadro(() => {
-    subir.classList.toggle('visible', scrollY > innerHeight);
-    // Al final de la página se aparta para no tapar la última línea del pie.
-    subir.classList.toggle('alto', autor.getBoundingClientRect().top < innerHeight - 30);
+    // Al llegar al pie se retira, para no tapar sus enlaces.
+    subir.classList.toggle('visible', scrollY > innerHeight && pie.getBoundingClientRect().top > innerHeight - 90);
   });
   addEventListener('scroll', mirar, { passive: true });
   subir.addEventListener('click', () => scrollTo({ top: 0, behavior: quieto.matches ? 'instant' : 'smooth' }));

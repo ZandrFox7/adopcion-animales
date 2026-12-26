@@ -48,7 +48,7 @@ function seguirDireccion() {
 const paginas = {
   inicio({ portada }) {
     const fuentes = modelo.porFuente();
-    vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
+    vista.mostrarPortada(portada, modelo.lista.length, fuentes.length, modelo.contar({}, 'edad', '8-mas'));
     vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
     vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 5, portada) }));
     vista.mostrarFuentes(fuentes);

@@ -22,13 +22,18 @@ export function mostrarPie(fecha, fuentes) {
 }
 
 // Inicio: tres siluetas delante de la palabra; la más grande, al centro.
-export function mostrarPortada(animales, total, fuentes) {
+export function mostrarPortada(animales, total, fuentes, mayores) {
   $('siluetas').replaceChildren(...animales.map(a => {
     const li = nodo('li');
     li.append(figura(a, a.nombre, true));
     return li;
   }));
   $('resumen').textContent = `${cuantos(total)} de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
+  $('cifras').replaceChildren(...[[total, 'animales buscan casa'], [fuentes, 'albergues y sitios reunidos'], [mayores, 'tienen 8 años o más'], [1, 'vez al día se actualiza']].map(([n, texto]) => {
+    const li = nodo('li');
+    li.append(nodo('b', n), nodo('span', texto));
+    return li;
+  }));
 }
 
 // contar(filtros) dice cuántos animales hay con lo elegido, antes de cambiar de página.
@@ -78,11 +83,10 @@ const deFuente = fuente => `animales.html?${new URLSearchParams({ fuente })}`;
 
 export function mostrarFuentes(fuentes) {
   $('fuentes').replaceChildren(...fuentes.map(({ fuente, cuantos: n, particular, cara }) => {
-    const li = nodo('li'), a = enlace('', '', deFuente(fuente)), arco = nodo('span', '', 'arco');
-    // Las fotos de particulares no van en Inicio: en su lugar se dice qué son.
-    if (particular || !cara) arco.append(icono(HUELLA), particular ? nodo('span', 'Avisos de personas') : '');
-    else arco.append(foto(cara));
-    a.append(arco, nodo('b', fuente), nodo('small', cuantos(n)));
+    const li = nodo('li'), a = enlace('', '', deFuente(fuente)), rostro = nodo('span', '', 'rostro');
+    // Las fotos de particulares no van en Inicio: debajo se dice qué son.
+    rostro.append(particular || !cara ? icono(HUELLA) : foto(cara));
+    a.append(rostro, nodo('b', fuente), nodo('small', particular ? `${cuantos(n)}, avisos de personas` : cuantos(n)), flecha());
     li.append(a);
     return li;
   }));
@@ -105,8 +109,9 @@ export function mostrarAlbergues(fuentes) {
     }
     if (particular) quien.append(nodo('p', 'Aquí publican personas, no un albergue.', 'nota'));
     fotos.append(...muestra.map(retrato));
-    const ver = enlace('', 'boton primario', deFuente(fuente)), fuera = enlace('Su sitio', 'boton claro', sitio);
+    const ver = enlace('', '', deFuente(fuente)), fuera = enlace('Su sitio', '', sitio);
     ver.append(nodo('span', `Ver ${cuantos(n)}`), flecha());
+    fuera.append(icono('M8 16 17 7M9.500 7H17v7.500'));
     Object.assign(fuera, { target: '_blank', rel: 'noopener', ariaLabel: `Su sitio: ${fuente}` });
     acciones.append(ver, fuera);
     quien.append(acciones);
