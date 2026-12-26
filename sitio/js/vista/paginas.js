@@ -14,11 +14,37 @@ export function mostrarPie(fecha, fuentes) {
   $('origenes').textContent = `${fuentes.join(', ')}.`;
 }
 
-// Inicio: tres siluetas delante de la palabra; la más grande, al centro.
+// El animal en grande con su tarjeta; todo junto abre la ficha.
+function protagonista(animal) {
+  const li = nodo('li'), boton = botonNuevo('', 'protagonista', () => abrir(animal, boton)), tarjeta = nodo('span', '', 'presenta');
+  tarjeta.append(nodo('b', animal.nombre), nodo('span', [animal.edad?.texto, animal.sexo?.toLowerCase()].filter(Boolean).join(', ')),
+    nodo('span', animal.fuente), flecha());
+  boton.append(silueta(animal, true), tarjeta);
+  li.append(boton);
+  return li;
+}
+
+// Inicio: un protagonista a la vez. Las caras pequeñas cambian quién está delante.
 export function mostrarPortada(animales, total, fuentes) {
-  $('siluetas').replaceChildren(...animales.map(a => {
+  const grandes = animales.map(protagonista);
+  const caras = animales.map((a, i) => {
+    const boton = botonNuevo('', 'cara', () => elegir(i));
+    boton.ariaLabel = `Ver a ${a.nombre}`;
+    boton.append(silueta(a, true));
+    return boton;
+  });
+  function elegir(elegido) {
+    for (const [i, li] of grandes.entries()) {
+      li.classList.toggle('activo', i === elegido);
+      li.inert = i !== elegido;
+      caras[i].ariaPressed = i === elegido;
+    }
+  }
+  elegir(0);
+  $('protagonistas').replaceChildren(...grandes);
+  $('caras').replaceChildren(...caras.map(cara => {
     const li = nodo('li');
-    li.append(figura(a, a.nombre, true));
+    li.append(cara);
     return li;
   }));
   $('resumen').textContent = `${cuantos(total)} de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
