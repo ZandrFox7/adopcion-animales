@@ -171,6 +171,10 @@ input[type=search]{width:100%;height:56px;padding:0 16px 0 52px;border:1.5px sol
 .encabezado p{max-width:44ch;margin-top:16px;font-size:1.1875rem;line-height:1.45}
 .encabezado.negro p{color:#d8d5d0}
 #compania{position:absolute;right:clamp(10px,4vw,60px);bottom:0;width:36%;height:calc(100% + clamp(28px,3.4vw,52px));clip-path:inset(-20px 0 0)}
+#compania{display:block}
+/* Si la foto llega después que la página, entra desde abajo junto con el nombre */
+#compania .figura :is(img,b){transition:scale .6s var(--suave),opacity .3s,transform .7s var(--suave),background-color .25s,color .25s,translate .4s var(--suave)}
+#compania .espera :is(img,b){opacity:0;transform:translateY(40px)}
 #compania .figura{translate:calc(var(--mx,0)*10px) calc(max(0,var(--my,0))*8px);transition:translate .9s var(--suave)}
 #compania::before{content:"";position:absolute;left:50%;bottom:-34%;width:88%;aspect-ratio:1;translate:calc(-50% - var(--mx,0)*14px) 0;transition:translate .9s var(--suave);border-radius:50%;background:var(--naranja)}
 .naranja #compania::before{background:var(--naranja-claro)}

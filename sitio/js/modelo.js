@@ -79,6 +79,12 @@ function intercalar(animales) {
     .map(x => x.a);
 }
 
+// Siluetas que salieron con un pedazo del fondo, una mano o una parte cortada. De ellos se usa la foto completa.
+const RECORTES_MALOS = new Set(['wuf:celeste', 'wuf:osita', 'wuf:negrita-2', 'wuf:patona']);
+
+// Cambia una vez al día, igual que los animales destacados.
+export const hoy = () => Math.floor(Date.now() / 864e5);
+
 export class Animales {
   lista = [];
   actualizado = null;
@@ -97,6 +103,7 @@ export class Animales {
         antiguo: esAntiguo(a, this.actualizado),
         // En Wukta publican particulares y algunas fotos son afiches con su teléfono.
         particular: a.fuente === 'Wukta',
+        recorte: RECORTES_MALOS.has(a.id) ? null : a.recorte,
         buscarNombre: indice([a.nombre]),
         buscar: indice([a.nombre, a.especie, a.sexo, a.tamanos, a.ciudad, a.fuente,
           a.descripcion, a.personalidad, a.compatibilidad, a.salud]),
@@ -142,7 +149,7 @@ export class Animales {
 
   // Animales que se ven fuera del listado: cambian cada día y son solo de albergues.
   // Van primero los que tienen la silueta recortada; si faltan, se completa con fotos.
-  destacados(dia = Math.floor(Date.now() / 864e5)) {
+  destacados(dia = hoy()) {
     const girar = lista => lista.map((_, i) => lista[(dia * 3 + i) % lista.length]);
     const aptos = this.lista.filter(a => a.foto && a.especie && a.edad && a.descripcion.length > 60 && !a.particular && !a.antiguo);
     let quedan = [...girar(aptos.filter(a => a.recorte)), ...girar(aptos.filter(a => !a.recorte))];
@@ -153,7 +160,8 @@ export class Animales {
     };
     // Delante de las letras negras se ven mejor los de pelaje claro; al centro, uno en primer plano.
     const claro = a => a.recorte?.claridad > 95;
-    const centro = tomar(a => claro(a) && a.recorte.cortado_abajo && a.recorte.proporcion < 0.8);
+    const retrato = a => claro(a) && a.recorte.cortado_abajo && a.recorte.proporcion < 0.8;
+    const centro = tomar(retrato);
     const deCuerpo = a => claro(a) && !a.recorte.cortado_abajo && a.recorte.proporcion < 0.7;
     const lado = tomar(deCuerpo);
     // Los hermanos de camada son casi iguales: a los lados van dos de distinto pelaje.
@@ -167,9 +175,8 @@ export class Animales {
       }
       return grupo;
     };
-    const cerca = a => a.recorte?.cortado_abajo;
-    // compania: quienes acompañan los encabezados de las otras páginas.
-    const compania = [tomar(cerca), tomar(cerca), tomar(cerca)];
+    // compania: quienes acompañan los encabezados de las otras páginas. También claros: dos son negros.
+    const compania = [tomar(retrato), tomar(retrato), tomar(retrato)];
     return { portada, compania, hoy: variados(4) };
   }
 

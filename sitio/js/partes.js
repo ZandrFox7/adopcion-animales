@@ -130,6 +130,24 @@
       alPoner?.(this.firstElementChild);
     }
   });
+  // El animal del encabezado se elige con los datos del día, que tardan en llegar. Desde la segunda página
+  // que se visita ya se sabe quién es (lo anota controlador.js) y aparece junto con el encabezado.
+  customElements.define('sitio-compania', class extends HTMLElement {
+    connectedCallback() {
+      let nota;
+      try {
+        nota = JSON.parse(localStorage.getItem('compania'));
+      } catch { /* sin almacenamiento, lo pone el controlador */ }
+      const animal = nota?.dia === Math.floor(Date.now() / 864e5) && nota.animales[pagina];
+      if (!animal || this.firstChild) return;
+      const boton = document.createElement('button'), img = new Image(), nombre = document.createElement('b');
+      Object.assign(boton, { type: 'button', className: 'figura' }).dataset.animal = animal.id;
+      Object.assign(img, { className: 'silueta', alt: '', fetchPriority: 'high', src: animal.foto });
+      nombre.textContent = `Conoce a ${animal.nombre}`;
+      boton.append(img, nombre);
+      this.append(boton);
+    }
+  });
   parte('sitio-cargador', conCargador && CARGADOR, seguirCarga);
   parte('sitio-cabecera', CABECERA);
   parte('sitio-pie', PIE);

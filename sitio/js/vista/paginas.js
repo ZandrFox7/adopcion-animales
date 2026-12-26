@@ -104,9 +104,20 @@ export function mostrarAlbergues(fuentes) {
   }));
 }
 
-// La silueta que acompaña el encabezado de una página.
+// La silueta que acompaña el encabezado de una página. Si partes.js ya la puso, solo falta que abra la ficha.
 export function mostrarCompania(animal) {
-  if (animal) $('compania').replaceChildren(figura(animal, `Conoce a ${animal.nombre}`, true));
+  const caja = $('compania'), puesta = caja.firstElementChild;
+  if (puesta?.dataset.animal === animal.id) {
+    puesta.addEventListener('click', () => abrir(animal, puesta));
+    return;
+  }
+  const nueva = figura(animal, `Conoce a ${animal.nombre}`, true), img = nueva.querySelector('img');
+  // El nombre espera a la foto, para que lleguen juntos.
+  if (!img.complete) {
+    nueva.classList.add('espera');
+    for (const fin of ['load', 'error']) img.addEventListener(fin, () => nueva.classList.remove('espera'));
+  }
+  caja.replaceChildren(nueva);
 }
 
 export function mostrarFallo(reintentar) {
