@@ -118,16 +118,16 @@ const paginas = {
     const conSilueta = [...new Set([...hoy, ...modelo.lista])].filter(a => a.recorte && !a.antiguo);
     const trios = Array.from({ length: Math.floor(conSilueta.length / 3) }, (_, i) => conSilueta.slice(i * 3, i * 3 + 3));
     vista.mostrarDifundir(trios.length ? trios : [hoy.slice(0, 3)]);
-    vista.mostrarCaras(modelo.porFuente());
+    vista.mostrarEnPaneles(conSilueta.slice(3).filter(a => a.recorte.proporcion < 0.85));
   },
 };
 
 // Las páginas con un animal en el encabezado, en el orden de "compania".
-const CON_COMPANIA = ['albergues', 'como-adoptar', 'ayudar'];
+const CON_COMPANIA = ['albergues', 'como-adoptar'];
 
 // Anota a los animales de los otros encabezados y trae sus fotos, para que ya estén al cambiar de página.
 function adelantar(compania) {
-  const listos = compania.map((a, i) => [CON_COMPANIA[i], a]).filter(([, a]) => a?.recorte);
+  const listos = CON_COMPANIA.map((p, i) => [p, compania[i]]).filter(([, a]) => a?.recorte);
   try {
     localStorage.setItem('compania', JSON.stringify({
       dia: hoy(),
@@ -142,13 +142,14 @@ async function iniciar() {
   avance(1);
   vista.prepararDudas();
   vista.prepararCopia();
-  if (pagina === 'ayudar') vista.prepararFormas();
+  if (pagina === 'ayudar') vista.prepararPaneles();
   try {
     await modelo.cargar();
   } catch (e) {
     console.error(e);
     if (pagina === 'animales') (await import('./vista/buscador.js')).mostrarFallo(recargar);
     else vista.mostrarFallo(recargar);
+    if (pagina === 'ayudar' && !location.hash) vista.abrirPanel('t-apadrinar'); // compartir necesita a los animales
     avance(5);
     return;
   }
