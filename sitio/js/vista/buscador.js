@@ -1,5 +1,5 @@
 // Vista: la página Animales, con su barra de filtros y su lista.
-import { $, cuantos, nodo, botonNuevo, enlace, foto, icono, tarjeta } from './piezas.js';
+import { $, cuantos, nodo, botonNuevo, enlace, foto, icono, tarjeta, listaPorWhatsApp } from './piezas.js';
 
 export const FILTROS = ['q', 'especie', 'edad', 'tamano', 'sexo', 'ciudad', 'fuente'];
 const GRUPOS = {
@@ -262,7 +262,7 @@ export function mostrarIdos(idos, quitar) {
 
 // contar(campo, valor) dice cuántos animales quedarían al cambiar solo ese filtro.
 // sinIndicar: por cada dato pedido, cuántos quedan fuera porque su fuente no lo publica.
-export function mostrarLista(animales, total, { tandas, contar, ejemplo, sinIndicar }) {
+export function mostrarLista(animales, total, { tandas, contar, ejemplo, sinIndicar, sugeridos }) {
   const f = leerFiltros(), n = animales.length;
   const activos = FILTROS.filter(c => f[c]);
   const nombre = c => c === 'q' ? `“${f.q}”` : f[c] === 'sin-dato' ? `${GRUPOS[c].titulo} sin indicar` : GRUPOS[c].opciones[f[c]];
@@ -286,7 +286,12 @@ export function mostrarLista(animales, total, { tandas, contar, ejemplo, sinIndi
   $('limpiar').hidden = !activos.length;
   $('quitar-todos').hidden = !activos.length;
   // Sin nadie guardado todavía, los filtros no tienen qué filtrar.
-  document.body.classList.toggle('sin-guardados', !n && !!f.guardados && !activos.length);
+  const sinGuardados = !n && !!f.guardados && !activos.length;
+  document.body.classList.toggle('sin-guardados', sinGuardados);
+  $('sugeridos').hidden = !sinGuardados;
+  $('sugeridos').lastElementChild.replaceChildren(...sinGuardados ? sugeridos().map(a => tarjeta(a)) : []);
+  $('enviar-guardados').hidden = !f.guardados || !n;
+  if (f.guardados && n) $('enviar-guardados').href = listaPorWhatsApp(animales);
   $('salir-guardados').hidden = !f.guardados || !n && !activos.length;
   const uno = f.ver === 'uno' && n > 0;
   document.querySelector('.orden').hidden = $('vistas').hidden = n < 2;
@@ -315,7 +320,7 @@ export function mostrarLista(animales, total, { tandas, contar, ejemplo, sinIndi
 
   $('vacio').hidden = !!n;
   if (n) return;
-  if (f.guardados && !activos.length) {
+  if (sinGuardados) {
     $('vacio').replaceChildren(nodo('h3', 'Aquí estarán los que te gusten'),
       nodo('p', 'Toca el corazón de un animal para guardarlo y compararlo después. Se guarda solo en este navegador.'),
       enlace('Ver todos los animales', 'boton primario', 'animales.html'));

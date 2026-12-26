@@ -113,6 +113,11 @@ export async function copiar(texto, boton) {
 export const porWhatsApp = animal => 'https://wa.me/?text=' +
   encodeURIComponent(`${animal.nombre} busca un hogar. Mira su publicación: ${animal.url}`);
 
+// Los guardados, en un solo mensaje para la familia. Hasta 20, para que el enlace no sea larguísimo.
+export const listaPorWhatsApp = animales => 'https://wa.me/?text=' + encodeURIComponent([
+  animales.length === 1 ? 'Me gustó este animal en adopción:' : 'Me gustaron estos animales en adopción:',
+  ...animales.slice(0, 20).map(a => `${a.nombre}, en ${a.fuente}: ${a.url}`)].join('\n\n'));
+
 // "hembra, pequeña". La edad va aparte, sobre la foto.
 export const rasgosDe = a => [a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
   .filter(Boolean).join(', ').toLowerCase();

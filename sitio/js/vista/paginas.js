@@ -14,8 +14,9 @@ export function mostrarPie(fecha, fuentes) {
   $('fecha').textContent = `Actualizado el ${fecha.toLocaleString('es-PE', { timeZone: 'America/Lima', dateStyle: 'long', timeStyle: 'short' })}`;
   $('origenes').replaceChildren(...fuentes.map(({ fuente, cuantos: n }) => {
     const li = nodo('li'), a = enlace(fuente, '', deFuente(fuente));
-    a.append(nodo('small', n));
-    a.ariaLabel = `${fuente}, ${cuantos(n)}`;
+    const total = nodo('small', n);
+    total.append(nodo('span', cuantos(n).replace(/^\d+/, ''), 'oculto'));
+    a.append(' ', total);
     li.append(a);
     return li;
   }));

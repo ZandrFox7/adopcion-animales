@@ -15,6 +15,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="tipografia/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="tipografia/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="animales.json" as="fetch" crossorigin>
@@ -63,20 +65,22 @@
     <h2 id="cuenta" tabindex="-1">Cargando animales…</h2>
     <p id="cuenta-voz" class="oculto" role="status"></p>
     <button type="button" class="enlace" id="quitar-todos" hidden>Quitar filtros</button>
-    <a class="enlace" id="salir-guardados" href="animales.html" hidden>Ver todos los animales</a>
-    <label class="orden"><span>Ordenar</span><select name="orden" form="filtros">
+    <label class="orden"><span>Ordenar</span><select name="orden" aria-label="Ordenar" form="filtros">
       <option value="">Mezcla de albergues</option><option value="jovenes">Más jóvenes primero</option><option value="mayores">Mayores primero</option><option value="nombre">Nombre, de la A a la Z</option>
     </select></label>
     <fieldset class="segmento" id="vistas"><legend class="oculto">Cómo verlos</legend>
       <label><input type="radio" name="ver" value="" form="filtros" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Todos juntos</span></label>
       <label><input type="radio" name="ver" value="uno" form="filtros"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16H7zM3.500 7v10M20.500 7v10"/></svg>Uno a uno</span></label>
     </fieldset>
+    <p class="de-guardados"><a class="enlace" id="enviar-guardados" target="_blank" rel="noopener" hidden>Enviar por WhatsApp</a>
+      <a class="enlace" id="salir-guardados" href="animales.html" hidden>Ver todos</a></p>
   </div>
   <div id="elegidos"></div>
   <p id="idos" hidden></p>
   <ul id="lista" class="tarjetas" aria-busy="true"><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li><li class="espera"></li></ul>
   <section id="baraja" aria-label="Uno a uno" hidden></section>
   <div id="vacio" hidden></div>
+  <section id="sugeridos" aria-labelledby="t-sugeridos" hidden><h2 id="t-sugeridos">Para empezar, conoce a estos</h2><ul class="tarjetas"></ul></section>
   <div id="mas" hidden><p id="van"></p><progress id="avance" aria-hidden="true"></progress><button type="button" class="boton primario"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></i></button></div>
   <div id="sin-datos"></div>
 </div>

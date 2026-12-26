@@ -51,7 +51,7 @@ typography:
 
 El resultado se dice en una frase ("12 perras pequeñas en Lima"), con "Quitar filtros" al lado. Se ve de dos formas: "Todos juntos", el listado por tandas de filas completas con "Ver más", o "Uno a uno", una carta grande con lo que el animal cuenta de sí. Se pasa al siguiente con las flechas, el teclado o deslizando la carta, y detrás asoman los que siguen. Deslizar solo avanza o retrocede: no descarta ni guarda a nadie. La forma de ver y los filtros quedan en la dirección, para compartirla o volver.
 
-Los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
+Los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa. La lista de guardados se puede enviar por WhatsApp, porque adoptar se decide en familia. Si aún no hay ninguno, la página propone a cinco animales (cuatro en el celular) en vez de quedar vacía.
 
 **Conoce a algunos.** En Inicio, cinco pestañas subrayadas (botones en el celular) (menos de 1 año, de 1 a 7, 8 o más, gatos y Lima) cambian a los animales: uno en grande, con su silueta, sus datos y lo que cuenta de sí, y los demás en las tarjetas del listado. Un enlace lleva a todos los de ese grupo. Cambian cada día, son solo de albergues y se evita mostrar juntos a hermanos casi idénticos (`algunos` en `sitio/js/modelo.js`).
 
@@ -79,7 +79,7 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Ventanas.** La ficha y los filtros comparten el mismo fondo oscuro desenfocado, las esquinas de los paneles, botón de cerrar arriba a la derecha y botones de acción siempre a la vista abajo. Solo se desliza el texto, entre la barra y los botones, con una barra delgada separada del borde. En la ficha, la foto va en su propio marco y la ventana toma su forma: se ve entera, con la firma de quien la tomó, y si sobra espacio lo llena la misma foto desenfocada. Al bajar, el nombre pasa a la barra. En el celular, al deslizar la foto se pasa al siguiente animal.
 
-**Preloader.** El perro del logo sale desde abajo, luego el gato, y el perro le da palmadas mientras las huellas se pintan de durazno. Cada huella es un avance real: datos leídos, página dibujada y fotos listas. Aparece una sola vez, al llegar al sitio; no al recargar ni entre una página y otra. A zandro le pareció que la web demoraba (2026-12-26), y casi toda la espera era esta pantalla: ahora se va apenas la página está dibujada, no espera a las fotos más de medio segundo y nunca pasa de 3.
+**Preloader.** Sobre el celeste de la portada, el perro y el gato del logo se asoman delante del mismo sol durazno que acompaña a los animales. Un anillo alrededor marca el avance real: datos leídos, página dibujada y fotos listas. Al completarse, los dos se esconden y la página se abre desde ese círculo. Zandro pidió mejorarlo (2026-12-26); antes eran huellas sobre fondo blanco y una cortina. Aparece una sola vez, al llegar al sitio; no al recargar ni entre una página y otra. A zandro le pareció que la web demoraba (2026-12-26), y casi toda la espera era esta pantalla: ahora se va apenas la página está dibujada, no espera a las fotos más de medio segundo y nunca pasa de 3.
 
 **Desplazamiento.** La rueda del mouse mueve la página con inercia (`sitio/js/rueda.js`): cada muesca suma distancia y se recorre frenando, también dentro de la ficha y de los filtros. El panel táctil, el dedo, el teclado y la barra conservan su movimiento normal, y si alguno interviene, toma el control.
 
@@ -88,6 +88,10 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 **Al pasar el cursor.** Todo lo que se puede tocar responde, y despacio: zandro pidió que ningún efecto se sienta rápido. Los colores tardan 0,45 s, lo que se mueve 0,75 s y las fotos 1,1 s, con una curva que arranca y termina suave (`--calma`). Los tiempos están juntos al inicio del CSS; no se escriben otros sueltos. El relleno sube desde abajo y cubre el botón; una línea oscura sigue al cursor por el menú; la tarjeta sube y muestra dos líneas de su descripción. Los animales recortados siguen un poco al cursor. Lo elegido se desliza de una opción a otra.
 
 **Movimiento.** Al entrar a Inicio suben la palabra, el círculo y los animales. Entre páginas el contenido se funde y la cabecera se queda quieta. La foto elegida crece hasta la ficha, y el siguiente animal entra desde el lado hacia el que se avanza. En pantallas táctiles no se pierde nada, y todo se desactiva, también la inercia, si la persona pide menos movimiento.
+
+**Fotos.** Se guardan en WebP, en dos tamaños: 480 px para el listado y 960 px para la ficha. Pesan 43 % menos que en JPEG y se ven igual.
+
+**Accesibilidad.** Cada enlace y control tiene nombre también cuando en el celular solo se ve su icono o su palabra corta. Para revisarlo, axe-core en las seis páginas, la ficha y el panel de filtros.
 
 **Contenido.** La página no gestiona adopciones: cada ficha lleva a la publicación original; su botón dice a quién se va a ver y en qué sitio ("Ver a Crazy en WUF"), con el icono de salida y una línea que explica qué se hace allí. Lo que la fuente no publica se dice en una línea ("Voz Animal no indica su ciudad"), sin recuadros vacíos, y al filtrar se avisa cuántos animales quedan fuera por no indicar ese dato. Los avisos de más de seis meses van al final, con su mes sobre la foto y un aviso en durazno bajo el nombre en la ficha. Las cifras se cuentan en los datos del día; no se inventan cifras, testimonios ni requisitos.
 

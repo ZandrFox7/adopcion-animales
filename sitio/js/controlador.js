@@ -8,7 +8,7 @@ import { animar } from './efectos.js';
 
 const modelo = new Animales();
 const pagina = document.documentElement.dataset.pagina;
-const avance = huellas => document.dispatchEvent(new CustomEvent('avance', { detail: huellas }));
+const avance = pasos => document.dispatchEvent(new CustomEvent('avance', { detail: pasos }));
 const recargar = () => location.reload();
 // Se cumple cuando ya no hay un preloader delante de la página.
 const descubierta = () => new Promise(seguir => {
@@ -73,6 +73,7 @@ const paginas = {
         contar: (campo, valor) => modelo.contar(filtros, campo, valor),
         ejemplo: (campo, valor) => modelo.ejemplo(filtros, campo, valor),
         sinIndicar: modelo.sinIndicar(filtros),
+        sugeridos: () => modelo.algunos({}, 5),
       });
       buscador.mostrarIdos(filtros.guardados ? guardados.todos().filter(g => !modelo.buscarPorId(g.id)) : [], ids => guardados.quitar(ids));
       ponerVecinos(animales);
@@ -99,6 +100,8 @@ const paginas = {
     guardar(dibujar(tandaPedida()));
     buscador.mostrarRetirado(location.hash.startsWith('#animal=') && !direccion.animal());
     buscador.alFiltrar(refrescar);
+    // Al guardar al primero desde los sugeridos, la página pasa a mostrar los guardados.
+    guardados.alCambiar(() => { if (document.body.classList.contains('sin-guardados') && guardados.cuantos()) refrescar(); });
     buscador.alPedirMas(() => guardar(dibujar(tandas + 1, true)));
     addEventListener('popstate', () => {
       if (location.search === dibujada) return;
