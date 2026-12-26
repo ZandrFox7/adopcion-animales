@@ -33,7 +33,7 @@
 <sitio-cabecera></sitio-cabecera>
 
 <main id="contenido">
-<header class="encabezado naranja"><div class="ancho">
+<header class="encabezado tono"><div class="ancho">
   <h1>Cómo adoptar</h1>
   <sitio-compania id="compania"></sitio-compania>
   <div class="bajada"><p>De verlo aquí a llevarlo a casa: tres pasos, las preguntas que conviene hacer y las dudas más comunes.</p></div>
@@ -50,31 +50,25 @@
   </div>
 </section>
 
-<section class="franja blanca" aria-labelledby="t-preguntas">
-  <div class="ancho dos">
+<section class="franja blanca" aria-label="Preguntas y dudas">
+  <div class="ancho pareja">
     <div><h2 id="t-preguntas">Pregunta antes de decidir</h2>
-      <p>Cópialas y envíalas a quien publicó al animal.</p>
+      <ul class="preguntar">
+        <li>¿Sigue disponible?</li>
+        <li>¿Qué requisitos piden para adoptar?</li>
+        <li>¿Cómo se lleva con niños y con otros animales?</li>
+        <li>¿Está vacunado y esterilizado?</li>
+        <li>¿Necesita algún cuidado especial?</li>
+      </ul>
       <button type="button" class="boton primario" id="copiar"><span role="status">Copiar las preguntas</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></i></button></div>
-    <ul class="preguntar">
-      <li>¿Sigue disponible?</li>
-      <li>¿Qué requisitos piden para adoptar?</li>
-      <li>¿Cómo se lleva con niños y con otros animales?</li>
-      <li>¿Está vacunado y esterilizado?</li>
-      <li>¿Necesita algún cuidado especial?</li>
-    </ul>
-  </div>
-</section>
-
-<section class="franja" aria-labelledby="t-dudas">
-  <div class="ancho dos dudas">
-    <div><h2 id="t-dudas">Dudas comunes</h2></div>
-    <div class="lista-dudas">
-    <details name="dudas" open><summary>¿Esta web entrega a los animales?</summary><p>No. Solo reúne lo que publican albergues, fundaciones y personas. La adopción se coordina con quien publicó.</p></details>
-    <details name="dudas"><summary>¿Cómo sé si sigue disponible?</summary><p>Pregunta a quien lo publicó. La lista se actualiza una vez al día, así que puede haber encontrado hogar hace poco.</p></details>
-    <details name="dudas"><summary>¿Por qué algunas fichas tienen pocos datos?</summary><p>Mostramos solo lo que cada fuente publica. Si no indica la edad, el tamaño o la ciudad, la ficha lo dice.</p></details>
-    <details name="dudas"><summary>¿Qué es un aviso de más de seis meses?</summary><p>Uno que sigue publicado desde hace tiempo. Van al final de la lista, con su fecha, porque el animal quizá ya tiene casa.</p></details>
-    <details name="dudas"><summary>¿Cuánto cuesta adoptar?</summary><p>Lo define cada albergue o persona. Pregúntalo junto con los requisitos.</p></details>
-    </div>
+    <div class="dudas"><h2 id="t-dudas">Dudas comunes</h2>
+      <div class="lista-dudas">
+      <details name="dudas" open><summary>¿Esta web entrega a los animales?</summary><p>No. Solo reúne lo que publican albergues, fundaciones y personas. La adopción se coordina con quien publicó.</p></details>
+      <details name="dudas"><summary>¿Cómo sé si sigue disponible?</summary><p>Pregunta a quien lo publicó. La lista se actualiza una vez al día, así que puede haber encontrado hogar hace poco.</p></details>
+      <details name="dudas"><summary>¿Por qué algunas fichas tienen pocos datos?</summary><p>Mostramos solo lo que cada fuente publica. Si no indica la edad, el tamaño o la ciudad, la ficha lo dice.</p></details>
+      <details name="dudas"><summary>¿Qué es un aviso de más de seis meses?</summary><p>Uno que sigue publicado desde hace tiempo. Van al final de la lista, con su fecha, porque el animal quizá ya tiene casa.</p></details>
+      <details name="dudas"><summary>¿Cuánto cuesta adoptar?</summary><p>Lo define cada albergue o persona. Pregúntalo junto con los requisitos.</p></details>
+      </div></div>
   </div>
 </section>
 </main>
