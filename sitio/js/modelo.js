@@ -132,7 +132,7 @@ export class Animales {
         ciudades: [...new Set(animales.map(a => a.ciudad).filter(Boolean))],
         particular: animales[0].particular,
         sitio: new URL(animales[0].url).origin,
-        muestra: animales.filter(a => a.foto).slice(0, 4),
+        muestra: animales.filter(a => a.foto).slice(0, 3),
       };
     }).sort((a, b) => b.cuantos - a.cuantos);
   }
@@ -185,15 +185,15 @@ export class Animales {
     return { portada, compania, hoy: deHoy, guia: tomar(a => a.recorte && !a.recorte.cortado_abajo) };
   }
 
-  // Quién ilustra una entrada al buscador: de un albergue, que no salga ya más arriba
-  // y con una foto de ambiente, porque las de estudio tienen el fondo blanco.
-  representante(filtro, usados) {
-    const libres = this.filtrar(filtro).filter(a => a.foto && !a.particular && !a.antiguo && !usados.includes(a));
-    const conEspecie = libres.filter(a => a.especie), aptos = conEspecie.length ? conEspecie : libres;
-    // Las tiras son altas y angostas: con una foto vertical se ve al animal casi entero.
-    const ambiente = aptos.filter(a => !a.recorte), hasta = tope => ambiente.filter(a => a.proporcion <= tope);
-    const lista = [hasta(0.76), hasta(1), ambiente, aptos].find(l => l.length) ?? [];
-    return lista[Math.floor(lista.length / 2)];
+  // Algunos de un grupo para mostrar en Inicio: de albergues y sin repetir a los de la portada. Cambian cada día.
+  algunos(filtro, cantidad, usados = [], dia = hoy()) {
+    const aptos = this.filtrar(filtro).filter(a => a.foto && !a.particular && !a.antiguo && !usados.includes(a));
+    const turno = aptos.map((_, i) => aptos[(dia * cantidad + i) % aptos.length]);
+    // Los hermanos de camada son casi iguales: si hay otros, no van juntos.
+    const parecidos = (a, b) => a.fuente === b.fuente && a.recorte && b.recorte && Math.abs(a.recorte.claridad - b.recorte.claridad) < 12;
+    const grupo = [];
+    for (const a of turno) if (grupo.length < cantidad && !grupo.some(b => parecidos(a, b))) grupo.push(a);
+    return [...grupo, ...turno.filter(a => !grupo.includes(a))].slice(0, cantidad);
   }
 
   // De la misma especie y etapa; si no hay, solo de la misma especie.

@@ -23,8 +23,8 @@
   const SECCIONES = [
     ['inicio', './', 'Inicio', 'Inicio', 'M3.500 11 12 4l8.500 7M6 9.500V20h12V9.500M10 20v-5.500h4V20'],
     ['animales', 'animales.html', 'Animales', 'Animales', 'M12 12.500c-2.800 0-5.200 2.600-5.200 4.900 0 1.600 1.200 2.600 2.700 2.600 1 0 1.600-.4 2.500-.4s1.500.4 2.500.4c1.500 0 2.700-1 2.700-2.600 0-2.300-2.400-4.900-5.200-4.900ZM3 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0M7.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M13.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M17.600 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0'],
-    ['albergues', 'albergues.html', 'Albergues', 'Albergues', 'M4 20V9.500L12 4l8 5.500V20zM12 17s-3.500-2-3.500-4.500a1.900 1.900 0 0 1 3.500-1 1.900 1.900 0 0 1 3.500 1C15.500 15 12 17 12 17Z'],
     ['como-adoptar', 'como-adoptar.html', 'Cómo adoptar', 'Adoptar', 'M9 4h6v3H9zM15 5.500h3.500V20h-13V5.500H9M8.800 12.500l2 2 4.200-4.500'],
+    ['albergues', 'albergues.html', 'Albergues', 'Albergues', 'M4 20V9.500L12 4l8 5.500V20zM12 17s-3.500-2-3.500-4.500a1.900 1.900 0 0 1 3.500-1 1.900 1.900 0 0 1 3.500 1C15.500 15 12 17 12 17Z'],
     ['ayudar', 'ayudar.html', 'Ayudar', 'Ayudar', 'M3 12.500h3v8H3zM6 13.500h3.500l3.500 1.800c1.500.8 1 2.700-.700 2.700H9.500M13.500 17l5.200-2.600c1.900-.9 3.100 1.300 1.500 2.500L14.500 21H9l-3-1M14 10.500s-3.700-2-3.700-4.700A1.950 1.950 0 0 1 14 5a1.950 1.950 0 0 1 3.700.8c0 2.700-3.700 4.700-3.700 4.700Z'],
   ];
   const marca = '<a class="marca" href="./"><img src="logo.svg" alt="Animales en adopción, ir al inicio" width="215" height="54"></a>';
@@ -87,7 +87,7 @@
         <p>Perros y gatos que publican albergues y sitios de adopción del Perú, reunidos en un solo lugar.</p></div>
       <div><h3>Buscar</h3><ul>${enlaces([['animales.html?especie=perro', 'Perros'], ['animales.html?especie=gato', 'Gatos'],
         ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más']])}</ul></div>
-      <div><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
+      <div class="publican"><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
     </div>
     <div class="creditos"><p id="fecha">Se actualiza cada día.</p><p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
     <a class="autor" href="https://toca.pe/" target="_blank" rel="noopener"><span>Web creada por <b>toca.pe</b></span><i>${svg('M8 16 17 7M9.500 7H17v7.500')}</i></a>

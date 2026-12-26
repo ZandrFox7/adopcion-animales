@@ -46,17 +46,11 @@ function seguirDireccion() {
 }
 
 const paginas = {
-  async inicio({ portada, hoy }) {
-    const { mostrarEscenario } = await import('./vista/escenario.js');
-    const usados = [...portada, ...hoy], fuentes = modelo.porFuente();
+  inicio({ portada }) {
+    const fuentes = modelo.porFuente();
     vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
     vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
-    mostrarEscenario(hoy);
-    vista.mostrarEntradas(filtro => {
-      const animal = modelo.representante(filtro, usados);
-      usados.push(animal);
-      return { cuantos: modelo.filtrar(filtro).length, animal };
-    });
+    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 4, portada) }));
     vista.mostrarFuentes(fuentes);
   },
 

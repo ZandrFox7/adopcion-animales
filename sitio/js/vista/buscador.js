@@ -27,6 +27,7 @@ const NINGUNO = Object.fromEntries(FILTROS.map(f => [f, '']));
 export const NADA = { ...NINGUNO, guardados: '', orden: '' };
 
 const form = $('filtros'), barra = $('grupos');
+const ANCHA = matchMedia('(min-width:961px)'); // con los filtros al costado de la lista
 const radios = campo => [...form.elements].filter(e => e.type === 'radio' && (!campo || e.name === campo));
 let omitidos = [];
 
@@ -53,12 +54,12 @@ export function ponerFiltros(valores = {}) {
 }
 
 // Dibuja los filtros. Las ciudades y las fuentes dependen de los datos.
-// En pantallas anchas cada grupo es un botón que despliega sus opciones; en el celular van todos en un panel.
+// En pantallas anchas están siempre a la vista, al costado de la lista; en el celular van en un panel.
 export function mostrarOpciones({ ciudad, fuente }) {
   for (const c of ciudad) GRUPOS.ciudad.opciones[c] = c;
   GRUPOS.ciudad.opciones['sin-dato'] = 'Sin indicar';
   for (const f of fuente) GRUPOS.fuente.opciones[f] = f;
-  const grupos = Object.entries(GRUPOS).map(([campo, { titulo, opciones }]) => {
+  const [especie, ...otros] = Object.entries(GRUPOS).map(([campo, { titulo, opciones }]) => {
     const deEspecie = campo === 'especie', lista = nodo('fieldset', '', deEspecie ? 'segmento' : 'opciones');
     lista.append(nodo('legend', titulo, deEspecie ? 'oculto' : ''), ...Object.entries(opciones).map(([valor, texto]) => {
       const label = nodo('label'), radio = nodo('input'), caja = nodo('span');
@@ -69,63 +70,14 @@ export function mostrarOpciones({ ciudad, fuente }) {
       label.append(radio, caja);
       return label;
     }));
-    if (deEspecie) return lista;
-    const grupo = nodo('div', '', 'filtro'), boton = botonNuevo('', 'g-boton'), quitar = botonNuevo('', 'g-quitar');
-    grupo.dataset.campo = campo;
+    // Van de dos en dos: si sobra una, "Cualquiera" ocupa toda la línea.
     lista.id = `g-${campo}`;
-    boton.append(nodo('span', titulo), icono('m6 9.500 6 6 6-6').firstChild);
-    boton.setAttribute('aria-expanded', 'false');
-    boton.setAttribute('aria-controls', lista.id);
-    quitar.append(icono('m7 7 10 10M17 7 7 17').firstChild);
-    quitar.hidden = true;
-    grupo.append(boton, quitar, lista);
-    return grupo;
+    lista.classList.toggle('impar', Object.keys(opciones).filter(v => v !== 'sin-dato').length % 2 === 1);
+    return lista;
   });
-  $('especies').replaceChildren(grupos.shift());
-  barra.replaceChildren(...grupos);
+  $('especies').replaceChildren(especie);
+  barra.replaceChildren(...otros);
 }
-
-// ---- Los desplegables de la barra. Solo hay uno abierto, y flotan: no empujan a la lista.
-const abierto = () => barra.querySelector('.abierto');
-
-function cerrarGrupo(volver = false) {
-  const grupo = abierto();
-  if (!grupo) return;
-  grupo.classList.remove('abierto', 'a-la-derecha');
-  const boton = grupo.querySelector('.g-boton');
-  boton.setAttribute('aria-expanded', 'false');
-  if (volver) boton.focus();
-}
-
-function abrirGrupo(grupo) {
-  cerrarGrupo();
-  grupo.classList.add('abierto');
-  grupo.querySelector('.g-boton').setAttribute('aria-expanded', 'true');
-  const lista = grupo.querySelector('.opciones');
-  grupo.classList.toggle('a-la-derecha', lista.getBoundingClientRect().right > document.documentElement.clientWidth - 12);
-  lista.querySelector('input:checked').focus({ preventScroll: true });
-}
-
-barra.addEventListener('click', e => {
-  const grupo = e.target.closest('.filtro');
-  if (e.target.closest('.g-boton')) {
-    if (grupo === abierto()) cerrarGrupo(true);
-    else abrirGrupo(grupo);
-  }
-  // Al elegir con el cursor se cierra; con las flechas del teclado se sigue recorriendo.
-  if (e.target.matches('input') && e.detail) cerrarGrupo(true);
-});
-barra.addEventListener('keydown', e => {
-  if (!abierto() || !['Escape', 'Enter'].includes(e.key) || !e.target.matches('input')) return;
-  e.preventDefault();
-  cerrarGrupo(true);
-});
-barra.addEventListener('focusout', e => {
-  if (e.relatedTarget && !abierto()?.contains(e.relatedTarget)) cerrarGrupo();
-});
-document.addEventListener('pointerdown', e => {
-  if (!abierto()?.contains(e.target)) cerrarGrupo();
-});
 
 export function alFiltrar(accion) {
   $('contenido').addEventListener('input', accion);
@@ -138,13 +90,6 @@ export function alFiltrar(accion) {
     barra.querySelector('input').focus();
   });
   $('quitar-todos').addEventListener('click', () => poner(NINGUNO));
-  barra.addEventListener('click', e => {
-    if (!e.target.closest('.g-quitar')) return;
-    const grupo = e.target.closest('.filtro');
-    ponerFiltros({ [grupo.dataset.campo]: '' });
-    accion();
-    grupo.querySelector('.g-boton').focus();
-  });
   $('sin-datos').addEventListener('click', e => {
     const boton = e.target.closest('button');
     if (boton) poner(omitidos.find(o => o.campo === boton.dataset.campo).filtros);
@@ -163,7 +108,7 @@ export function alPedirMas(accion) {
 
 // Al filtrar con la lista ya avanzada, vuelve al primer resultado.
 export function volverAlInicio() {
-  const tope = document.querySelector('.barra').offsetHeight;
+  const tope = ANCHA.matches ? 0 : document.querySelector('.barra').offsetHeight;
   if ($('resultados').getBoundingClientRect().top < tope - 1) $('resultados').scrollIntoView({ behavior: 'instant' });
 }
 
@@ -262,27 +207,18 @@ export function mostrarLista(animales, total, { tandas, contar, sinIndicar }) {
     if (radio.value || radio.name === 'especie') radio.nextElementSibling.lastChild.textContent = c;
     radio.disabled = !!radio.value && !c && !radio.checked;
   }
-  // El botón de cada grupo dice lo elegido, y a su lado aparece cómo quitarlo.
-  for (const grupo of barra.children) {
-    const c = grupo.dataset.campo, puesto = !!f[c], [boton, quitar] = grupo.children;
-    grupo.classList.toggle('puesto', puesto);
-    boton.firstElementChild.textContent = puesto ? nombre(c) : GRUPOS[c].titulo;
-    boton.ariaLabel = `${GRUPOS[c].titulo}: ${puesto ? nombre(c) : 'cualquiera'}`;
-    quitar.hidden = !puesto;
-    quitar.ariaLabel = `Quitar ${nombre(c)}`;
-  }
   $('activos').textContent = activos.filter(c => c !== 'q' && c !== 'especie').length || '';
   $('cuenta').textContent = !n ? f.guardados && !activos.length ? 'Tus guardados' : 'Sin resultados'
     : activos.length || f.guardados ? frase(n, f) : `${cuantos(total)} buscan casa`;
   $('cuenta-voz').textContent = n ? $('cuenta').textContent : 'Ningún animal coincide'; // el título no puede ser a la vez aviso para lectores de pantalla
   $('limpiar').hidden = !activos.length;
-  $('quitar-todos').hidden = activos.length < 2;
+  $('quitar-todos').hidden = !activos.length;
   // Sin nadie guardado todavía, los filtros no tienen qué filtrar.
   document.body.classList.toggle('sin-guardados', !n && !!f.guardados && !activos.length);
   $('salir-guardados').hidden = !f.guardados || !n && !activos.length;
   document.querySelector('.orden').hidden = n < 2;
   $('ver-panel').textContent = n ? `Ver ${cuantos(n)}` : 'Ningún animal coincide';
-  // En el celular los filtros están dentro del panel: lo elegido se ve, y se quita, aquí.
+  // Lo elegido se ve, y se quita, justo encima de la lista.
   $('elegidos').replaceChildren(...activos.filter(c => c !== 'especie').map(c => {
     const b = botonDeFiltro(nombre(c), c, '', 'elegido');
     b.ariaLabel = `Quitar ${nombre(c)}`;
@@ -325,8 +261,5 @@ form.addEventListener('keydown', e => {
   e.preventDefault();
   paradas.at(e.shiftKey ? -1 : 0).focus();
 });
-// Si la ventana se agranda con el panel abierto, los filtros vuelven a su barra.
-matchMedia('(min-width:961px)').addEventListener('change', e => {
-  cerrarGrupo();
-  if (e.matches && form.matches(':popover-open')) form.hidePopover();
-});
+// Si la ventana se agranda con el panel abierto, los filtros vuelven a su lugar.
+ANCHA.addEventListener('change', () => { if (ANCHA.matches && form.matches(':popover-open')) form.hidePopover(); });
