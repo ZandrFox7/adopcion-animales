@@ -156,10 +156,12 @@ async function iniciar() {
   addEventListener('popstate', seguirDireccion);
   avance(4);
   animar();
-  // El preloader espera las fotos que ya se ven, no las de más abajo.
+  // El preloader espera un momento a las fotos que ya se ven. Con internet lento no: la página se usa mientras llegan.
   const alaVista = [...document.images].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
-  await Promise.allSettled(alaVista.map(i => i.decode()));
+  const llegaron = Promise.allSettled(alaVista.map(i => i.decode()));
+  await Promise.race([llegaron, new Promise(seguir => setTimeout(seguir, 500))]);
   avance(5);
+  await llegaron;
   adelantar(destacados.compania);
 }
 

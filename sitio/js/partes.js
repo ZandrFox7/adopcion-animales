@@ -99,17 +99,16 @@
   const CARGADOR = `<div class="cargador" role="status"><div class="c-escena">${PERSONAJES}</div>
 <p>Buscando a quienes te esperan</p><div class="huellas" aria-hidden="true">${HUELLA.repeat(5)}</div></div>`;
 
-  // El preloader sale al llegar al sitio y al recargar. Entre una página y otra no: sería una espera inventada.
+  // El preloader sale una vez, al llegar al sitio. Al recargar o entre una página y otra no: sería una espera inventada.
   let primera = true;
   try {
     primera = !sessionStorage.getItem('visto');
     sessionStorage.setItem('visto', '1');
   } catch { /* sin almacenamiento, se muestra siempre */ }
-  const conCargador = primera || performance.getEntriesByType('navigation')[0]?.type === 'reload';
-  if (conCargador) raiz.classList.add('cargando');
+  if (primera) raiz.classList.add('cargando');
 
   // El controlador avisa con el evento "avance" cuántas huellas van: datos, dibujo y fotos.
-  // Cada una se marca a su paso, y a los 6 segundos se retira aunque algo no haya respondido.
+  // Cada una se marca a su paso, y a los 3 segundos se retira aunque algo no haya respondido.
   function seguirCarga(caja) {
     const huellas = [...caja.querySelectorAll('.huellas svg')];
     let meta = 1, dadas = 0;
@@ -121,14 +120,14 @@
       setTimeout(() => {
         caja.remove();
         document.dispatchEvent(new Event('descubierto'));
-      }, 1000);
+      }, 560);
     };
     const paso = setInterval(() => {
       if (dadas < meta) huellas[dadas++].classList.add('dada');
       else if (dadas === huellas.length) retirar();
-    }, 160);
+    }, 80);
     document.addEventListener('avance', e => { meta = Math.max(meta, e.detail); });
-    setTimeout(retirar, 6000);
+    setTimeout(retirar, 3000);
   }
 
   const parte = (nombre, html, alPoner) => customElements.define(nombre, class extends HTMLElement {
@@ -156,7 +155,7 @@
       this.append(boton);
     }
   });
-  parte('sitio-cargador', conCargador && CARGADOR, seguirCarga);
+  parte('sitio-cargador', primera && CARGADOR, seguirCarga);
   parte('sitio-cabecera', CABECERA);
   parte('sitio-pie', PIE);
   parte('sitio-ficha', FICHA);

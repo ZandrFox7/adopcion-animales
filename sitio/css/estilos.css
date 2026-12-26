@@ -220,6 +220,7 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .cabezal input{height:3.5rem;border-color:#fff;color:var(--tinta);font-size:1.125rem}.cabezal .busqueda svg{color:var(--tinta)}
 [data-pagina=animales] #cabecera{position:static}html[data-pagina=animales]{scroll-padding-top:0}
 /* Búsquedas rápidas: la cara de un animal del grupo, qué es y cuántos hay */
+#atajos:empty{height:4.125rem} /* su lugar, mientras llegan los datos */
 #atajos{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,.9vw,14px)}
 .atajo{display:flex;align-items:center;gap:12px;width:100%;padding:7px 16px 7px 7px;border-radius:99px;background:rgb(255 255 255/.72);line-height:1.2;transition:background-color var(--t-color),color var(--t-color),translate var(--t-mover) var(--calma)}
 .cara{flex:none;display:grid;place-items:center;width:3.25rem;height:3.25rem;overflow:hidden;border-radius:50%;background:var(--vivo)}
@@ -230,7 +231,7 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 .atajo:disabled{opacity:.55;cursor:default}
 /* Los filtros van en una barra que flota y acompaña al bajar. Cada uno abre sus opciones debajo. */
 .buscador{padding-top:clamp(14px,1.4vw,22px)}
-.barra{position:sticky;top:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:clamp(18px,1.8vw,28px);padding:8px 10px;border-radius:32px;background:#fff;box-shadow:var(--sombra)}
+.barra{position:sticky;top:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;min-height:4.125rem;gap:8px;margin-bottom:clamp(18px,1.8vw,28px);padding:8px 10px;border-radius:32px;background:#fff;box-shadow:var(--sombra)}
 #especies label>span{min-height:2.5rem;padding-inline:14px}#especies svg{width:1.25rem;height:1.25rem}#especies small{display:none}
 .f-boton{display:flex;align-items:center;gap:8px;max-width:13rem;min-height:2.875rem;padding:6px 14px 6px 18px;border-radius:99px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background-color var(--t-color),color var(--t-color)}
 .f-boton span{overflow:hidden;text-overflow:ellipsis}.f-boton svg{display:block;width:1.125rem;height:1.125rem;transition:rotate var(--t-mover) var(--calma)}
@@ -500,10 +501,10 @@ dt{color:var(--tenue);font-size:.9375rem;line-height:1.3}dd{overflow-wrap:anywhe
 .muestra b{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);overflow:hidden;padding:4px 11px;border-radius:99px;background:#fff;font-weight:700;font-size:.875rem;line-height:1.35;white-space:nowrap;text-overflow:ellipsis;transition:background-color var(--t-color),color var(--t-color)}
 
 /* Preloader: el gato aguanta el abrazo mientras las huellas marcan lo que ya cargó */
-.cargador{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:22px;background:#fff;text-align:center;transition:clip-path .7s cubic-bezier(.76,0,.24,1);clip-path:inset(0)}
-.cargador::after{content:"";position:absolute;inset:0;background:var(--vivo);clip-path:inset(100% 0 0);transition:clip-path .45s cubic-bezier(.76,0,.24,1)}
+.cargador{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:22px;background:#fff;text-align:center;transition:clip-path .42s cubic-bezier(.76,0,.24,1);clip-path:inset(0)}
+.cargador::after{content:"";position:absolute;inset:0;background:var(--vivo);clip-path:inset(100% 0 0);transition:clip-path .28s cubic-bezier(.76,0,.24,1)}
 .sale::after{clip-path:inset(0)}
-.sale.cargador{clip-path:inset(0 0 100%);transition-delay:.32s;pointer-events:none}
+.sale.cargador{clip-path:inset(0 0 100%);transition-delay:.12s;pointer-events:none}
 .c-escena{width:min(58vw,260px);border-bottom:4px solid var(--oscuro);overflow:hidden}
 .c-escena svg{display:block;width:100%;height:auto;stroke:none}
 .c-perro,.c-gato{animation:subir .8s var(--suave) backwards}.c-gato{animation-delay:.16s}
@@ -630,7 +631,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   /* Así se adopta: el título y el botón arriba, los pasos debajo */
   .sendero{grid-template-columns:minmax(0,1fr) auto}.sendero .boton{grid-area:1/2}.sendero ol{grid-area:2/1/auto/-1}
 }
-@media(min-width:961px) and (max-width:1180px){#especies svg,.orden>span{display:none}.cara{width:2.625rem;height:2.625rem}.atajo{gap:9px;padding:5px 10px 5px 5px}.atajo b{font-size:1rem}.atajo small{font-size:.8125rem}.f-boton{padding-inline:13px 9px}#lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:961px) and (max-width:1180px){#especies svg,.orden>span{display:none}#atajos:empty{height:3.25rem}.cara{width:2.625rem;height:2.625rem}.atajo{gap:9px;padding:5px 10px 5px 5px}.atajo b{font-size:1rem}.atajo small{font-size:.8125rem}.f-boton{padding-inline:13px 9px}#lista{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Ventana baja: sin el botón, para que el titular no toque la palabra. "Cómo adoptar" sigue en el menú. */
 @container (max-height:560px){.puertas{display:none}}
 @media(max-width:960px){
@@ -741,7 +742,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   #especies small{display:none}
   /* La carta en vertical: la foto arriba y lo esencial debajo */
   .carta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(22rem,100svh - 23rem,38rem)}.c-texto{gap:10px;padding:16px 18px 18px}.c-texto h3{font-size:1.875rem}.c-historia{-webkit-line-clamp:2;font-size:1rem}.c-fuente{display:none}.c-foto img{object-position:50% 45%}.c-texto .boton{width:100%}.carta .rasgos>*{padding:4px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
-  .cara{width:2.75rem;height:2.75rem}.atajo{gap:10px;padding:5px 15px 5px 5px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
+  #atajos:empty{height:3.375rem}.cara{width:2.75rem;height:2.75rem}.atajo{gap:10px;padding:5px 15px 5px 5px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
   #lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .tarjeta{border-radius:20px}.pie{padding:11px 12px 13px}.pie b{font-size:1.25rem}.datos{font-size:.9688rem}.origen{font-size:.875rem}
   .animal>.guardar{right:8px;top:8px}.edad{left:8px;bottom:8px;padding:4px 10px;font-size:.8438rem}.antiguo{left:6px;top:8px;max-width:calc(100% - 12px - 3rem);padding:4px 9px}

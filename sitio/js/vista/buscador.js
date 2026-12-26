@@ -135,7 +135,9 @@ function mostrarAtajos(filtros, contar, ejemplo) {
     letrero.lastChild.textContent = cuantos(n);
     if (cara.dataset.animal === animal?.id) continue;
     cara.dataset.animal = animal?.id || '';
-    cara.replaceChildren(animal ? foto(animal, { pronto: true }) : icono(DIBUJOS.perro));
+    const dibujo = animal ? foto(animal) : icono(DIBUJOS.perro);
+    dibujo.fetchPriority = 'low'; // primero, las fotos del listado
+    cara.replaceChildren(dibujo);
   }
 }
 
