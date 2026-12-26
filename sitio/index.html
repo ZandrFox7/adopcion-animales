@@ -32,7 +32,9 @@
 <main>
 <section class="portada" id="inicio">
   <p class="palabra" aria-hidden="true">Adóptame</p>
-  <div class="escena"><span class="sol"></span><ul id="siluetas" aria-label="Algunos de los animales en adopción"></ul></div>
+  <div class="escena"><span class="sol"></span><ul id="siluetas" aria-label="Algunos de los animales en adopción"></ul>
+    <div id="fallo" role="alert" hidden><h2>No pudimos cargar los animales</h2><p>Revisa tu conexión a internet.</p>
+      <button type="button" class="boton primario" id="reintentar">Intentar de nuevo</button></div></div>
   <div class="lema">
     <h1>Alguien ya te está <em>esperando</em></h1>
     <p id="resumen">Perros y gatos de albergues y sitios de adopción del Perú, en un solo lugar.</p>
@@ -88,8 +90,13 @@
     <div id="resultados">
       <div class="barra">
         <label class="busqueda"><span class="oculto">Buscar por nombre o palabra</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <input name="q" type="search" form="filtros" placeholder="Nombre o palabra" autocomplete="off"></label>
+          <input name="q" type="search" form="filtros" placeholder="Gato, Lima…" autocomplete="off"></label>
         <button type="button" class="boton claro" id="abrir-filtros" popovertarget="filtros">Filtros <span id="activos"></span></button>
+      </div>
+      <div id="especies" role="group" aria-label="Especie">
+        <button type="button" data-valor="">Todos <small></small></button>
+        <button type="button" data-valor="perro">Perros <small></small></button>
+        <button type="button" data-valor="gato">Gatos <small></small></button>
       </div>
       <p id="retirado" role="status" hidden>El animal de ese enlace ya no está publicado. Puede que haya encontrado hogar. Aquí tienes a los demás.</p>
       <h3 id="cuenta" role="status" tabindex="-1">Cargando animales…</h3>
@@ -187,7 +194,8 @@
     <dl id="d-datos"></dl>
     <div id="d-otros"><h3>También podrían encajar contigo</h3><ul id="parecidos"></ul></div>
     <div class="d-acciones">
-      <a class="boton primario" id="d-url" target="_blank" rel="noopener"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+      <p id="d-salida"></p>
+      <a class="boton primario" id="d-url" target="_blank" rel="noopener" aria-describedby="d-salida"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></svg></i></a>
       <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp">Compartir</a>
     </div>
   </div>

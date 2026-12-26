@@ -23,7 +23,10 @@ const direccion = {
 
 function dibujar() {
   const filtros = vista.filtros();
-  vista.mostrarLista(modelo.filtrar(filtros), modelo.lista.length, (campo, valor) => modelo.contar(filtros, campo, valor));
+  vista.mostrarLista(modelo.filtrar(filtros), modelo.lista.length, {
+    contar: (campo, valor) => modelo.contar(filtros, campo, valor),
+    sinIndicar: modelo.sinIndicar(filtros),
+  });
 }
 
 function filtrar() {

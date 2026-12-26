@@ -4,8 +4,8 @@ const FILTROS = ['q', 'especie', 'edad', 'tamano', 'sexo', 'ciudad', 'fuente'];
 const GRUPOS = {
   especie: { titulo: 'Especie', opciones: { '': 'Todas', perro: 'Perros', gato: 'Gatos', 'sin-dato': 'Sin indicar' } },
   edad: { titulo: 'Edad', opciones: { '': 'Todas', 'menos-1': 'Menos de 1 año', '1-7': 'De 1 a 7 años', '8-mas': '8 años o más', 'sin-dato': 'Sin indicar' } },
-  tamano: { titulo: 'Tamaño', opciones: { '': 'Todos', pequeño: 'Pequeño', mediano: 'Mediano', grande: 'Grande' } },
-  sexo: { titulo: 'Sexo', opciones: { '': 'Todos', Hembra: 'Hembra', Macho: 'Macho' } },
+  tamano: { titulo: 'Tamaño', opciones: { '': 'Todos', pequeño: 'Pequeño', mediano: 'Mediano', grande: 'Grande', 'sin-dato': 'Sin indicar' } },
+  sexo: { titulo: 'Sexo', opciones: { '': 'Todos', Hembra: 'Hembra', Macho: 'Macho', 'sin-dato': 'Sin indicar' } },
   ciudad: { titulo: 'Ciudad', opciones: { '': 'Todas' } },
   fuente: { titulo: 'Publicado por', opciones: { '': 'Todos' } },
 };
@@ -24,9 +24,10 @@ const CAMPOS = {
 };
 const form = $('filtros'), ficha = $('ficha'), carrusel = $('carrusel');
 const mayus = t => t ? t[0].toUpperCase() + t.slice(1) : '';
+const DATOS = { especie: 'especie', edad: 'edad', tamano: 'tamaño', sexo: 'sexo', ciudad: 'ciudad' };
 const cuantos = n => `${n} ${n === 1 ? 'animal' : 'animales'}`;
 
-let visibles = [], mostrados = 0, primeroAntiguo = -1, abierto = null, alAbrir = () => {}, alCerrar = () => {};
+let visibles = [], mostrados = 0, primeroAntiguo = -1, abierto = null, omitidos = [], alAbrir = () => {}, alCerrar = () => {};
 
 // Siempre textContent: los textos vienen de otro sitio y nunca deben tratarse como HTML.
 function nodo(etiqueta, texto, clase) {
@@ -169,7 +170,10 @@ function llenarFicha(animal, parecidos) {
     }));
   $('d-aviso').textContent = avisoDeFecha(animal);
   $('d-aviso').classList.toggle('alerta', animal.antiguo);
-  $('d-url').firstElementChild.textContent = `${animal.particular ? 'Ver aviso' : 'Adoptar'} en ${animal.fuente}`;
+  $('d-url').firstElementChild.textContent = `Ver ${animal.particular ? 'aviso' : `a ${animal.nombre}`} en ${animal.fuente}`;
+  $('d-salida').textContent = animal.particular
+    ? 'Se abre su aviso. Allí contactas a quien publicó.'
+    : 'Se abre su sitio. Allí coordinas la adopción.';
   const original = animal.url.startsWith('https://') ? animal.url : '#', otras = (animal.fotos?.length || 0) - 1;
   $('d-url').href = $('d-fotos').href = original;
   $('d-fotos').hidden = otras < 1;
@@ -220,7 +224,11 @@ export const vista = {
     for (const f of FILTROS) {
       if (valores[f] === undefined) continue;
       if (f === 'q') form.elements.q.value = valores.q;
-      else for (const r of form.querySelectorAll(`[name=${f}]`)) r.checked = r.value === (valores[f] in GRUPOS[f].opciones ? valores[f] : '');
+      else for (const r of form.querySelectorAll(`[name=${f}]`)) {
+        r.checked = r.value === (valores[f] in GRUPOS[f].opciones ? valores[f] : '');
+        // El formulario no cuenta las opciones apagadas, y con los filtros nuevos esta puede tener animales.
+        if (r.checked) r.disabled = false;
+      }
     }
   },
 
@@ -246,7 +254,18 @@ export const vista = {
     $('animales').addEventListener('input', accion);
     form.addEventListener('submit', e => { e.preventDefault(); document.activeElement.blur(); });
     const poner = valores => { this.ponerFiltros(valores); accion(); $('cuenta').focus({ preventScroll: true }); };
-    for (const zona of [$('vacio'), $('sin-datos'), $('elegidos')]) {
+    // Perro o gato, a la vista en pantallas chicas. No mueve el foco, para poder comparar.
+    $('especies').addEventListener('click', e => {
+      const boton = e.target.closest('button');
+      if (!boton) return;
+      this.ponerFiltros({ especie: boton.dataset.valor });
+      accion();
+    });
+    $('sin-datos').addEventListener('click', e => {
+      const boton = e.target.closest('button');
+      if (boton) poner(omitidos.find(o => o.campo === boton.dataset.campo).filtros);
+    });
+    for (const zona of [$('vacio'), $('elegidos')]) {
       zona.addEventListener('click', e => {
         const boton = e.target.closest('button');
         if (boton?.dataset.campo) poner({ [boton.dataset.campo]: boton.dataset.valor });
@@ -351,6 +370,8 @@ export const vista = {
   mostrarError(reintentar) {
     document.body.classList.add('sin-datos');
     $('cuenta').textContent = '';
+    $('fallo').hidden = false;
+    $('reintentar').addEventListener('click', reintentar);
     $('lista').replaceChildren();
     $('lista').removeAttribute('aria-busy');
     $('vacio').replaceChildren(nodo('h3', 'No se pudo cargar la lista'),
@@ -359,7 +380,8 @@ export const vista = {
   },
 
   // contar(campo, valor) dice cuántos animales quedarían al cambiar solo ese filtro.
-  mostrarLista(animales, total, contar) {
+  // sinIndicar: por cada dato pedido, cuántos quedan fuera porque su fuente no lo publica.
+  mostrarLista(animales, total, { contar, sinIndicar }) {
     visibles = animales;
     mostrados = 0;
     primeroAntiguo = animales.findIndex(a => a.antiguo);
@@ -380,13 +402,17 @@ export const vista = {
       b.ariaLabel = `Quitar ${nombre(c)}`;
       return b;
     }), ...(activos.length > 1 ? [botonNuevo('Quitar todos', 'enlace')] : []));
-    // No indicar la ciudad o la edad no es no cumplir: se avisa cuántos quedan fuera por eso.
-    $('sin-datos').replaceChildren(...['ciudad', 'edad'].filter(c => f[c] && f[c] !== 'sin-dato').flatMap(c => {
-      const otros = contar(c, 'sin-dato');
-      if (!otros) return [];
-      const p = nodo('p', `${otros === 1 ? '1 animal más no indica' : `${otros} animales más no indican`} su ${c}. `);
-      p.append(this.botonDeFiltro('Verlos', c, 'sin-dato', 'enlace'));
-      return [p];
+    for (const b of $('especies').children) {
+      b.setAttribute('aria-pressed', b.dataset.valor === f.especie);
+      b.lastElementChild.textContent = contar('especie', b.dataset.valor);
+    }
+    omitidos = sinIndicar;
+    $('sin-datos').replaceChildren(...omitidos.map(({ campo, cuantos: otros }) => {
+      const p = nodo('p', `${otros === 1 ? '1 animal más no indica' : `${otros} animales más no indican`} su ${DATOS[campo]}. `);
+      const b = this.botonDeFiltro(otros === 1 ? 'Verlo' : 'Verlos', campo, 'sin-dato', 'enlace');
+      b.ariaLabel = `${b.textContent}: no ${otros === 1 ? 'indica' : 'indican'} su ${DATOS[campo]}`;
+      p.append(b);
+      return p;
     }));
     $('lista').removeAttribute('aria-busy');
     $('lista').replaceChildren();

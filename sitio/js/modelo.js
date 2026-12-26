@@ -1,6 +1,29 @@
 // Modelo: carga los animales y los filtra. No toca la página.
 const plano = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+// Palabras del buscador que piden un dato de la ficha: "gato" son los gatos,
+// no los perros cuya descripción habla de gatos.
+const TERMINOS = {
+  especie: {
+    perro: 'perro perros perra perras perrito perritos perrita perritas can canes',
+    gato: 'gato gatos gata gatas gatito gatitos gatita gatitas michi michis',
+  },
+  edad: { 'menos-1': 'cachorro cachorros cachorra cachorras cachorrito cachorritos cachorrita cachorritas' },
+  sexo: { Hembra: 'hembra hembras', Macho: 'macho machos' },
+  tamano: {
+    pequeño: 'pequeno pequenos pequena pequenas chico chicos chica chicas',
+    mediano: 'mediano medianos mediana medianas',
+    grande: 'grande grandes',
+  },
+};
+const SIGNIFICADO = new Map(Object.entries(TERMINOS).flatMap(([campo, valores]) =>
+  Object.entries(valores).flatMap(([valor, palabras]) => palabras.split(' ').map(p => [p, { campo, valor }]))));
+const CAMPOS = ['especie', 'edad', 'tamano', 'sexo', 'ciudad', 'fuente'];
+const SIN_PESO = new Set('a al con de del el en la las lo los o para por que tamano un una y'.split(' '));
+const palabras = t => plano(t).split(/[^a-z0-9]+/).filter(Boolean);
+// Con un espacio delante de cada palabra, " ana" encuentra "Ana" y no "mañana".
+const indice = textos => ` ${palabras(textos.flat().join(' ')).join(' ')}`;
+
 const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'se', 'oct', 'nov', 'dic'];
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 
@@ -36,6 +59,13 @@ function esAntiguo({ publicado }, hoy) {
   return new Date(`${publicado.length === 7 ? `${publicado}-28` : publicado}T12:00:00`) < limite;
 }
 
+// Lo que la fuente publicó en un campo que se puede filtrar, siempre como lista.
+const datosDe = (a, campo) => [{ edad: a.grupoEdad, tamano: a.tamanos }[campo] ?? a[campo] ?? []].flat();
+const cumple = (a, campo, valor) => {
+  const datos = datosDe(a, campo);
+  return datos.length ? datos.includes(valor) : valor === 'sin-dato';
+};
+
 // Reparte las fuentes a lo largo de la lista, para que ningún albergue quede siempre al final.
 function intercalar(animales) {
   const total = {}, vistos = {};
@@ -67,7 +97,9 @@ export class Animales {
         antiguo: esAntiguo(a, this.actualizado),
         // En Wukta publican particulares y algunas fotos son afiches con su teléfono.
         particular: a.fuente === 'Wukta',
-        buscar: plano([a.nombre, a.descripcion, a.personalidad, a.compatibilidad, a.salud].join(' ')),
+        buscarNombre: indice([a.nombre]),
+        buscar: indice([a.nombre, a.especie, a.sexo, a.tamanos, a.ciudad, a.fuente,
+          a.descripcion, a.personalidad, a.compatibilidad, a.salud]),
       };
     }));
     // Los avisos de más de seis meses van siempre al final, también al filtrar.
@@ -129,15 +161,41 @@ export class Animales {
     return [...grupo.slice(desde), ...grupo.slice(0, desde)].slice(0, cantidad);
   }
 
-  filtrar({ q = '', especie = '', edad = '', sexo = '', tamano = '', ciudad = '', fuente = '' }) {
-    const texto = plano(q.trim());
+  // Separa lo escrito en datos de la ficha ("gata", "Lima") y palabras sueltas.
+  interpretar(q) {
+    const pedidos = {}, sueltas = [], ciudades = this.ciudades().map(plano);
+    for (const p of palabras(q).filter(p => !SIN_PESO.has(p))) {
+      const { campo, valor } = SIGNIFICADO.get(p) || (ciudades.includes(p) ? { campo: 'ciudad' } : {});
+      if (campo) (pedidos[campo] ||= []).push({ palabra: p, valor });
+      else sueltas.push(p);
+    }
+    return { pedidos, sueltas };
+  }
+
+  filtrar({ q = '', ...campos }) {
+    const { pedidos, sueltas } = this.interpretar(q);
+    const puestos = CAMPOS.filter(c => campos[c]);
     return this.lista.filter(a =>
-      (!especie || (a.especie || 'sin-dato') === especie) &&
-      (!edad || a.grupoEdad === edad) &&
-      (!sexo || a.sexo === sexo) &&
-      (!tamano || a.tamanos.includes(tamano)) &&
-      (!ciudad || (a.ciudad || 'sin-dato') === ciudad) &&
-      (!fuente || a.fuente === fuente) &&
-      (!texto || a.buscar.includes(texto)));
+      puestos.every(c => cumple(a, c, campos[c])) &&
+      sueltas.every(p => a.buscar.includes(` ${p}`)) &&
+      // "perro o gato" acepta cualquiera de los dos. También vale el nombre: hay quien se llama Cachorro.
+      Object.entries(pedidos).every(([campo, terminos]) => terminos.some(({ palabra, valor }) =>
+        campo === 'ciudad' ? a.buscar.includes(` ${palabra}`)
+          : cumple(a, campo, valor) || a.buscarNombre.includes(` ${palabra}`))));
+  }
+
+  // No indicar un dato no es no cumplir: por cada dato pedido, en los filtros o al escribir,
+  // cuántos animales quedan fuera solo porque su fuente no lo publica, y los filtros para verlos.
+  sinIndicar(filtros) {
+    const { pedidos } = this.interpretar(filtros.q || ''), vistos = new Set(this.filtrar(filtros));
+    return ['especie', 'edad', 'tamano', 'sexo', 'ciudad'].flatMap(campo => {
+      const puesto = filtros[campo] && filtros[campo] !== 'sin-dato';
+      if (!puesto && (filtros[campo] || !pedidos[campo])) return [];
+      const quitar = (pedidos[campo] || []).map(t => t.palabra);
+      const otros = { ...filtros, [campo]: 'sin-dato',
+        q: quitar.length ? palabras(filtros.q).filter(p => !quitar.includes(p) && !SIN_PESO.has(p)).join(' ') : filtros.q };
+      const cuantos = this.filtrar(otros).filter(a => !vistos.has(a)).length;
+      return cuantos ? [{ campo, cuantos, filtros: otros }] : [];
+    });
   }
 }
