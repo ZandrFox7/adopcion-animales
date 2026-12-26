@@ -11,7 +11,8 @@ colors:
   acento-grande: "#c66a3e"
   tono: "#fdeadf"
   tono-2: "#e3f0f5"
-  palabra: "#a3cfe0"
+  cielo: "#d3e9f1"
+  palabra: "#97c8dc"
 typography:
   titulares: Fredoka
   texto: Nunito
@@ -34,7 +35,7 @@ typography:
 
 **Tipografía.** Fredoka, la letra del logo, para los titulares y los nombres; Nunito para todo lo demás. Las dos son redondeadas, libres (OFL) y se sirven desde `sitio/tipografia/`. Reemplazan a Archivo gruesa y en mayúsculas porque a zandro le pareció que "quiere vender algo" (2026-12-26). Todo va con mayúscula solo al inicio, los titulares grandes con peso medio (500) y sin juntar las letras.
 
-**Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: fondo claro, "Adóptame" en celeste de lado a lado, un círculo durazno y tres animales delante. A la izquierda, el titular con "esperando" en color, la cifra del día y un botón que explica cómo se adopta. El buscador cierra la primera pantalla y es la única entrada al listado: antes había tres que llevaban al mismo sitio. Al centro va un retrato de cerca y a los lados dos animales de cuerpo entero y distinto pelaje.
+**Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: "Adóptame" en celeste de lado a lado, un círculo durazno y tres animales delante. Todo va sobre un escenario celeste (`--cielo`) que termina en curva, y el buscador se apoya en ese borde. Los animales tapan solo la parte baja de las letras, para que la palabra se lea. A la izquierda, el titular con "esperando" en color, la cifra del día y un botón que explica cómo se adopta. El buscador cierra la primera pantalla y es la única entrada al listado: antes había tres que llevaban al mismo sitio. Al centro va un retrato de cerca y a los lados dos animales de cuerpo entero y distinto pelaje.
 
 **Pie.** Cierra la página con el siguiente paso en grande: ver animales o, si la persona ya está en el listado, cómo adoptar. Por eso ninguna página termina con otro aviso igual. Sobre el borde se apoyan las mascotas del logo, que se mueven solo al pasar el cursor. Debajo van búsquedas directas y quiénes publican, con la cantidad del día; las secciones no se repiten, porque ya están en la cabecera o en la barra de abajo. Abajo va solo el nombre (`letras.svg`), porque las mascotas ya están sobre el borde.
 
@@ -42,11 +43,13 @@ typography:
 
 **Animales.** En computadora los filtros están siempre a la vista, en un panel al costado que acompaña al bajar: se elige con un toque, sin abrir nada, y "Quitar todos" los limpia. Por debajo de 960 px quedan a la vista Todos, Perros y Gatos, y el resto sube en un panel desde abajo. El resultado se dice en una frase ("12 perras pequeñas en Lima"). La lista carga por tandas de filas completas con "Ver más", se puede ordenar por edad o por nombre, y los avisos de más de seis meses quedan siempre al final. El corazón guarda animales en el navegador de la persona, sin cuenta; si uno guardado deja de publicarse, se avisa.
 
-**Conoce a algunos.** En Inicio, cinco pestañas (menos de 1 año, de 1 a 7, 8 o más, gatos y Lima) cambian cuatro tarjetas iguales a las del listado, y la última casilla lleva a ver todos los de ese grupo. Cambian cada día, son solo de albergues y se evita mostrar juntos a hermanos casi idénticos (`algunos` en `sitio/js/modelo.js`). Reemplaza a dos secciones: el animal del día en grande y las tiras de entradas al buscador.
+**Conoce a algunos.** En Inicio, cinco pestañas (menos de 1 año, de 1 a 7, 8 o más, gatos y Lima) cambian a los animales: uno en grande, con su silueta, sus datos y lo que cuenta de sí, y los demás en las tarjetas del listado. Un enlace lleva a todos los de ese grupo. Cambian cada día, son solo de albergues y se evita mostrar juntos a hermanos casi idénticos (`algunos` en `sitio/js/modelo.js`).
+
+**Así se adopta.** En Inicio, tres pasos con su dibujo, unidos por un camino punteado: en línea en la computadora y hacia abajo en el celular.
 
 **Encabezados.** Albergues, Cómo adoptar y Ayudar abren con una franja baja: a la izquierda el nombre de la página y para qué sirve; a la derecha, un círculo y un animal. El contenido empieza en la primera pantalla. En el celular el nombre va de lado a lado, y el texto y el animal comparten la línea de abajo.
 
-**Albergues.** En Inicio, tres por línea, con su nombre, cuántos animales tienen y las caras de tres. En su página, tarjetas de tres por línea: arriba tres fotos, después quién es y sus dos botones. El sitio que solo se enlaza (Patitas Felices) va al final, en una tarjeta baja.
+**Albergues.** En Inicio, una puerta en arco por cada uno, todos en una línea (tres por línea en el celular), con la cara de un animal, su nombre y cuántos tienen. Wukta lleva una huella en lugar de foto. En su página, tarjetas de tres por línea: arriba tres fotos, después quién es y sus dos botones. El sitio que solo se enlaza (Patitas Felices) va al final, en una tarjeta baja.
 
 **Cómo adoptar.** Los tres pasos dicen qué hacer con un verbo (Elige, Escribe a quien publicó, Conversa y adopta) y van lado a lado, igual que en Inicio. Cada uno muestra lo que la persona verá, dibujado con un animal del día. Son dibujos, no botones, y por debajo de 600 px se quitan. Debajo, un mensaje listo para enviar, con las preguntas ya escritas y un botón para copiarlo, junto a las dudas comunes. En la ficha el mensaje lleva además el nombre y el enlace del animal.
 
@@ -57,6 +60,10 @@ typography:
 **Secciones que se abren.** Al abrir una se cierra la anterior y la página no se mueve: se reserva el alto de la respuesta más larga (`prepararDudas` en `sitio/js/vista/paginas.js`).
 
 **Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Las que pasan el filtro y aun así se ven mal (con un pedazo del fondo, una mano o una parte cortada) se anotan en `RECORTES_MALOS`, en `sitio/js/modelo.js`. En los encabezados salen solo retratos de cerca y de pelaje claro, para que se distingan de las letras oscuras. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
+
+**El arco.** La media luna de la portada se repite como forma propia del sitio: el arco detrás del animal en grande, las puertas de "Quiénes publican" y las fotos de Albergues. Los encabezados terminan en una curva suave.
+
+**Tarjeta de animal.** Blanca, con la foto dentro. La edad va sobre la foto, porque es lo primero que se compara; debajo, el nombre, el sexo y el tamaño en una línea, y quién lo publica.
 
 **Formas.** Franjas de borde a borde sin radio; fotos de 20 px de radio; tarjetas y ventanas de 28 px; botones de 12 px con la flecha en un cuadro durazno. Datos, filtros y enlaces cortos, en forma de píldora. Los albergues y los pasos van en tarjetas; las demás listas se separan con líneas.
 

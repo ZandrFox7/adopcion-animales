@@ -132,6 +132,8 @@ export class Animales {
         ciudades: [...new Set(animales.map(a => a.ciudad).filter(Boolean))],
         particular: animales[0].particular,
         sitio: new URL(animales[0].url).origin,
+        // Quien tiene silueta sale entero y centrado en su foto: es la cara del albergue en Inicio.
+        cara: animales.findLast(a => a.recorte) || animales.find(a => a.foto),
         muestra: animales.filter(a => a.foto).slice(0, 3),
       };
     }).sort((a, b) => b.cuantos - a.cuantos);

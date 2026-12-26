@@ -1,5 +1,5 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
 
 // Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
 const GRUPOS = [
@@ -48,16 +48,20 @@ export function prepararBusqueda(ciudades, contar) {
   mirar();
 }
 
-// Inicio: se elige un grupo y debajo cambian sus animales. Usa las mismas tarjetas que el listado.
+// Inicio: se elige un grupo y debajo cambian sus animales: uno en grande y los demás en las tarjetas del listado.
 // datos(filtro) da cuántos hay y algunos de ellos.
 export function mostrarGrupos(datos) {
   const caja = $('grupos-inicio');
   const elegir = (filtro, titulo) => {
     const { total, animales } = datos(Object.fromEntries(new URLSearchParams(filtro)));
-    const li = nodo('li', '', 'ver-grupo'), a = enlace('', '', `animales.html?${filtro}`);
-    a.append(nodo('b', `Ver los ${total}`), nodo('span', titulo), flecha());
-    li.append(a);
-    $('conoce').replaceChildren(...animales.map(tarjeta), li);
+    // En grande va uno con silueta; si en el grupo no hay, el primero con su foto. Se evita a los que ya
+    // crecieron y cuya descripción sigue diciendo "tengo 6 meses", porque se lee junto a su edad de hoy.
+    const alDia = a => !(a.edad?.anios >= 1 && /\d\s*mes/i.test(a.descripcion));
+    const grande = animales.find(a => a.recorte && alDia(a)) || animales.find(alDia) || animales[0];
+    $('conoce').replaceChildren(...(grande ? [protagonista(grande)] : []), ...animales.filter(a => a !== grande).map(tarjeta));
+    $('ver-grupo').href = `animales.html?${filtro}`;
+    $('ver-grupo').firstElementChild.textContent = `Ver los ${total}`;
+    $('ver-grupo').ariaLabel = `Ver los ${total}: ${titulo}`;
   };
   caja.append(...GRUPOS.map(([filtro, titulo], i) => {
     const label = nodo('label'), radio = nodo('input');
@@ -69,15 +73,16 @@ export function mostrarGrupos(datos) {
   elegir(...GRUPOS[0]);
 }
 
+const HUELLA = 'M12 12.500c-2.800 0-5.200 2.600-5.200 4.900 0 1.600 1.200 2.600 2.700 2.600 1 0 1.600-.4 2.500-.4s1.500.4 2.500.4c1.500 0 2.700-1 2.700-2.600 0-2.300-2.400-4.900-5.200-4.900ZM3 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0M7.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M13.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M17.600 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0';
 const deFuente = fuente => `animales.html?${new URLSearchParams({ fuente })}`;
 
 export function mostrarFuentes(fuentes) {
-  $('fuentes').replaceChildren(...fuentes.map(({ fuente, cuantos: n, particular, muestra }) => {
-    const li = nodo('li'), a = enlace('', '', deFuente(fuente)), caras = nodo('span', '', 'caras');
+  $('fuentes').replaceChildren(...fuentes.map(({ fuente, cuantos: n, particular, cara }) => {
+    const li = nodo('li'), a = enlace('', '', deFuente(fuente)), arco = nodo('span', '', 'arco');
     // Las fotos de particulares no van en Inicio: en su lugar se dice qué son.
-    if (particular) caras.append(nodo('span', 'Avisos de personas'));
-    else caras.append(...muestra.slice(0, 3).map(animal => foto(animal)));
-    a.append(nodo('b', fuente), nodo('small', cuantos(n)), caras);
+    if (particular || !cara) arco.append(icono(HUELLA), particular ? nodo('span', 'Avisos de personas') : '');
+    else arco.append(foto(cara));
+    a.append(arco, nodo('b', fuente), nodo('small', cuantos(n)));
     li.append(a);
     return li;
   }));

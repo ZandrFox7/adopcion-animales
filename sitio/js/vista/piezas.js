@@ -113,8 +113,8 @@ export async function copiar(texto, boton) {
 export const porWhatsApp = animal => 'https://wa.me/?text=' +
   encodeURIComponent(`${animal.nombre} busca un hogar. Mira su publicación: ${animal.url}`);
 
-// "unos 3 meses, hembra, pequeña"
-export const rasgosDe = a => [a.edad?.texto, a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
+// "hembra, pequeña". La edad va aparte, sobre la foto.
+const rasgosDe = a => [a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
   .filter(Boolean).join(', ').toLowerCase();
 
 export function retrato(animal) {
@@ -138,6 +138,7 @@ export function tarjeta(animal) {
   asoma.append(nodo('span', extracto(animal.descripcion || 'Sin descripción publicada.', 130)));
   asoma.ariaHidden = 'true';
   marco.append(asoma);
+  if (animal.edad) marco.append(nodo('span', mayus(animal.edad.texto), 'edad'));
   if (animal.antiguo) marco.append(nodo('span', `${tipoDeFecha(animal)}: ${mesDe(animal.publicado, 'short')}`, 'antiguo'));
   origen.append(nodo('span', animal.fuente));
   if (animal.ciudad) {
@@ -145,12 +146,32 @@ export function tarjeta(animal) {
     ciudad.prepend(icono(LUGAR));
     origen.append(ciudad);
   }
-  pie.append(nodo('b', animal.nombre), nodo('span', mayus(rasgosDe(animal)) || 'Edad sin indicar', 'datos'), origen);
-  boton.append(marco, pie);
+  pie.append(nodo('b', animal.nombre), nodo('span', mayus(rasgosDe(animal)) || 'Sexo y tamaño sin indicar', 'datos'), origen);
+  // El nombre va primero para quien usa lector de pantalla; a la vista, la foto queda arriba (CSS).
+  boton.append(pie, marco);
+  li.append(boton, corazonDe(animal));
+  return li;
+}
+
+function corazonDe(animal) {
   const corazon = botonNuevo('', 'guardar');
   corazon.append(icono(CORAZON).firstChild);
   ponerGuardar(corazon, animal);
-  li.append(boton, corazon);
+  return corazon;
+}
+
+// Uno en grande: su silueta y lo primero que cuenta de sí. Abre la misma ficha.
+export function protagonista(animal) {
+  const li = nodo('li', '', 'animal protagonista'), boton = botonNuevo('', 'grande', () => abrir(animal, boton));
+  const texto = nodo('span', '', 'presenta'), rasgos = nodo('span', '', 'rasgos');
+  rasgos.append(...[animal.edad?.texto, ...rasgosDe(animal).split(', '), animal.ciudad].filter(Boolean).map(r => nodo('span', mayus(r))));
+  const ver = nodo('span', '', 'boton primario');
+  ver.append(nodo('span', 'Conocer más'), flecha());
+  texto.append(nodo('b', animal.nombre), rasgos, nodo('span', extracto(animal.descripcion || '', 150), 'cuenta-de-si'), ver);
+  const figura = nodo('span', '', 'retrato');
+  figura.append(silueta(animal));
+  boton.append(texto, figura);
+  li.append(boton, corazonDe(animal));
   return li;
 }
 
