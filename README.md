@@ -34,7 +34,7 @@ Las siluetas recortadas de la portada son opcionales. Para crearlas, instala tam
 | `index.html` | Inicio: presenta el sitio y empieza la búsqueda |
 | `animales.html` | Buscar y filtrar entre todos los animales |
 | `albergues.html` | Quién publica y cuántos animales tiene |
-| `como-adoptar.html` | Pasos, mensaje para armar, qué pensar antes y dudas |
+| `como-adoptar.html` | Guía en cuatro pasos con un animal elegido, y dudas |
 | `ayudar.html` | Compartir a un animal, apadrinar, donar o dar tiempo. Los montos están escritos ahí, con la fecha en que se vieron |
 | `404.html` | Dirección que no existe |
 

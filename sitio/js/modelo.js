@@ -188,16 +188,14 @@ export class Animales {
     const portada = [lado, centro, tomar(distinto)].filter(Boolean);
     // compania: quienes acompañan los encabezados de las otras páginas. También claros.
     const compania = [tomar(retrato)];
-    // guia: quien ilustra los pasos para adoptar.
-    const guia = tomar(a => a.recorte && !a.recorte.cortado_abajo);
-    // Los tres de la portada de Ayudar y los de Cómo adoptar: siempre con silueta y el de primer plano al centro.
+    // Los tres de la portada de Ayudar: siempre con silueta y el de primer plano al centro.
     const angosto = a => a.recorte && a.recorte.proporcion < 0.8;
     const trio = () => {
       const medio = tomar(quedan.some(retrato) ? retrato : a => angosto(a) && a.recorte.cortado_abajo);
       const alLado = () => tomar(quedan.some(deCuerpo) ? deCuerpo : angosto);
       return [alLado(), medio, alLado()].filter(a => a?.recorte);
     };
-    return { portada, compania, guia, ayuda: trio(), casa: trio() };
+    return { portada, compania, ayuda: trio() };
   }
 
   // Algunos de un grupo para mostrar en Inicio: de albergues y sin repetir a los de la portada. Cambian cada día.
@@ -209,6 +207,15 @@ export class Animales {
     const grupo = [];
     for (const a of turno) if (grupo.length < cantidad && !grupo.some(b => parecidos(a, b))) grupo.push(a);
     return [...grupo, ...turno.filter(a => !grupo.includes(a))].slice(0, cantidad);
+  }
+
+  // Los que se ofrecen en Cómo adoptar, de a pocos: primero los que tienen silueta. Cambian cada día y cada vuelta trae a los siguientes.
+  paraElegir(filtro, cantidad, vuelta = 0, dia = hoy()) {
+    const girar = lista => lista.map((_, i) => lista[(dia * cantidad + i) % lista.length]);
+    const todos = this.filtrar(filtro).filter(a => a.foto), deAlbergue = todos.filter(a => !a.particular && !a.antiguo);
+    // Los avisos de personas y los de más de seis meses salen al final, cuando ya se vieron los demás.
+    const grupo = [...girar(deAlbergue.filter(a => a.recorte)), ...girar(deAlbergue.filter(a => !a.recorte)), ...todos.filter(a => !deAlbergue.includes(a))];
+    return { animales: grupo.map((_, i) => grupo[(vuelta * cantidad + i) % grupo.length]).slice(0, cantidad), hayMas: grupo.length > cantidad };
   }
 
   // De la misma especie y etapa; si no hay, solo de la misma especie.
