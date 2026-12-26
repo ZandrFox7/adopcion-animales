@@ -65,6 +65,7 @@ export function icono(dibujo) {
   caja.append(svg);
   return caja;
 }
+export const LUGAR = 'M12 21s-7-5.800-7-11.200a7 7 0 0 1 14 0C19 15.200 12 21 12 21ZM9.500 9.800a2.500 2.500 0 1 0 5 0 2.500 2.500 0 1 0-5 0';
 export const flecha = () => icono('M5 12h14m-6-6 6 6-6 6');
 
 // El animal sin fondo. Si no hay recorte, su foto completa: la página nunca depende de ellos.
@@ -97,6 +98,25 @@ const tipoDeFecha = ({ publicado }) => publicado.length === 7 ? 'Foto' : 'Aviso'
 export const antiguedad = a => `${tipoDeFecha(a)} de ${mesDe(a.publicado)}`;
 export { mesDe };
 
+// Copia un texto y lo confirma en el mismo botón.
+export async function copiar(texto, boton) {
+  const letrero = boton.querySelector('span') || boton, antes = boton.dataset.texto ||= letrero.textContent;
+  try {
+    await navigator.clipboard.writeText(texto);
+    letrero.textContent = 'Listo, pégalas en tu mensaje';
+  } catch {
+    letrero.textContent = 'No se pudo copiar';
+  }
+  setTimeout(() => { letrero.textContent = antes; }, 3500);
+}
+
+export const porWhatsApp = animal => 'https://wa.me/?text=' +
+  encodeURIComponent(`${animal.nombre} busca un hogar. Mira su publicación: ${animal.url}`);
+
+// "unos 3 meses, hembra, pequeña"
+export const rasgosDe = a => [a.edad?.texto, a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
+  .filter(Boolean).join(', ').toLowerCase();
+
 export function retrato(animal) {
   const li = nodo('li'), boton = botonNuevo('', '', () => abrir(animal, boton));
   const marco = nodo('span', '', 'marco');
@@ -107,7 +127,6 @@ export function retrato(animal) {
 }
 
 const CORAZON = 'M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z';
-const LUGAR = 'M12 21s-7-5.800-7-11.200a7 7 0 0 1 14 0C19 15.200 12 21 12 21ZM9.500 9.800a2.500 2.500 0 1 0 5 0 2.500 2.500 0 1 0-5 0';
 
 export function tarjeta(animal) {
   const li = nodo('li', '', 'animal'), boton = botonNuevo('', 'tarjeta', () => abrir(animal, boton));
@@ -120,14 +139,13 @@ export function tarjeta(animal) {
   asoma.ariaHidden = 'true';
   marco.append(asoma);
   if (animal.antiguo) marco.append(nodo('span', `${tipoDeFecha(animal)}: ${mesDe(animal.publicado, 'short')}`, 'antiguo'));
-  const rasgos = [animal.edad?.texto, animal.sexo, animal.tamano].filter(Boolean).join(', ').toLowerCase();
   origen.append(nodo('span', animal.fuente));
   if (animal.ciudad) {
     const ciudad = nodo('span', animal.ciudad, 'ciudad');
     ciudad.prepend(icono(LUGAR));
     origen.append(ciudad);
   }
-  pie.append(nodo('b', animal.nombre), nodo('span', mayus(rasgos) || 'Edad sin indicar', 'datos'), origen);
+  pie.append(nodo('b', animal.nombre), nodo('span', mayus(rasgosDe(animal)) || 'Edad sin indicar', 'datos'), origen);
   boton.append(marco, pie);
   const corazon = botonNuevo('', 'guardar');
   corazon.append(icono(CORAZON).firstChild);

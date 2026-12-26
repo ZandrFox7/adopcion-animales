@@ -96,7 +96,7 @@ function alBajar() {
   esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.panel, .albergue, #resultados')), 'titulo');
   esperar(todos('.asomados svg'), 'asomo');
   esperar(todos('#entradas li'), 'foto');
-  esperar(todos('.panel:not(li), .ayudas > li, .albergue, .pasos li, details'), 'bloque');
+  esperar(todos('.panel:not(li), .ayudas > li, .albergue, .pasos li'), 'bloque');
   // Las barras de "Quiénes publican" crecen al llegar a ellas.
   const fuentes = document.getElementById('fuentes');
   if (!fuentes) return;
@@ -158,5 +158,5 @@ export function animar() {
   document.querySelector('.cartel')?.classList.add('lista');
   if ($('hoy')) asomar($('hoy'));
   if ($('lista')) listado($('lista'));
-  if (conCursor.matches) todos('.cartel, .encabezado, .asomado').forEach(e => seguirCursor(e));
+  if (conCursor.matches) todos('.cartel, .encabezado, .asomado, .difundir').forEach(e => seguirCursor(e));
 }

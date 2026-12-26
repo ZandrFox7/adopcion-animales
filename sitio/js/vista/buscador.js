@@ -277,6 +277,8 @@ export function mostrarLista(animales, total, { tandas, contar, sinIndicar }) {
   $('cuenta-voz').textContent = n ? $('cuenta').textContent : 'Ningún animal coincide'; // el título no puede ser a la vez aviso para lectores de pantalla
   $('limpiar').hidden = !activos.length;
   $('quitar-todos').hidden = activos.length < 2;
+  // Sin nadie guardado todavía, los filtros no tienen qué filtrar.
+  document.body.classList.toggle('sin-guardados', !n && !!f.guardados && !activos.length);
   $('salir-guardados').hidden = !f.guardados || !n && !activos.length;
   document.querySelector('.orden').hidden = n < 2;
   $('ver-panel').textContent = n ? `Ver ${cuantos(n)}` : 'Ningún animal coincide';

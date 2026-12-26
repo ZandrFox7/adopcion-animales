@@ -1,12 +1,13 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, silueta, figura, abrir } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
 
-// Entradas al buscador: el filtro que ponen, su texto y el dibujo de su icono.
+// Entradas al buscador: el filtro que ponen y su texto. La primera va en grande.
 const ENTRADAS = [
-  ['edad=menos-1', 'Menos de 1 año', 'M12 20v-9M12 13c0-4-3-6-7-6 0 4 3 6 7 6ZM12 11c0-4 3-6 7-6 0 4-3 6-7 6Z'],
-  ['edad=1-7', 'De 1 a 7 años', 'M13 3 5 14h6l-1 7 8-11h-6z'],
-  ['edad=8-mas', '8 años o más', 'M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z'],
-  ['especie=gato', 'Gatos', 'M5 4v9a7 7 0 0 0 14 0V4l-4 3H9zM9.500 12v.5M14.500 12v.5M12 15.500v.5'],
+  ['edad=menos-1', 'Menos de 1 año'],
+  ['edad=1-7', 'De 1 a 7 años'],
+  ['edad=8-mas', '8 años o más'],
+  ['especie=gato', 'Gatos'],
+  ['ciudad=Lima', 'En Lima'],
 ];
 
 export function mostrarPie(fecha, fuentes) {
@@ -61,10 +62,10 @@ export function mostrarHoy(animales) {
 
 // datos(filtro) da cuántos animales hay y cuál los representa.
 export function mostrarEntradas(datos) {
-  $('entradas').replaceChildren(...ENTRADAS.map(([filtro, titulo, dibujo]) => {
+  $('entradas').replaceChildren(...ENTRADAS.map(([filtro, titulo]) => {
     const { cuantos: n, animal } = datos(Object.fromEntries(new URLSearchParams(filtro)));
     const li = nodo('li'), a = enlace('', 'entrada', `animales.html?${filtro}`), texto = nodo('span');
-    texto.append(icono(dibujo), nodo('b', titulo), nodo('span', cuantos(n)));
+    texto.append(nodo('b', titulo), nodo('small', cuantos(n)), flecha());
     if (animal) a.append(foto(animal, { grande: true }));
     a.append(texto);
     li.append(a);
@@ -85,21 +86,75 @@ export function mostrarFuentes(fuentes) {
   }));
 }
 
+// Quien acompaña los pasos para adoptar, en Inicio.
+export function mostrarGuia(animal) {
+  if (animal?.recorte) $('guia').replaceChildren(figura(animal, `Conoce a ${animal.nombre}`));
+}
+
+const varios = (n, uno, muchos) => n && `${n} ${n === 1 ? uno : muchos}`;
+const juntar = new Intl.ListFormat('es');
+
 // Albergues: solo lo que se puede contar en los datos del día.
 export function mostrarAlbergues(fuentes) {
+  const ancla = fuente => fuente.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-');
+  $('saltos').firstElementChild.replaceChildren(...fuentes.map(({ fuente, cuantos: n }) => {
+    const li = nodo('li'), a = enlace(fuente, '', `#${ancla(fuente)}`);
+    a.append(nodo('small', n));
+    a.ariaLabel = `${fuente}, ${cuantos(n)}`;
+    li.append(a);
+    return li;
+  }));
   $('albergues').replaceChildren(...fuentes.map(({ fuente, cuantos: n, perros, gatos, ciudades, particular, sitio, muestra }) => {
-    const li = nodo('li', '', 'albergue'), datos = nodo('ul', '', 'rasgos'), fotos = nodo('ul', '', 'muestra'), acciones = nodo('p', '', 'acciones');
-    const especies = [perros && `${perros} ${perros === 1 ? 'perro' : 'perros'}`, gatos && `${gatos} ${gatos === 1 ? 'gato' : 'gatos'}`,
-      n - perros - gatos && `${n - perros - gatos} sin especie indicada`].filter(Boolean);
-    datos.append(...[...especies, ...ciudades].map(t => nodo('li', t)));
+    const li = nodo('li', '', 'albergue'), quien = nodo('div', '', 'quien'), fotos = nodo('ul', '', 'muestra'), acciones = nodo('p', '', 'acciones');
+    li.id = ancla(fuente);
+    const callan = n - perros - gatos;
+    quien.append(nodo('h2', fuente), nodo('p', callan === n ? `${cuantos(n)}, sin indicar la especie`
+      : juntar.format([varios(perros, 'perro', 'perros'), varios(gatos, 'gato', 'gatos'), callan && `${callan} sin especie indicada`].filter(Boolean)), 'cuenta'));
+    if (ciudades.length) {
+      const lugar = nodo('p', juntar.format(ciudades), 'ciudad');
+      lugar.prepend(icono(LUGAR));
+      quien.append(lugar);
+    }
+    if (particular) quien.append(nodo('p', 'Avisos de personas que buscan casa para un animal. Contactas a quien publicó.', 'nota'));
     fotos.append(...muestra.map(retrato));
     const ver = enlace('', 'boton primario', deFuente(fuente)), fuera = enlace('Su sitio', 'boton claro', sitio);
     ver.append(nodo('span', `Ver ${cuantos(n)}`), flecha());
     Object.assign(fuera, { target: '_blank', rel: 'noopener', ariaLabel: `Su sitio: ${fuente}` });
     acciones.append(ver, fuera);
-    li.append(nodo('h2', fuente), nodo('p', particular
-      ? 'Avisos de personas que buscan casa para un animal. Contactas a quien publicó.'
-      : 'La adopción se coordina en su sitio.', 'nota'), datos, fotos, acciones);
+    quien.append(acciones);
+    li.append(quien, fotos);
+    return li;
+  }));
+}
+
+// Cómo adoptar: cada paso se ilustra con un animal del día. Es un dibujo de lo que se verá, no un botón.
+export function mostrarPasos(animal) {
+  const [ficha, salida, mensaje] = document.querySelectorAll('.muestrario');
+  const tarjeta = nodo('div', '', 'mini'), datos = nodo('p');
+  datos.append(nodo('b', animal.nombre), nodo('span', mayus([animal.edad?.texto, animal.sexo?.toLowerCase()].filter(Boolean).join(', '))));
+  tarjeta.append(foto(animal), datos);
+  ficha.append(tarjeta);
+  const ventana = nodo('div', '', 'ventana'), boton = nodo('p', '', 'boton primario');
+  boton.append(nodo('span', `Ver a ${animal.nombre} en ${animal.fuente}`), icono('M13 5h6v6M19 5l-9 9M17 14v5H5V7h5'));
+  ventana.append(nodo('small', new URL(animal.url).host), boton);
+  salida.append(ventana);
+  mensaje.append(nodo('p', `Hola, vi a ${animal.nombre}. ¿Sigue disponible?`, 'globo'), nodo('p', '', 'globo escribe'));
+}
+
+export function prepararCopia() {
+  $('copiar')?.addEventListener('click', e => copiar(
+    `Hola, me interesa adoptar. Quisiera saber:\n${[...document.querySelectorAll('.preguntar li')].map(li => `- ${li.textContent}`).join('\n')}`,
+    e.currentTarget));
+}
+
+// Ayudar: tres animales listos para enviar por WhatsApp.
+export function mostrarDifundir(animales) {
+  $('difundir').replaceChildren(...animales.map(a => {
+    const li = nodo('li'), envio = enlace('', 'figura', porWhatsApp(a)), nombre = nodo('b', a.nombre);
+    Object.assign(envio, { target: '_blank', rel: 'noopener', ariaLabel: `Compartir a ${a.nombre} por WhatsApp` });
+    nombre.prepend(icono('M12 15V4m-4 4 4-4 4 4M5 12v8h14v-8'));
+    envio.append(silueta(a), nombre);
+    li.append(envio);
     return li;
   }));
 }
@@ -128,7 +183,7 @@ export function prepararDudas() {
   const respuestas = [...caja.querySelectorAll('details p')], medida = nodo('div', '', 'medida');
   medida.ariaHidden = 'true';
   medida.append(...respuestas.map(p => nodo('p', p.textContent)));
-  caja.append(medida);
+  caja.querySelector('.lista-dudas').append(medida);
   new ResizeObserver(() => {
     const alto = Math.max(...[...medida.children].map(p => p.offsetHeight));
     const preguntas = [...caja.querySelectorAll('details')].reduce((t, d) => t + d.firstElementChild.offsetHeight + 1, 0);
