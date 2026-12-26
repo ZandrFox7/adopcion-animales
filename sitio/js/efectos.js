@@ -72,7 +72,7 @@ const LLEGADAS = {
   asomo: [{ translate: '0 100%' }, { translate: 'none' }],
 };
 const llegar = (e, turno = 0, tipo = e.dataset.llegada) => e.animate(LLEGADAS[tipo],
-  { duration: tipo === 'foto' ? 1100 : 850, delay: turno * 80, easing: SUAVE, fill: 'backwards' });
+  { duration: tipo === 'foto' ? 1200 : 1000, delay: turno * 80, easing: SUAVE, fill: 'backwards' });
 
 const vigilante = new IntersectionObserver(avisos => {
   const listos = avisos.filter(a => a.isIntersecting).map(a => a.target);
@@ -93,34 +93,11 @@ function esperar(elementos, tipo) {
 }
 
 function alBajar() {
-  esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.panel, .albergue, #resultados')), 'titulo');
+  esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.albergue, .ayudas, #resultados')), 'titulo');
   esperar(todos('.asomados svg'), 'asomo');
   esperar(todos('#entradas li'), 'foto');
-  esperar(todos('.panel:not(li), .ayudas > li, .albergue, .pasos li'), 'bloque');
-  // Las barras de "Quiénes publican" crecen al llegar a ellas.
-  const fuentes = document.getElementById('fuentes');
-  if (!fuentes) return;
-  fuentes.classList.add('por-crecer');
-  new IntersectionObserver(([{ isIntersecting }], vigia) => {
-    if (!isIntersecting) return;
-    fuentes.classList.remove('por-crecer');
-    vigia.disconnect();
-  }, { rootMargin: '0px 0px -20%' }).observe(fuentes);
-}
-
-// Los animales de Hoy se asoman cuando su fila llega a la pantalla.
-function asomar(fila) {
-  if (fila.getBoundingClientRect().top < innerHeight) return;
-  for (const [i, li] of [...fila.children].entries()) {
-    li.classList.add('por-entrar');
-    li.style.setProperty('--turno', `${i * 90}ms`);
-  }
-  new IntersectionObserver(([{ isIntersecting }], vigia) => {
-    if (!isIntersecting) return;
-    for (const li of fila.children) li.classList.remove('por-entrar');
-    vigia.disconnect();
-    setTimeout(() => { for (const li of fila.children) li.style.removeProperty('--turno'); }, 1300);
-  }, { rootMargin: '0px 0px -18%' }).observe(fila);
+  esperar(todos('.sendero ol li, #fuentes li, .albergue, .pasos li, .preguntar li, details, .ayudas > li, .tambien .boton, .dos .boton'), 'bloque');
+  esperar(todos('#guia .figura, #difundir .figura'), 'asomo');
 }
 
 // Animales: las tarjetas entran escalonadas, también al filtrar o al pedir más.
@@ -156,7 +133,6 @@ export function animar() {
   menu();
   alBajar();
   document.querySelector('.cartel')?.classList.add('lista');
-  if ($('hoy')) asomar($('hoy'));
   if ($('lista')) listado($('lista'));
-  if (conCursor.matches) todos('.cartel, .encabezado, .asomado, .difundir').forEach(e => seguirCursor(e));
+  if (conCursor.matches) todos('.cartel, .tablado, .encabezado > .ancho').forEach(e => seguirCursor(e));
 }

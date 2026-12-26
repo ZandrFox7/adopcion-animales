@@ -25,6 +25,7 @@
 <link rel="modulepreload" href="js/vista/piezas.js">
 <link rel="modulepreload" href="js/vista/ficha.js">
 <link rel="modulepreload" href="js/vista/paginas.js">
+<link rel="modulepreload" href="js/vista/escenario.js">
 <link rel="stylesheet" href="css/estilos.css">
 <script src="js/partes.js"></script>
 </head>
@@ -55,31 +56,45 @@
   </form>
 </section>
 
-<section class="ancho seccion con-datos" aria-labelledby="t-hoy">
-  <div class="titular"><h2 id="t-hoy">Hoy te presentamos</h2><a class="mas" href="animales.html">Ver todos <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
-  <ul id="hoy"></ul>
-</section>
-
-<section class="ancho seccion con-datos" aria-labelledby="t-entradas">
-  <div class="titular"><h2 id="t-entradas">¿A quién te imaginas en casa?</h2></div>
-  <ul id="entradas"></ul>
-</section>
-
-<section class="ancho seccion caminos">
-  <div class="panel negro">
-    <div id="guia"></div>
-    <h2>Adoptar, paso a paso</h2>
-    <ol>
-      <li><b>Elige y lee su ficha.</b> Mira su tamaño, su edad y su carácter.</li>
-      <li><b>Entra a la publicación original.</b> Cada ficha te lleva a ella.</li>
-      <li><b>Confirma y conversa.</b> La adopción se coordina allí.</li>
-    </ol>
-    <a class="boton naranja" href="como-adoptar.html"><span>Cómo adoptar</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+<section class="franja naranja con-datos escenario" id="escenario" aria-labelledby="t-hoy">
+  <div class="ancho">
+    <div class="titular"><h2 id="t-hoy">Hoy te presentamos</h2><a class="mas" href="animales.html">Ver todos <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
+    <div class="tablado">
+      <div class="telon"><p class="nombre" aria-hidden="true"></p><div class="actor"></div></div>
+      <div class="bambalina">
+        <div class="reparto"><ul id="hoy" aria-label="Los animales de hoy"></ul>
+          <div class="pasar"><button type="button" class="icono" id="h-anterior" aria-label="Animal anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+            <button type="button" class="icono" id="h-siguiente" aria-label="Animal siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button></div></div>
+        <div class="dialogo" aria-live="polite"></div>
+      </div>
+    </div>
   </div>
-  <div class="panel">
-    <h2>Quiénes publican</h2>
+</section>
+
+<section class="franja blanca con-datos" aria-labelledby="t-entradas">
+  <div class="ancho">
+    <div class="titular"><h2 id="t-entradas">¿A quién te imaginas en casa?</h2></div>
+    <ul id="entradas"></ul>
+  </div>
+</section>
+
+<section class="franja negra" aria-labelledby="t-paso">
+  <div class="ancho sendero">
+    <div><h2 id="t-paso">Adoptar, paso a paso</h2>
+      <a class="boton naranja" href="como-adoptar.html"><span>Cómo adoptar</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a>
+      <div id="guia"></div></div>
+    <ol>
+      <li><b>Elige y lee su ficha</b><span>Mira su tamaño, su edad y su carácter.</span></li>
+      <li><b>Entra a la publicación original</b><span>Cada ficha te lleva a ella.</span></li>
+      <li><b>Confirma y conversa</b><span>La adopción se coordina allí.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="franja con-datos" aria-labelledby="t-fuentes">
+  <div class="ancho">
+    <div class="titular"><h2 id="t-fuentes">Quiénes publican</h2><a class="mas" href="albergues.html">Conocer los albergues <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></i></a></div>
     <ul id="fuentes"></ul>
-    <a class="boton claro" href="albergues.html">Conocer los albergues</a>
   </div>
 </section>
 </main>
