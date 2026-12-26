@@ -20,11 +20,21 @@ const POR_TANDA = 30;
 const CAMPOS = {
   peso: 'Peso', nacimiento: 'Nacimiento', actividad: 'Actividad', salud: 'Salud', vacunas: 'Vacunas',
   esterilizacion: 'Esterilización', personalidad: 'Personalidad', compatibilidad: 'Compatibilidad',
-  llegada_albergue: 'Llegó al albergue', fuente: 'Publicado por',
+  llegada_albergue: 'Llegó al albergue', aviso: 'Fecha del aviso', mesFoto: 'Fecha de la foto',
 };
+// Lo primero que se mira en la ficha: título, dato y dibujo de su icono.
+const CLAVES = [
+  ['Edad', a => mayus(a.edad?.texto), () => 'M4 6.500h16V20H4zM4 11h16M8.500 4v4M15.500 4v4'],
+  ['Tamaño', a => a.tamano, () => 'M2.500 8h19v8h-19zM7 8v3.500M12 8v4.500M17 8v3.500'],
+  ['Sexo', a => a.sexo, a => a.sexo === 'Macho'
+    ? 'M4 14.500a5.500 5.500 0 1 0 11 0 5.500 5.500 0 1 0-11 0M13.500 10.500 20 4M15 4h5v5'
+    : 'M6.500 9a5.500 5.500 0 1 0 11 0 5.500 5.500 0 1 0-11 0M12 14.500V21M9 18h6'],
+  ['Ciudad', a => a.ciudad, () => 'M12 21s-7-5.800-7-11.200a7 7 0 0 1 14 0C19 15.200 12 21 12 21ZM9.500 9.800a2.500 2.500 0 1 0 5 0 2.500 2.500 0 1 0-5 0'],
+];
 const form = $('filtros'), ficha = $('ficha'), carrusel = $('carrusel');
 const mayus = t => t ? t[0].toUpperCase() + t.slice(1) : '';
 const DATOS = { especie: 'especie', edad: 'edad', tamano: 'tamaño', sexo: 'sexo', ciudad: 'ciudad' };
+const enLista = new Intl.ListFormat('es', { type: 'disjunction' });
 const cuantos = n => `${n} ${n === 1 ? 'animal' : 'animales'}`;
 
 let visibles = [], mostrados = 0, primeroAntiguo = -1, abierto = null, omitidos = [], alAbrir = () => {}, alCerrar = () => {};
@@ -118,14 +128,6 @@ const mesDe = publicado => new Date(`${publicado.slice(0, 7)}-15T12:00:00`)
 // Callejeritos solo permite saber el mes en que se subió la foto.
 const antiguedad = ({ publicado }) => `${publicado.length === 7 ? 'Foto' : 'Aviso'} de ${mesDe(publicado)}`;
 
-// Quien publica por su cuenta a veces olvida retirar el aviso: mejor decir de cuándo es.
-function avisoDeFecha(animal) {
-  if (!animal.publicado) return 'Fecha del aviso no indicada.';
-  return animal.antiguo
-    ? `${antiguedad(animal)}. Tiene más de seis meses: quizá ya encontró hogar.`
-    : `${antiguedad(animal)}.`;
-}
-
 function separador() {
   const li = nodo('li', '', 'separador'), n = visibles.length - primeroAntiguo;
   li.append(nodo('h3', n === 1 ? '1 aviso de más de seis meses' : `${n} avisos de más de seis meses`),
@@ -144,32 +146,56 @@ function agregarTanda() {
   return nodos.find(n => n.querySelector('button'));
 }
 
+// Primero la foto chica, que ya suele estar cargada, y luego la grande. La ventana toma la forma de
+// la foto para mostrarla entera, con la firma de quien la tomó; si sobra espacio, lo llena ella misma.
+function ponerFoto(animal) {
+  const imagen = $('d-foto'), fondo = $('d-fondo');
+  for (const e of [imagen, fondo]) {
+    e.removeAttribute('src');
+    e.hidden = !animal.foto;
+  }
+  $('d-sinfoto').hidden = !!animal.foto;
+  ficha.style.setProperty('--p', animal.proporcion || .8);
+  imagen.alt = `Foto de ${animal.nombre}`;
+  if (!animal.foto) return;
+  imagen.src = fondo.src = animal.foto;
+  if (!animal.foto_grande) return;
+  const grande = new Image();
+  grande.src = animal.foto_grande;
+  grande.decode().then(() => { if (abierto === animal) imagen.src = grande.src; }).catch(() => {});
+}
+
 function llenarFicha(animal, parecidos) {
   abierto = animal;
-  $('d-nombre').textContent = animal.nombre;
+  ponerFoto(animal);
+  $('d-nombre').textContent = $('d-corto').textContent = animal.nombre;
+  // Los nombres largos van en letra más chica, para no partir palabras.
+  $('d-nombre').style.setProperty('--largo', Math.max(...animal.nombre.split(/\s+/).map(p => p.length), animal.nombre.length / 2, 5));
   $('d-origen').textContent = `${mayus(animal.especie) || 'Especie sin indicar'}, publicado por ${animal.fuente}`;
-  const claves = { Edad: mayus(animal.edad?.texto), Tamaño: animal.tamano, Sexo: animal.sexo, Ciudad: animal.ciudad };
-  $('d-claves').replaceChildren(...Object.entries(claves).map(([titulo, valor]) => {
+  // Quien publica por su cuenta a veces olvida retirar el aviso: mejor decir de cuándo es.
+  $('d-aviso').hidden = !animal.antiguo;
+  $('d-aviso').textContent = animal.antiguo ? `${antiguedad(animal)}. Tiene más de seis meses: quizá ya encontró hogar.` : '';
+  $('d-claves').replaceChildren(...CLAVES.filter(([, dato]) => dato(animal)).map(([titulo, dato, dibujo]) => {
     const fila = nodo('div');
-    fila.append(nodo('dt', titulo), nodo('dd', valor || 'No indica', valor ? '' : 'falta'));
+    fila.append(icono(dibujo(animal)), nodo('dt', titulo), nodo('dd', dato(animal)));
     return fila;
   }));
-  $('d-texto').textContent = animal.descripcion || `${animal.fuente} no publicó una descripción. Pregúntale por su edad, su tamaño y su carácter.`;
-  $('d-foto').hidden = !animal.foto;
-  $('d-sinfoto').hidden = !!animal.foto;
-  if (animal.foto) $('d-foto').src = animal.foto_grande || animal.foto;
-  $('d-foto').alt = `Foto de ${animal.nombre}`;
-  // Un aviso de particulares puede ser un afiche: se ve entero.
-  $('d-foto').parentElement.classList.toggle('entera', animal.particular);
+  const faltan = CLAVES.filter(([, dato]) => !dato(animal)).map(([titulo]) => titulo.toLowerCase());
+  $('d-falta').hidden = !faltan.length;
+  $('d-falta').textContent = `${animal.fuente} no indica su ${enLista.format(faltan)}.`;
+  $('d-texto').textContent = animal.descripcion ||
+    `${faltan.length ? 'Tampoco' : `${animal.fuente} no`} publicó una descripción. Pregúntale por su carácter y sus cuidados.`;
+  // La fecha de los avisos antiguos ya está arriba, en grande.
+  const datos = { ...animal };
+  if (!animal.antiguo) datos[animal.publicado?.length === 7 ? 'mesFoto' : 'aviso'] = animal.publicado ? mesDe(animal.publicado) : 'No indica';
   $('d-datos').replaceChildren(...Object.entries(CAMPOS)
-    .filter(([campo]) => animal[campo])
+    .filter(([campo]) => datos[campo])
     .map(([campo, titulo]) => {
       const fila = nodo('div');
-      fila.append(nodo('dt', titulo), nodo('dd', mayus(animal[campo])));
+      fila.append(nodo('dt', titulo), nodo('dd', mayus(datos[campo])));
       return fila;
     }));
-  $('d-aviso').textContent = avisoDeFecha(animal);
-  $('d-aviso').classList.toggle('alerta', animal.antiguo);
+  $('d-mas').hidden = !$('d-datos').children.length;
   $('d-url').firstElementChild.textContent = `Ver ${animal.particular ? 'aviso' : `a ${animal.nombre}`} en ${animal.fuente}`;
   $('d-salida').textContent = animal.particular
     ? 'Se abre su aviso. Allí contactas a quien publicó.'
@@ -179,13 +205,16 @@ function llenarFicha(animal, parecidos) {
   $('d-fotos').hidden = otras < 1;
   $('d-fotos').textContent = `${otras} ${otras === 1 ? 'foto' : 'fotos'} más en ${animal.fuente}`;
   $('d-compartir').href = 'https://wa.me/?text=' +
-    encodeURIComponent(`${animal.nombre} busca un hogar. Mira su ficha: ${animal.url}`);
+    encodeURIComponent(`${animal.nombre} busca un hogar. Mira su publicación: ${animal.url}`);
   $('d-otros').hidden = !parecidos.length;
   $('parecidos').replaceChildren(...parecidos.map(retrato));
   const i = visibles.indexOf(animal);
+  $('d-puesto').textContent = i < 0 ? '' : `${i + 1} de ${visibles.length}`;
+  $('anterior').hidden = $('siguiente').hidden = i < 0;
   $('anterior').disabled = i <= 0;
-  $('siguiente').disabled = i < 0 || i >= visibles.length - 1;
-  ficha.scrollTop = ficha.querySelector('.d-info').scrollTop = 0;
+  $('siguiente').disabled = i >= visibles.length - 1;
+  ficha.classList.remove('baja');
+  ficha.scrollTop = $('d-nombre').parentElement.scrollTop = 0;
 }
 
 // La foto elegida crece hasta la ficha, en los navegadores que lo permiten.
@@ -202,6 +231,14 @@ function conTransicion(imagen, cambio) {
   });
   t.ready.catch(() => {});
   t.finished.finally(() => { $('d-foto').style.viewTransitionName = ''; });
+}
+
+// Al pasar de un animal a otro, el nuevo entra desde el lado hacia el que se avanza.
+function entrar(lado) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const e of [$('d-foto'), $('d-nombre').parentElement]) {
+    e.animate([{ opacity: 0, translate: `${lado * 28}px` }, {}], { duration: 420, easing: 'cubic-bezier(.16,1,.3,1)' });
+  }
 }
 
 function vecino(paso) {
@@ -260,6 +297,12 @@ export const vista = {
       if (!boton) return;
       this.ponerFiltros({ especie: boton.dataset.valor });
       accion();
+    });
+    // Dentro del panel no se cierra ni se mueve nada: se puede seguir eligiendo.
+    $('limpiar').addEventListener('click', () => {
+      this.ponerFiltros(Object.fromEntries(FILTROS.map(f => [f, ''])));
+      accion();
+      form.querySelector('input[type=radio]').focus();
     });
     $('sin-datos').addEventListener('click', e => {
       const boton = e.target.closest('button');
@@ -395,6 +438,7 @@ export const vista = {
     }
     $('activos').textContent = activos.filter(c => c !== 'q').length || '';
     $('cuenta').textContent = activos.length ? `${n} de ${cuantos(total)}` : `${cuantos(total)} buscan casa`;
+    $('limpiar').hidden = !activos.length;
     $('ver-panel').textContent = n ? `Ver ${cuantos(n)}` : 'Ningún animal coincide';
     // Cada filtro puesto se puede quitar por separado.
     $('elegidos').replaceChildren(...activos.map(c => {
@@ -435,8 +479,10 @@ export const vista = {
 
   mostrarFicha(animal, parecidos, origen) {
     if (ficha.open) {
+      const lado = visibles.indexOf(animal) < visibles.indexOf(abierto) ? -1 : 1;
       llenarFicha(animal, parecidos);
       $('d-nombre').focus();
+      entrar(lado);
       return;
     }
     conTransicion(animal.foto && origen?.querySelector('img'), () => {
@@ -460,6 +506,31 @@ $('siguiente').addEventListener('click', () => vecino(1));
 $('cerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
 ficha.addEventListener('close', () => { abierto = null; alCerrar(); });
+// Al bajar, el nombre pasa a la barra de la ficha.
+new IntersectionObserver(([e]) => ficha.classList.toggle('baja', !e.isIntersecting && ficha.open), { root: ficha, rootMargin: '-64px 0px 0px' })
+  .observe($('d-nombre'));
+// En pantallas táctiles, deslizar la foto pasa al animal de al lado.
+let toque = null;
+$('d-foto').parentElement.addEventListener('touchstart', ({ touches: [t, otro] }) => { toque = otro ? null : [t.clientX, t.clientY]; }, { passive: true });
+$('d-foto').parentElement.addEventListener('touchend', ({ changedTouches: [t] }) => {
+  const x = toque ? t.clientX - toque[0] : 0, y = toque ? t.clientY - toque[1] : 0;
+  if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) vecino(x < 0 ? 1 : -1);
+});
+// Con el menú o los filtros abiertos, el tabulador da la vuelta dentro del panel.
+for (const panel of [$('menu'), form]) {
+  panel.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !panel.matches(':popover-open')) return;
+    const paradas = [...panel.querySelectorAll('a, button, input:checked')].filter(p => p.checkVisibility());
+    const orilla = paradas.at(e.shiftKey ? 0 : -1);
+    if (document.activeElement !== orilla) return;
+    e.preventDefault();
+    paradas.at(e.shiftKey ? -1 : 0).focus();
+  });
+}
+// Si la ventana se agranda con un panel abierto, vuelve a su lugar en la página.
+matchMedia('(min-width:1081px)').addEventListener('change', e => {
+  if (e.matches) for (const panel of [$('menu'), form]) if (panel.matches(':popover-open')) panel.hidePopover();
+});
 ficha.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') vecino(-1);
   if (e.key === 'ArrowRight') vecino(1);
