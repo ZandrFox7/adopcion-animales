@@ -358,10 +358,12 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 .pasos h3{padding-top:.4rem;font-size:min(clamp(1.1875rem,1rem + .5vw,1.375rem),7.6vw);text-wrap:balance}
 .pasos li>div>p{margin-top:8px;color:var(--tenue);line-height:1.5}
 /* Lo que se verá en cada paso, dibujado con un animal del día */
-.muestrario{display:grid;place-content:center;justify-items:center;height:clamp(11.5rem,13.5vw,12.25rem);padding:12px;overflow:hidden;background:var(--tono);line-height:1.3}
+.muestrario{display:grid;place-content:center;justify-items:center;height:clamp(14rem,18vw,17rem);padding:16px;overflow:hidden;background:var(--tono);line-height:1.3}
 li:nth-child(2)>.muestrario{background:var(--tono-2)}li:nth-child(3)>.muestrario{background:var(--papel)}
 .mini{width:max-content;min-width:10.25rem;padding:8px 8px 12px;border-radius:var(--radio-m);background:#fff;box-shadow:0 30px 44px -24px color-mix(in srgb,var(--tinta) 28%,transparent);rotate:-3deg;transition:rotate var(--t-foto) var(--calma),scale var(--t-foto) var(--calma)}
-.mini img{width:0;min-width:100%;aspect-ratio:1/.6;object-fit:cover;object-position:50% 12%;border-radius:12px}
+/* Tres fichas en abanico, con la del ejemplo al frente */
+li:first-child>.muestrario{grid-template-columns:repeat(3,auto);align-items:center}.mini:nth-child(1){rotate:-9deg;margin-right:-5.5rem;scale:.86}.mini:nth-child(2){rotate:0deg;z-index:1}.mini:nth-child(3){rotate:9deg;margin-left:-5.5rem;scale:.86}
+.mini img{width:0;min-width:100%;aspect-ratio:1/.85;object-fit:cover;object-position:50% 25%;border-radius:12px}
 .mini p{display:grid;padding:8px 6px 0;color:var(--tenue);font-size:.9375rem;white-space:nowrap}.mini b{color:var(--tinta);font-size:1.1875rem;font-weight:800}
 .ventana{display:grid;gap:clamp(12px,1.4vw,20px);width:min(20rem,100%);padding:12px;border-radius:20px;background:#fff;color:var(--tinta);transition:translate var(--t-foto) var(--calma)}
 .ventana small{padding:9px 16px;border-radius:var(--radio-s);background:var(--papel);color:var(--tenue);font-size:.9375rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -371,10 +373,38 @@ li:nth-child(2)>.muestrario{background:var(--tono-2)}li:nth-child(3)>.muestrario
 .escribe::before{content:"";width:10px;height:10px;margin-right:34px;border-radius:50%;background:var(--oscuro);box-shadow:17px 0 var(--oscuro),34px 0 var(--oscuro)}
 .sin-datos .muestrario{display:none}.sin-datos .pasos li{grid-template-rows:1fr}
 
-/* Las preguntas para copiar y las dudas, lado a lado */
-.pareja{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,88px);align-items:start}
-.pareja h2{margin-bottom:clamp(14px,1.4vw,20px)}
-.pareja .boton{margin-top:20px;min-width:min(19rem,100%)}
+/* Cómo adoptar: la portada de Inicio con los colores al revés, durazno el fondo y celeste el círculo */
+.portada-adoptar{--palabra:#f6c3a4;--cielo:var(--tono);--sol:linear-gradient(#cfe7f0,#b4d8e6)}
+.portada.portada-adoptar .palabra{font-size:min(24cqw,63cqh);letter-spacing:.095em}
+.accesos-pasos{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.accesos-pasos i{font:500 1.625rem/1 var(--titular)}
+.accesos-pasos .boton{display:flex;min-width:max-content;white-space:nowrap;align-self:stretch;padding-inline:1.75rem}.accesos-pasos .boton::before{left:-2px!important;top:-2px!important;bottom:-2px!important;width:auto!important;background:var(--relleno)!important}
+.accesos-pasos .boton i{grid-row:auto;width:auto;height:auto;border-radius:0;background:none;color:inherit}.accesos-pasos .boton span{align-self:auto;color:inherit;font-size:inherit}
+.pasos{margin-top:clamp(16px,1.8vw,28px)}
+/* Armar el mensaje: a la izquierda se marca, a la derecha se ve */
+.redactar>.ancho{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:28px clamp(28px,5vw,80px)}
+#armar>p{margin:8px 0 18px}
+.nombre{display:block;margin-bottom:18px}.nombre span{display:block;margin-bottom:6px;font-weight:700}
+.nombre input{width:min(24rem,100%);min-height:3.25rem;padding:8px 16px;border:1.5px solid var(--control);border-radius:var(--radio-s);background:#fff}.nombre input::placeholder{color:var(--tenue);opacity:1}
+#armar fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#armar fieldset label{position:relative;display:grid;cursor:pointer}
+#armar fieldset input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#armar fieldset label>span{display:flex;align-items:center;gap:12px;min-height:3.75rem;padding:8px 14px;border-radius:var(--radio-s);background:rgb(255 255 255/.55);font-weight:600;line-height:1.25;transition:background-color var(--t-color)}
+#armar fieldset label>span::before{content:"";flex:none;width:1.625rem;height:1.625rem;border-radius:var(--radio-xs);background:#fff center/18px no-repeat;box-shadow:inset 0 0 0 1.5px var(--control);transition:background-color var(--t-color),box-shadow var(--t-color)}
+#armar :checked+span{background:#fff}
+#armar :checked+span::before{background-color:var(--oscuro);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.500 4.500 4.500L19 7.500'/%3E%3C/svg%3E");box-shadow:none}
+#armar fieldset :focus-visible+span{outline:3px solid var(--foco);outline-offset:2px}
+.charla{display:grid;align-content:center;gap:14px}.charla .mensaje{min-height:16.5rem;overflow-wrap:anywhere;box-shadow:var(--sombra)}.charla .boton{justify-self:start;min-width:min(19rem,100%)}
+/* Antes de decidir: una foto y cuatro preguntas */
+.pensarlo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center;gap:28px clamp(28px,5vw,80px)}
+.p-foto{position:relative;align-self:stretch;min-height:clamp(20rem,30vw,27rem);overflow:hidden;border-radius:var(--panel);background:var(--tono)}.p-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.sin-datos .pensarlo{grid-template-columns:minmax(0,1fr)}
+.pensarlo h2+p{margin-top:10px;color:var(--tenue)}
+.pensarlo ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,30px) clamp(20px,2.4vw,40px);margin-top:clamp(20px,2vw,30px)}
+.pensarlo li{display:grid;align-content:start;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;line-height:1.4}
+.pensarlo li i{grid-row:1/3;display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:var(--radio-s);background:var(--tono);color:var(--acento)}
+.pensarlo li b{font-size:1.1875rem;font-weight:800}.pensarlo li span{color:var(--tenue)}
+.dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:16px clamp(28px,5vw,80px)}
 /* El mensaje se ve tal como se va a enviar */
 .mensaje{padding:clamp(18px,1.8vw,26px) clamp(18px,2vw,30px);border-radius:var(--radio) var(--radio) var(--radio) 6px;background:#fff;font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);line-height:1.4}
 .mensaje p{font-weight:700}
@@ -396,9 +426,9 @@ details::details-content{height:0;overflow:clip;transition:height .6s var(--calm
 details[open]::details-content{height:auto}
 
 /* Ayudar: la misma portada de Inicio, más baja, con las formas de ayudar en el lugar del buscador */
-.portada-ayudar .cartel{height:clamp(420px,100svh - 20rem,36rem)}
-.portada.portada-ayudar::before{--bajo-portada:2.75rem}
-.portada-ayudar .palabra{font-size:min(22.1cqw,56cqh);letter-spacing:.035em}
+.portada-baja .cartel{height:clamp(420px,100svh - 20rem,36rem)}
+.portada.portada-baja::before{--bajo-portada:2.75rem}
+.portada-baja .palabra{font-size:min(22.1cqw,56cqh);letter-spacing:.035em}
 .difundir{padding-bottom:calc(var(--franja)*.4)}
 .accesos{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:10px;border-radius:var(--radio);background:#fff;box-shadow:0 0 0 1px rgb(61 47 41/.06),0 18px 40px -22px rgb(61 47 41/.3)}
 .accesos a{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 14px;padding:10px 14px;border-radius:var(--radio-s);line-height:1.25;text-decoration:none;transition:background-color var(--t-color)}
@@ -577,7 +607,7 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
   #fuentes a:hover,.albergue:hover{border-color:var(--control)}
   .muestra button:hover img,#parecidos button:hover img{scale:1.05}
   .muestra button:hover b{background:var(--oscuro);color:#fff}#parecidos button:hover b{color:var(--acento)}
-  .pasos li:hover .mini{rotate:0deg;scale:1.04}.pasos li:hover .ventana{translate:0 -6px}.pasos li:hover .globo:first-child{translate:-10px 0}
+  .pasos li:hover .mini:nth-child(1){rotate:-13deg}.pasos li:hover .mini:nth-child(2){scale:1.04}.pasos li:hover .mini:nth-child(3){rotate:13deg}.pasos li:hover .ventana{translate:0 -6px}.pasos li:hover .globo:first-child{translate:-10px 0}
   .accesos a:hover{background:var(--papel)}.formas a:hover,.formas a:hover b{color:var(--acento)}.formas a:hover i{translate:3px -3px}.formas>li:hover .f-foto img{scale:1.04}
   .partes a:hover{background:var(--oscuro);color:#fff}.acciones a:hover{background:var(--papel);color:var(--tinta)}
   .opciones label:hover input:enabled:not(:checked)+span{background:var(--papel)}
@@ -658,7 +688,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .d-acciones .claro{padding-inline:15px}.d-acciones .claro span{display:none}
 }
 @media(max-width:1080px){
-  .pareja{gap:32px}#albergues{grid-template-columns:repeat(2,minmax(0,1fr))}#conoce{grid-template-columns:repeat(4,minmax(0,1fr))}#conoce .animal:nth-child(5){display:grid}.protagonista{grid-column:1/-1}#conoce:has(>:nth-child(4):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.difundir>.ancho{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #albergues{grid-template-columns:repeat(2,minmax(0,1fr))}#conoce{grid-template-columns:repeat(4,minmax(0,1fr))}#conoce .animal:nth-child(5){display:grid}.protagonista{grid-column:1/-1}#conoce:has(>:nth-child(4):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}.difundir>.ancho{grid-template-columns:repeat(2,minmax(0,1fr))}
   dialog[open]{grid-template-columns:clamp(32%,(var(--alto) - 24px)*var(--p),48%) minmax(0,1fr)}
 }
 @media(max-width:1000px){#menu a{padding-inline:clamp(10px,4.4vw - 28px,14px)}#menu a[aria-current]::after{inset-inline:clamp(10px,4.4vw - 28px,14px)}#cabecera{gap:14px}}
@@ -711,7 +741,6 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .lema{position:static;display:grid;grid-template:1fr auto/auto minmax(0,1fr);gap:0 clamp(20px,4cqw,44px);width:auto;margin:20px 0 24px}
   .lema h1{grid-row:1/3;max-width:6.8em;font-size:min(7cqw,3.6rem)}.lema p{grid-row:1/3;align-self:center;max-width:44ch;margin:0}.puertas{display:none}
   .sin-datos .grupo{height:auto;margin-top:12px}.cartel #fallo{position:static;width:auto}
-  .pareja{grid-template-columns:minmax(0,1fr);gap:40px}
   /* Los pasos, uno debajo de otro: el dibujo a un lado y el texto al otro */
   .pasos{grid-template-columns:minmax(0,1fr)}.pasos li{grid-template:auto/minmax(0,.8fr) minmax(0,1fr);align-items:center}
   .muestrario{height:12rem}.pasos li>div:last-child{align-content:center}
@@ -765,7 +794,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .titular .mas{align-self:end;padding-bottom:2px}
   .tambien{grid-template-columns:minmax(0,1fr)}.tambien>*{grid-area:auto!important}
   .mas{white-space:normal;min-height:44px}
-  .tambien .boton,.sendero .boton,.pareja .boton{width:100%}
+  .tambien .boton,.sendero .boton,.charla .boton{width:100%}
 }
 @media(max-width:599px){
   /* Sin lugar para el dibujo: el número y el texto bastan */
@@ -808,15 +837,22 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   .boton{padding-inline:16px}
 }
 @media(max-width:1099px){
+  #armar fieldset{grid-template-columns:minmax(0,1fr)}#armar fieldset label>span{min-height:3.25rem}
+  .accesos-pasos .boton{align-self:center}
   .accesos a{grid-template-columns:minmax(0,1fr);justify-items:center;gap:4px;text-align:center}.accesos i{grid-row:auto}
   #difundir{grid-template-columns:repeat(4,minmax(0,1fr))}#difundir>:nth-child(5){display:none}
   .formas{grid-template-columns:minmax(0,1fr)}.formas>li{display:grid;grid-template:auto auto 1fr/minmax(0,.7fr) minmax(0,1fr)}.formas .f-foto{grid-row:1/4;height:100%}.f-foto{position:relative}.f-foto img{position:absolute;inset:0}
 }
-@media(max-width:640px),(max-width:960px) and (min-height:521px){.portada-ayudar .cartel{height:auto}.portada-ayudar .palabra{font-size:22cqw}.portada-ayudar .grupo{--resto:500px + 14cqw}.portada-ayudar .lema{margin-bottom:20px}}
-@media(max-height:520px) and (min-width:641px){.portada-ayudar .cartel{height:max(250px,100svh - 9.5rem)}.portada-ayudar .palabra{font-size:min(20cqw,46cqh)}}
+@media(max-width:640px),(max-width:960px) and (min-height:521px){.portada.portada-adoptar .palabra{font-size:26.4cqw;letter-spacing:.03em}.portada-baja .cartel{height:auto}.portada-baja .palabra{font-size:22cqw}.portada-baja .grupo{--resto:500px + 14cqw}.portada-baja .lema{margin-bottom:20px}}
+@media(max-height:520px) and (min-width:641px){.portada.portada-adoptar .palabra{font-size:min(20cqw,46cqh);letter-spacing:.035em}.portada-baja .cartel{height:max(250px,100svh - 9.5rem)}.portada-baja .palabra{font-size:min(20cqw,46cqh)}}
+@media(max-width:819px){
+  .redactar>.ancho,.pensarlo,.dudas{grid-template-columns:minmax(0,1fr)}.p-foto{min-height:16rem}.charla .mensaje{min-height:0}
+}
 @media(max-width:699px){
+  .accesos-pasos{grid-template-columns:repeat(3,minmax(0,1fr))}.accesos-pasos .boton{grid-column:1/-1;margin:6px}.accesos-pasos .boton span{display:block}.accesos-pasos .boton i{width:auto;height:auto}
+  .pensarlo ul{grid-template-columns:minmax(0,1fr)}
   .accesos{padding:6px}.accesos a{padding:8px 2px}.accesos span{display:none}.accesos b{align-self:start;font-size:min(1rem,3.9vw)}.accesos i{width:3rem;height:3rem}
-  .portada-ayudar .grupo{--resto:440px + 20cqw}
+  .portada-baja .grupo{--resto:440px + 20cqw}
   #difundir{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
   .formas>li{display:block}.formas .f-foto{height:12rem}
 }

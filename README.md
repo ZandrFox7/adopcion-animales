@@ -34,13 +34,13 @@ Las siluetas recortadas de la portada son opcionales. Para crearlas, instala tam
 | `index.html` | Inicio: presenta el sitio y empieza la búsqueda |
 | `animales.html` | Buscar y filtrar entre todos los animales |
 | `albergues.html` | Quién publica y cuántos animales tiene |
-| `como-adoptar.html` | Pasos, preguntas y dudas |
+| `como-adoptar.html` | Pasos, mensaje para armar, qué pensar antes y dudas |
 | `ayudar.html` | Compartir a un animal, apadrinar, donar o dar tiempo. Los montos están escritos ahí, con la fecha en que se vieron |
 | `404.html` | Dirección que no existe |
 
 Al publicar, `versionar.py` agrega una versión a los enlaces de estilos y programas. Así, quien ya había visitado la web no recibe la página nueva con los estilos viejos que guardó su navegador.
 
-La cabecera, el pie, la ficha del animal y el preloader son iguales en todas, así que están una sola vez, en `sitio/js/partes.js`. El animal del encabezado de Albergues y Cómo adoptar también empieza ahí: desde la segunda página que se visita, su foto ya está descargada y aparece junto con la página. Para agregar una página, copia una de las que ya existen, súmala a `SECCIONES` en ese archivo y, si necesita datos, dale una función en `paginas`, dentro de `sitio/js/controlador.js`.
+La cabecera, el pie, la ficha del animal y el preloader son iguales en todas, así que están una sola vez, en `sitio/js/partes.js`. El animal del encabezado de Albergues también empieza ahí: desde la segunda página que se visita, su foto ya está descargada y aparece junto con la página. Para agregar una página, copia una de las que ya existen, súmala a `SECCIONES` en ese archivo y, si necesita datos, dale una función en `paginas`, dentro de `sitio/js/controlador.js`.
 
 ## Organización (MVC)
 
