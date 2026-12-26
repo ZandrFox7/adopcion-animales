@@ -128,7 +128,7 @@ async function iniciar() {
     return;
   }
   avance(3);
-  vista.mostrarPie(modelo.actualizado, modelo.fuentes());
+  vista.mostrarPie(modelo.actualizado, modelo.porFuente());
   alElegir(abrir);
   alCerrarFicha(cerrar);
   await paginas[pagina]?.(modelo.destacados());

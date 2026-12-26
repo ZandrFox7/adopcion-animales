@@ -69,6 +69,7 @@ const LLEGADAS = {
   titulo: [{ clipPath: 'inset(0 0 100%)', translate: '0 70%' }, { clipPath: 'inset(0 0 -20%)', translate: 'none' }],
   foto: [{ clipPath: 'inset(100% 0 0 round 20px)' }, { clipPath: 'inset(0 round 20px)' }],
   bloque: [{ opacity: 0, translate: '0 64px' }, { opacity: 1, translate: 'none' }],
+  asomo: [{ translate: '0 100%' }, { translate: 'none' }],
 };
 const llegar = (e, turno = 0, tipo = e.dataset.llegada) => e.animate(LLEGADAS[tipo],
   { duration: tipo === 'foto' ? 1100 : 850, delay: turno * 80, easing: SUAVE, fill: 'backwards' });
@@ -92,7 +93,8 @@ function esperar(elementos, tipo) {
 }
 
 function alBajar() {
-  esperar(todos('main h2').filter(h => !h.closest('.panel, .albergue, #resultados')), 'titulo');
+  esperar(todos('main h2, .cierre h2').filter(h => !h.closest('.panel, .albergue, #resultados')), 'titulo');
+  esperar(todos('.asomados svg'), 'asomo');
   esperar(todos('#entradas li'), 'foto');
   esperar(todos('.panel:not(li), .ayudas > li, .albergue, .pasos li, details'), 'bloque');
   // Las barras de "Quiénes publican" crecen al llegar a ellas.
