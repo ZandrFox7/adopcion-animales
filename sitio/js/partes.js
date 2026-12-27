@@ -3,6 +3,13 @@
 (() => {
   const raiz = document.documentElement, pagina = raiz.dataset.pagina;
 
+  // Quien llega por un enlace antiguo con .html ve la dirección limpia. En tu computadora no cambia (direcciones.py).
+  const oficial = document.querySelector('link[rel="canonical"]');
+  if (oficial && location.pathname.endsWith('.html')) {
+    const limpia = new URL(oficial.href).pathname;
+    if (!limpia.endsWith('.html')) history.replaceState(history.state, '', limpia + location.search + location.hash);
+  }
+
   // Enlaces compartidos cuando todo estaba en una sola página.
   if (pagina === 'inicio') {
     const nueva = { '#animales': 'animales.html', '#como-adoptar': 'como-adoptar.html', '#ayudar': 'ayudar.html' }[location.hash];

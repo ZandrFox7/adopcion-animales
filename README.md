@@ -41,6 +41,8 @@ Las siluetas recortadas de la portada son opcionales. Para crearlas, instala tam
 
 **Buscadores.** Al publicar, `posicionar.mjs` escribe los animales del día en esas cuatro páginas y crea `sitemap.xml` y `robots.txt`. También mueve las fotos de avisos de particulares (Wukta) a `avisos/`, una carpeta que `robots.txt` pide no leer, porque algunas muestran teléfonos personales. Para sumar otra página de este tipo, copia una, cambia sus textos y su `data-filtro`, y enlázala en el pie (`sitio/js/partes.js`). El archivo `sitio/google3e67aa4e8ac2c93b.html` le demuestra a Google Search Console de quién es la web: no lo borres. Toda página nueva necesita su propio `title`, `description` y `canonical`.
 
+Al publicar, `direcciones.py` quita el `.html` de los enlaces: `animales.html` se ve como https://adopcion.toca.pe/animales. En `sitio/` escribe los enlaces con `.html`, como siempre, para poder probar en tu computadora. Las direcciones antiguas con `.html` siguen funcionando.
+
 Al publicar, `versionar.py` agrega una versión a los enlaces de estilos y programas. Así, quien ya había visitado la web no recibe la página nueva con los estilos viejos que guardó su navegador.
 
 La cabecera, el pie, la ficha del animal y el preloader son iguales en todas, así que están una sola vez, en `sitio/js/partes.js`. El animal del encabezado de Albergues también empieza ahí: desde la segunda página que se visita, su foto ya está descargada y aparece junto con la página. Para agregar una página, copia una de las que ya existen, súmala a `SECCIONES` en ese archivo y, si necesita datos, dale una función en `paginas`, dentro de `sitio/js/controlador.js`.
