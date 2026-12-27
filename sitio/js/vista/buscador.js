@@ -134,8 +134,9 @@ barra.addEventListener('click', e => {
 // contar y ejemplo reciben (campo, valor).
 let ATAJOS = [];
 export function ponerAtajos(ciudades, accion) {
-  ATAJOS = [['edad', 'menos-1', 'Cachorros'], ['edad', '8-mas', 'Mayores'], ['tamano', 'pequeño', 'Pequeños'], ['tamano', 'grande', 'Grandes'],
-    ...ciudades.map(c => ['ciudad', c, `En ${c}`])];
+  const [primera, ...otras] = ciudades.map(c => ['ciudad', c, `En ${c}`]);
+  ATAJOS = [...(primera ? [primera] : []), ['edad', 'menos-1', 'Cachorros'], ['edad', '8-mas', 'Mayores'], ['tamano', 'pequeño', 'Pequeños'], ['tamano', 'grande', 'Grandes'],
+    ...otras];
   $('atajos').replaceChildren(...ATAJOS.map(([campo, valor, texto]) => {
     const li = nodo('li'), boton = botonNuevo('', 'atajo', () => {
       ponerFiltros({ [campo]: valor });
@@ -386,9 +387,10 @@ export function mostrarLista(animales, { tandas, contar, ejemplo, exactos, sinIn
       botonDeFiltro('Ver todos los animales', LIMPIO, 'boton primario'));
     return;
   }
+  const ofrecer = activos.length > 1 && salidas.length > 0; // con un solo filtro, quitarlo es quitar todos
   $('vacio').replaceChildren(nodo('h3', 'Ningún animal cumple todo a la vez'),
-    nodo('p', salidas.length > 1 ? 'Quita uno de estos filtros para volver a ver animales.' : 'Prueba con otra palabra o quita los filtros.'),
-    ...(salidas.length > 1 ? salidas : []), botonDeFiltro('Quitar todos los filtros', LIMPIO, 'boton primario'));
+    nodo('p', ofrecer ? 'Quita uno de estos filtros para volver a ver animales.' : 'Prueba con otra palabra o quita los filtros.'),
+    ...(ofrecer ? salidas : []), botonDeFiltro('Quitar todos los filtros', LIMPIO, 'boton primario'));
 }
 
 // Con el panel de filtros abierto, el tabulador da la vuelta dentro de él.

@@ -178,10 +178,21 @@ export const listaPorWhatsApp = animales => 'https://wa.me/?text=' + encodeURICo
 export const rasgosDe = a => [a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
   .filter(Boolean).join(', ').toLowerCase();
 
-export function retrato(animal) {
+// Lleva a la ficha. Es un enlace de verdad: se puede abrir en otra pestaña o copiar. Un toque normal la abre aquí mismo.
+function haciaFicha(animal, clase) {
+  const a = enlace('', clase, `animales.html#${new URLSearchParams({ animal: animal.id })}`);
+  a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    abrir(animal, a);
+  });
+  return a;
+}
+
+export function retrato(animal, pronto = true) {
   const li = nodo('li'), boton = botonNuevo('', '', () => abrir(animal, boton));
   const marco = nodo('span', '', 'marco');
-  marco.append(foto(animal, { pronto: true }));
+  marco.append(foto(animal, { pronto }));
   boton.append(marco, nodo('b', animal.nombre));
   li.append(boton);
   return li;
@@ -190,7 +201,7 @@ export function retrato(animal) {
 const CORAZON = 'M12 20s-7.500-4.500-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.500-7.500 10-7.500 10Z';
 
 export function tarjeta(animal) {
-  const li = nodo('li', '', 'animal'), boton = botonNuevo('', 'tarjeta', () => abrir(animal, boton));
+  const li = nodo('li', '', 'animal'), boton = haciaFicha(animal, 'tarjeta');
   const marco = nodo('span', '', 'marco'), pie = nodo('span', '', 'pie'), origen = nodo('span', '', 'origen');
   marco.append(foto(animal));
   // Asoma al pasar el cursor: lo que ayuda a decidir si abrir la ficha.
@@ -223,7 +234,7 @@ export function corazonDe(animal) {
 
 // Uno en grande: su silueta y lo primero que cuenta de sí. Abre la misma ficha.
 export function protagonista(animal) {
-  const li = nodo('li', '', 'animal protagonista'), boton = botonNuevo('', 'grande', () => abrir(animal, boton));
+  const li = nodo('li', '', 'animal protagonista'), boton = haciaFicha(animal, 'grande');
   const texto = nodo('span', '', 'presenta'), rasgos = nodo('span', '', 'rasgos');
   rasgos.append(...[animal.edad?.texto, ...rasgosDe(animal).split(', '), animal.ciudad].filter(Boolean).map(r => nodo('span', mayus(r))));
   const ver = nodo('span', '', 'boton primario');

@@ -107,9 +107,10 @@ export function mostrarFuentes(fuentes) {
 const varios = (n, uno, muchos) => n && `${n} ${n === 1 ? uno : muchos}`;
 const juntar = new Intl.ListFormat('es');
 
-// Albergues: solo lo que se puede contar en los datos del día.
+// Albergues: solo lo que se puede contar en los datos del día. Los avisos de personas van después de los albergues.
 export function mostrarAlbergues(fuentes) {
-  $('albergues').replaceChildren(...fuentes.map(({ fuente, cuantos: n, perros, gatos, ciudades, particular, sitio, muestra }) => {
+  const enOrden = [...fuentes].sort((a, b) => a.particular - b.particular);
+  $('albergues').replaceChildren(...enOrden.map(({ fuente, cuantos: n, perros, gatos, ciudades, particular, sitio, muestra }, i) => {
     const li = nodo('li', '', 'albergue'), quien = nodo('div', '', 'quien'), fotos = nodo('ul', '', 'muestra'), acciones = nodo('p', '', 'acciones');
     const callan = n - perros - gatos;
     quien.append(nodo('h2', fuente), nodo('p', callan === n ? `${cuantos(n)}, sin indicar la especie`
@@ -120,7 +121,7 @@ export function mostrarAlbergues(fuentes) {
       quien.append(lugar);
     }
     if (particular) quien.append(nodo('p', 'Aquí publican personas, no un albergue.', 'nota'));
-    fotos.append(...muestra.map(retrato));
+    fotos.append(...muestra.map(a => retrato(a, i < 3)));
     const ver = enlace('', '', deFuente(fuente)), fuera = enlace('Su sitio', '', sitio);
     ver.append(nodo('span', `Ver ${cuantos(n)}`), flecha());
     fuera.append(icono('M8 16 17 7M9.500 7H17v7.500'));
