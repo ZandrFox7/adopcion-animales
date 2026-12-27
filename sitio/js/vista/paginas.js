@@ -34,7 +34,7 @@ export function mostrarSiluetas(animales) {
 // Inicio: la portada y lo que hay hoy, en cifras.
 export function mostrarPortada(animales, total, fuentes, mayores) {
   mostrarSiluetas(animales);
-  $('resumen').textContent = `${cuantos(total)} de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
+  $('resumen').textContent = `${cuantos(total)} en adopción de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
   $('cifras').replaceChildren(...[[total, 'animales buscan casa'], [fuentes, 'albergues y sitios reunidos'], [mayores, 'tienen 8 años o más'], [1, 'vez al día se actualiza']].map(([n, texto]) => {
     const li = nodo('li');
     li.append(nodo('b', n), nodo('span', texto));
@@ -82,6 +82,14 @@ export function mostrarGrupos(datos) {
     return label;
   }));
   elegir(...GRUPOS[0]);
+}
+
+// Las páginas de perros, gatos, cachorros y Lima. datos(filtro, ids) da cuántos hay y los que se muestran;
+// ids son los que ya vienen escritos en la página.
+export function mostrarGrupo(datos) {
+  const lista = $('grupo'), { total, animales } = datos(Object.fromEntries(new URLSearchParams(lista.dataset.filtro)), [...lista.children].map(li => li.dataset.id));
+  lista.replaceChildren(...animales.map(tarjeta));
+  $('ver-todos').firstElementChild.textContent = `Ver los ${total}`;
 }
 
 const HUELLA = 'M12 12.500c-2.800 0-5.200 2.600-5.200 4.900 0 1.600 1.200 2.600 2.700 2.600 1 0 1.600-.4 2.500-.4s1.500.4 2.500.4c1.500 0 2.700-1 2.700-2.600 0-2.300-2.400-4.900-5.200-4.900ZM3 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0M7.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M13.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M17.600 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0';

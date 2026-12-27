@@ -277,7 +277,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 .elegido{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px;border-radius:var(--radio-s);background:var(--oscuro);color:#fff;font-weight:650;line-height:1.2;transition:background-color var(--t-color),color var(--t-color)}
 .elegido::after{content:"";width:11px;height:11px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%);transition:rotate var(--t-mover) var(--calma)}
 .tarjetas{display:grid;gap:clamp(20px,2vw,32px) clamp(12px,1.3vw,20px)}
-#lista,#sugeridos .tarjetas{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))}
+#lista,#grupo,#sugeridos .tarjetas{grid-template-columns:repeat(auto-fill,minmax(min(15rem,100%),1fr))}
 /* Uno a uno: una carta grande y, detrás, las que siguen */
 #baraja{display:grid;grid-template-columns:auto minmax(0,62rem) auto;justify-content:center;align-items:center;gap:42px clamp(16px,2.4vw,36px)}
 .mazo{position:relative;grid-area:1/2}
@@ -330,6 +330,13 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 #sin-datos:not(:empty){display:grid;gap:4px;margin-top:clamp(24px,3vw,40px);padding:18px 22px;border-radius:var(--radio-m);background:var(--papel);color:var(--tenue)}
 #sin-datos button{color:var(--tinta)}
 
+/* Páginas de búsqueda (perros, gatos, cachorros, Lima): las tarjetas del listado y tres consejos lado a lado */
+a.tarjeta{color:inherit;text-decoration:none}
+#ver-todos{width:fit-content;margin:clamp(20px,2.4vw,36px) auto 0}
+.consejos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:clamp(10px,1vw,16px);margin-block:clamp(16px,1.8vw,28px) 18px}
+.consejos li{padding:clamp(18px,1.7vw,28px);border-radius:var(--radio);background:var(--papel)}
+.consejos h3{font-size:1.25rem;text-wrap:balance}.consejos p{margin-top:8px;color:var(--tenue);line-height:1.45}
+[data-pagina=grupo] .encabezado h1{white-space:normal;text-wrap:balance}[data-pagina=grupo] :is(.bajada p,.partes){max-width:44rem}
 /* Albergues: tarjetas iguales, tres por línea, para compararlos de un vistazo */
 #albergues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
 .albergue{display:grid;grid-template-rows:auto 1fr;overflow:hidden;border:1px solid var(--linea);border-radius:var(--radio);background:#fff;transition:border-color var(--t-color)}
@@ -776,7 +783,7 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   /* La carta en vertical: la foto arriba y lo esencial debajo */
   .carta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(22rem,100svh - 23rem,38rem)}.c-texto{gap:10px;padding:16px 18px 18px}.c-texto h3{font-size:1.875rem}.c-historia{-webkit-line-clamp:2;font-size:1rem}.c-fuente{display:none}.c-foto img{object-position:50% 45%}.c-texto .boton{width:100%}.carta .rasgos>*{padding:4px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
   #atajos:empty{height:3.375rem}.cara{width:2.75rem;height:2.75rem}.atajo{gap:10px;padding:5px 15px 5px 5px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
-  #lista,#sugeridos .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#sugeridos .tarjetas>:last-child:nth-child(odd){display:none}
+  #lista,#grupo,#sugeridos .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#sugeridos .tarjetas>:last-child:nth-child(odd){display:none}
   .tarjeta,.tarjeta .marco{border-radius:var(--radio-m)}.pie{padding-top:9px}.pie b{font-size:1.125rem}.datos{font-size:.9688rem}.origen{font-size:.875rem}
   .animal>.guardar{right:8px;top:8px}.edad{left:8px;bottom:8px;padding:4px 10px;font-size:.8438rem}.antiguo{left:6px;top:8px;max-width:calc(100% - 12px - 3rem);padding:4px 9px}
   .rasgos>*{padding:3px 8px;font-size:.8125rem}
