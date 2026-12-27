@@ -54,8 +54,9 @@ writeFileSync(archivo, texto);
 const modelo = new Animales();
 await modelo.cargar(`data:application/json,${encodeURIComponent(texto)}`);
 
+// El archivo google….html solo le demuestra a Google Search Console de quién es la web: no es una página.
 const conDatosDelDia = new Set(['index.html', 'animales.html', 'albergues.html']), direcciones = [];
-for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && f !== '404.html').sort()) {
+for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && f !== '404.html' && !f.startsWith('google')).sort()) {
   const ruta = join(carpeta, pagina), html = readFileSync(ruta, 'utf8');
   const [lista, filtro] = html.match(/<ul class="tarjetas" id="grupo" data-filtro="([^"]+)">/) || [];
   if (lista) {
