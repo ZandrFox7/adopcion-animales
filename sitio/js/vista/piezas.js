@@ -49,7 +49,7 @@ export function enlace(texto, clase, url) {
 
 export const HUELLA = 'M12 12.500c-2.800 0-5.200 2.600-5.200 4.900 0 1.600 1.200 2.600 2.700 2.600 1 0 1.600-.4 2.500-.4s1.500.4 2.500.4c1.500 0 2.700-1 2.700-2.600 0-2.300-2.400-4.900-5.200-4.900ZM3 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0M7.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M13.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M17.600 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0';
 // Lo que se ve si una foto no llega: una huella en vez del cuadro roto del navegador.
-const SIN_FOTO = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 72 72" width="720" height="720"><path fill="#ece3db" d="M-24-24h72v72h-72z"/><path fill="#cbbcaf" d="${HUELLA}"/></svg>`)}`;
+const SIN_FOTO = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 72 72" width="720" height="720"><path fill="#dde6f3" d="M-24-24h72v72h-72z"/><path fill="#a9bbd8" d="${HUELLA}"/></svg>`)}`;
 
 // Cada publicación puede borrar o mover fotos, y una página ya abierta sigue pidiendo las de antes.
 // Si una falla, se piden los datos nuevos y se prueba otra vez. Cómo pedirlos lo decide el controlador.

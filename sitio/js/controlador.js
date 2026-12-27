@@ -56,9 +56,10 @@ const paginas = {
 
   inicio({ portada }) {
     const fuentes = modelo.porFuente();
-    vista.mostrarPortada(portada, modelo.lista.length, fuentes.length, modelo.contar({}, 'edad', '8-mas'));
+    vista.mostrarPortada(portada, modelo.lista.length, fuentes.length);
     vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
-    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 5, portada) }));
+    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 5, portada) }),
+      (campo, valor) => modelo.ejemplo({}, campo, valor));
     vista.mostrarFuentes(fuentes);
   },
 

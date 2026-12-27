@@ -1,13 +1,13 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
 import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, cuidarFoto, LUGAR, HUELLA } from './piezas.js';
 
-// Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
+// Los grupos que se pueden mirar en Inicio: el filtro que usan, su nombre y qué incluyen. El primero empieza elegido.
 const GRUPOS = [
-  ['edad=menos-1', 'Menos de 1 año'],
-  ['edad=1-7', 'De 1 a 7 años'],
-  ['edad=8-mas', '8 años o más'],
-  ['especie=gato', 'Gatos'],
-  ['ciudad=Lima', 'En Lima'],
+  ['edad=menos-1', 'Cachorros', 'Menos de 1 año'],
+  ['edad=1-7', 'Adultos', 'De 1 a 7 años'],
+  ['edad=8-mas', 'Mayores', '8 años o más'],
+  ['especie=gato', 'Gatos', 'De toda edad'],
+  ['ciudad=Lima', 'En Lima', 'Perros y gatos'],
 ];
 
 export function mostrarPie(fecha, fuentes) {
@@ -31,15 +31,10 @@ export function mostrarSiluetas(animales) {
   }));
 }
 
-// Inicio: la portada y lo que hay hoy, en cifras.
-export function mostrarPortada(animales, total, fuentes, mayores) {
+// Inicio: la portada y cuántos animales hay hoy.
+export function mostrarPortada(animales, total, fuentes) {
   mostrarSiluetas(animales);
   $('resumen').textContent = `${cuantos(total)} en adopción de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
-  $('cifras').replaceChildren(...[[total, 'animales buscan casa'], [fuentes, 'albergues y sitios reunidos'], [mayores, 'tienen 8 años o más'], [1, 'vez al día se actualiza']].map(([n, texto]) => {
-    const li = nodo('li');
-    li.append(nodo('b', n), nodo('span', texto));
-    return li;
-  }));
 }
 
 // contar(filtros) dice cuántos animales hay con lo elegido, antes de cambiar de página.
@@ -60,8 +55,8 @@ export function prepararBusqueda(ciudades, contar) {
 }
 
 // Inicio: se elige un grupo y debajo cambian sus animales: uno en grande y los demás en las tarjetas del listado.
-// datos(filtro) da cuántos hay y algunos de ellos.
-export function mostrarGrupos(datos) {
+// datos(filtro) da cuántos hay y algunos de ellos; cara(filtro), quién pone la foto de ese grupo.
+export function mostrarGrupos(datos, cara) {
   const caja = $('grupos-inicio');
   const elegir = (filtro, titulo) => {
     const { total, animales } = datos(Object.fromEntries(new URLSearchParams(filtro)));
@@ -74,11 +69,14 @@ export function mostrarGrupos(datos) {
     $('ver-grupo').firstElementChild.textContent = `Ver los ${total}`;
     $('ver-grupo').ariaLabel = `Ver los ${total}: ${titulo}`;
   };
-  caja.append(...GRUPOS.map(([filtro, titulo], i) => {
-    const label = nodo('label'), radio = nodo('input');
+  caja.append(...GRUPOS.map(([filtro, titulo, detalle], i) => {
+    const label = nodo('label'), radio = nodo('input'), opcion = nodo('span', '', 'grupo-foto'), marco = nodo('span', '', 'cara');
+    const quien = cara(...filtro.split('=')), { total } = datos(Object.fromEntries(new URLSearchParams(filtro)));
     Object.assign(radio, { type: 'radio', name: 'grupo', value: filtro, checked: !i });
     radio.addEventListener('change', () => elegir(filtro, titulo));
-    label.append(radio, nodo('span', titulo));
+    marco.append(quien ? foto(quien) : icono(LUGAR));
+    opcion.append(marco, nodo('b', titulo), nodo('small', `${detalle}: ${total}`));
+    label.append(radio, opcion);
     return label;
   }));
   elegir(...GRUPOS[0]);
