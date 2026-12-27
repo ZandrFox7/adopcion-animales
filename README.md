@@ -60,6 +60,8 @@ Los filtros y la ficha abierta quedan en la dirección de la página, así que s
 
 `.github/workflows/pagina.yml` lee las fuentes cada día a las 5:42 a. m. (hora de Lima) y publica la página. También la publica cuando subes cambios a `main`, reutilizando los datos del día.
 
+La dirección es https://adopcion.toca.pe/. El dominio se configura en **Settings > Pages > Custom domain** y su registro (CNAME `adopcion` hacia `zandrfox7.github.io`) está en el DNS de toca.pe, en Netlify. La dirección anterior de github.io redirige sola.
+
 Para activarlo: **Settings > Pages > Source > GitHub Actions**. Luego, en **Actions**, ejecuta "Actualizar y publicar la página" con **Run workflow**. Con GitHub Free el repositorio debe ser público.
 
 Los datos y las fotos no se guardan en el repositorio, porque cambian a diario y pertenecen a los albergues, a sus fotógrafos y a quienes publican. Pide permiso antes de difundir la página.
