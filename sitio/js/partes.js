@@ -84,8 +84,8 @@
       <a class="boton primario" href="${siguiente}"><span>${texto}</span><i>${svg('M5 12h14m-6-6 6 6-6 6')}</i></a></div>
     <div class="indice">
       <div><h3>Secciones</h3><ul>${enlaces(SECCIONES.map(([, url, nombre]) => [url, nombre]))}</ul></div>
-      <div><h3>Buscar</h3><ul>${enlaces([['animales.html?especie=perro', 'Perros'], ['animales.html?especie=gato', 'Gatos'],
-        ['animales.html?edad=menos-1', 'Menos de 1 año'], ['animales.html?edad=8-mas', '8 años o más'], ['animales.html?guardados=si', 'Mis guardados']])}</ul></div>
+      <div><h3>Buscar</h3><ul>${enlaces([['perros-en-adopcion.html', 'Perros'], ['gatos-en-adopcion.html', 'Gatos'],
+        ['cachorros-en-adopcion.html', 'Cachorros'], ['adopcion-en-lima.html', 'En Lima'], ['animales.html?edad=8-mas', '8 años o más'], ['animales.html?guardados=si', 'Mis guardados']])}</ul></div>
       <div class="publican"><h3>Quiénes publican</h3><ul id="origenes">${enlaces([['albergues.html', 'Albergues y sitios de adopción']])}</ul></div>
     </div>
   </div>
@@ -101,8 +101,8 @@
 <div class="c-sol">${PERSONAJES}</div></div><p>Buscando a quienes te esperan</p></div>`;
 
   // El preloader sale una vez, al llegar al sitio. Al recargar o entre una página y otra no: sería una espera inventada.
-  // La página 404 no tiene datos que esperar.
-  let primera = pagina !== 'perdida';
+  // La página 404 no tiene datos que esperar, y las de búsqueda (grupo) ya traen a sus animales escritos.
+  let primera = pagina !== 'perdida' && pagina !== 'grupo';
   try {
     if (sessionStorage.getItem('visto')) primera = false;
     else if (primera) sessionStorage.setItem('visto', '1');

@@ -46,6 +46,14 @@ function seguirDireccion() {
 }
 
 const paginas = {
+  // Las páginas a las que se llega desde un buscador. Conservan a los animales que ya se están viendo.
+  grupo() {
+    vista.mostrarGrupo((filtro, ids) => {
+      const vistos = ids.map(id => modelo.buscarPorId(id)).filter(Boolean);
+      return { total: modelo.filtrar(filtro).length, animales: vistos.length ? vistos : modelo.paraBuscadores(filtro, 24) };
+    });
+  },
+
   inicio({ portada }) {
     const fuentes = modelo.porFuente();
     vista.mostrarPortada(portada, modelo.lista.length, fuentes.length, modelo.contar({}, 'edad', '8-mas'));

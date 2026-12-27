@@ -213,6 +213,11 @@ export class Animales {
     return [...grupo, ...turno.filter(a => !grupo.includes(a))].slice(0, cantidad);
   }
 
+  // Los de una página de búsqueda (perros-en-adopcion.html y las demás): de albergues y con foto.
+  paraBuscadores(filtro, cantidad) {
+    return this.filtrar(filtro).filter(a => a.foto && !a.particular && !a.antiguo).slice(0, cantidad);
+  }
+
   // Los que se ofrecen en Cómo adoptar, de a pocos: primero los que tienen silueta. Cambian cada día y cada vuelta trae a los siguientes.
   paraElegir(filtro, cantidad, vuelta = 0, dia = hoy()) {
     const girar = lista => lista.map((_, i) => lista[(dia * cantidad + i) % lista.length]);
