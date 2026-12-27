@@ -68,13 +68,14 @@
         <li>¿Qué requisitos piden para adoptar?</li>
         <li>¿Cómo se lleva con niños y con otros animales?</li>
       </ul><button type="button" class="boton claro" id="d-copiar" aria-live="polite"><span>Copiar un mensaje con estas preguntas</span></button>
+      <p id="d-como"></p>
       <a class="enlace" id="d-guia" href="como-adoptar.html"></a></div>
     <div id="d-otros"><h3>También podrían encajar contigo</h3><ul id="parecidos"></ul></div>
   </div>
   <div class="d-acciones">
     <p id="d-salida"></p>
     <a class="boton primario" id="d-url" target="_blank" rel="noopener" aria-describedby="d-salida"><span></span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6M19 5l-9 9M17 14v5H5V7h5"/></svg></i></a>
-    <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Enviar por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 12v8h14v-8"/></svg><span>Enviar</span></a>
+    <a class="boton claro" id="d-compartir" target="_blank" rel="noopener" aria-label="Compartir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4 4 4-4 4 4M5 12v8h14v-8"/></svg><span>Compartir</span></a>
   </div>
 </dialog>`;
 
@@ -99,7 +100,7 @@
   </div>
   <div class="base"><div class="ancho">
       <a class="autor" href="https://toca.pe/" target="_blank" rel="noopener"><span>Web creada por</span><b>toca.pe</b><i>${svg('M8 16 17 7M9.500 7H17v7.500')}</i></a>
-      <div class="creditos"><p id="fecha">Se actualiza cada día.</p><p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
+      <div class="creditos"><p id="fecha">Se actualiza cada día.</p><p id="sin-respuesta" hidden></p><p>Las fotos y los textos pertenecen a quienes los publican.</p></div>
   </div></div>
 </footer>
 <button type="button" id="subir" aria-label="Volver arriba"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>`;
