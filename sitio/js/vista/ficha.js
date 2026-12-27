@@ -1,5 +1,5 @@
 // Vista: la ficha de un animal, que se abre encima de cualquier página.
-import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar, copiar, porWhatsApp, cuidarFoto } from './piezas.js';
+import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar, copiar, porWhatsApp, mensajePara, enTexto, cuidarFoto } from './piezas.js';
 
 const CAMPOS = {
   peso: 'Peso', nacimiento: 'Nacimiento', actividad: 'Actividad', salud: 'Salud', vacunas: 'Vacunas',
@@ -49,7 +49,7 @@ function llenarFicha(animal, parecidos) {
   $('d-origen').textContent = `${mayus(animal.especie) || 'Especie sin indicar'}, publicado por ${animal.fuente}`;
   // Quien publica por su cuenta a veces olvida retirar el aviso: mejor decir de cuándo es.
   $('d-aviso').hidden = !animal.antiguo;
-  $('d-aviso').textContent = animal.antiguo ? `${antiguedad(animal)}. Tiene más de seis meses: quizá ya encontró hogar.` : '';
+  $('d-aviso').lastElementChild.textContent = animal.antiguo ? `${antiguedad(animal)}. Tiene más de seis meses: quizá ya encontró hogar.` : '';
   $('d-claves').replaceChildren(...CLAVES.filter(([, dato]) => dato(animal)).map(([titulo, dato, dibujo]) => {
     const fila = nodo('div');
     const termino = nodo('dt', titulo);
@@ -73,15 +73,18 @@ function llenarFicha(animal, parecidos) {
       return fila;
     }));
   $('d-mas').hidden = !$('d-datos').children.length;
-  $('d-url').firstElementChild.textContent = `Ver ${animal.particular ? 'aviso' : `a ${animal.nombre}`} en ${animal.fuente}`;
-  $('d-salida').textContent = animal.particular
+  $('d-url').firstElementChild.textContent = animal.enLista ? `Ir a la lista de ${animal.fuente}`
+    : `Ver ${animal.particular ? 'aviso' : `a ${animal.nombre}`} en ${animal.fuente}`;
+  $('d-salida').textContent = animal.enLista ? `Se abre su lista completa. Busca a ${animal.nombre} allí.` : animal.particular
     ? 'Se abre su aviso. Allí contactas a quien publicó.'
     : 'Se abre su sitio. Allí coordinas la adopción.';
-  const original = animal.url.startsWith('https://') ? animal.url : '#', otras = (animal.fotos?.length || 0) - 1;
+  const original = animal.url.startsWith('https://') ? animal.url : '#', otras = (animal.fotos?.length ?? animal.cuantas_fotos ?? 0) - 1;
   $('d-url').href = $('d-fotos').href = original;
   $('d-fotos').hidden = otras < 1;
   $('d-fotos').textContent = `${otras} ${otras === 1 ? 'foto' : 'fotos'} más en ${animal.fuente}`;
   $('d-compartir').href = porWhatsApp(animal);
+  $('d-guia').href = `como-adoptar.html?${new URLSearchParams({ animal: animal.id })}`;
+  $('d-guia').textContent = `Cómo adoptar a ${animal.nombre}`;
   $('d-otros').hidden = !parecidos.length;
   $('parecidos').replaceChildren(...parecidos.map(retrato));
   const i = vecinos.indexOf(animal);
@@ -151,8 +154,7 @@ export function alCerrarFicha(accion) {
 $('anterior').addEventListener('click', () => vecino(-1));
 $('siguiente').addEventListener('click', () => vecino(1));
 $('d-copiar').addEventListener('click', e => copiar(
-  `Hola, vi a ${abierto.nombre} en ${abierto.fuente} y me interesa adoptar (${abierto.url}). Quisiera saber:\n` +
-  [...document.querySelectorAll('.preguntas li')].map(li => `- ${li.textContent}`).join('\n'), e.currentTarget));
+  enTexto(mensajePara(abierto, [...document.querySelectorAll('.preguntas li')].map(li => li.textContent))), e.currentTarget));
 $('cerrar').addEventListener('click', () => ficha.close());
 ficha.addEventListener('click', e => { if (e.target === ficha) ficha.close(); });
 // Al bajar, el nombre pasa a la barra de la ficha.

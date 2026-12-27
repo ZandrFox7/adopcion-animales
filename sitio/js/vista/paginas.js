@@ -1,13 +1,13 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, cuidarFoto, LUGAR, HUELLA } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, mensajePara, enTexto, cuidarFoto, LUGAR, HUELLA } from './piezas.js';
 
-// Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
+// Los grupos que se pueden mirar en Inicio: el filtro que usan, su nombre y qué incluyen. El primero empieza elegido.
 const GRUPOS = [
-  ['edad=menos-1', 'Menos de 1 año'],
-  ['edad=1-7', 'De 1 a 7 años'],
-  ['edad=8-mas', '8 años o más'],
-  ['especie=gato', 'Gatos'],
-  ['ciudad=Lima', 'En Lima'],
+  ['edad=menos-1', 'Cachorros', 'Menos de 1 año'],
+  ['edad=1-7', 'Adultos', 'De 1 a 7 años'],
+  ['edad=8-mas', 'Mayores', '8 años o más'],
+  ['especie=gato', 'Gatos', 'De toda edad'],
+  ['ciudad=Lima', 'En Lima', 'Perros y gatos'],
 ];
 
 export function mostrarPie(fecha, fuentes) {
@@ -31,15 +31,10 @@ export function mostrarSiluetas(animales) {
   }));
 }
 
-// Inicio: la portada y lo que hay hoy, en cifras.
-export function mostrarPortada(animales, total, fuentes, mayores) {
+// Inicio: la portada y cuántos animales hay hoy. Los avisos antiguos se cuentan aparte: quizá ya tienen casa.
+export function mostrarPortada(animales, total, antiguos, fuentes) {
   mostrarSiluetas(animales);
-  $('resumen').textContent = `${cuantos(total)} en adopción de ${fuentes} albergues y sitios de adopción del Perú, en un solo lugar.`;
-  $('cifras').replaceChildren(...[[total, 'animales buscan casa'], [fuentes, 'albergues y sitios reunidos'], [mayores, 'tienen 8 años o más'], [1, 'vez al día se actualiza']].map(([n, texto]) => {
-    const li = nodo('li');
-    li.append(nodo('b', n), nodo('span', texto));
-    return li;
-  }));
+  $('resumen').textContent = `${cuantos(total - antiguos)} en adopción de ${fuentes} albergues y sitios del Perú${antiguos ? `, y ${antiguos === 1 ? '1 aviso antiguo' : `${antiguos} avisos antiguos`} por confirmar` : ''}.`;
 }
 
 // contar(filtros) dice cuántos animales hay con lo elegido, antes de cambiar de página.
@@ -60,8 +55,8 @@ export function prepararBusqueda(ciudades, contar) {
 }
 
 // Inicio: se elige un grupo y debajo cambian sus animales: uno en grande y los demás en las tarjetas del listado.
-// datos(filtro) da cuántos hay y algunos de ellos.
-export function mostrarGrupos(datos) {
+// datos(filtro) da cuántos hay y algunos de ellos; cara(filtro), quién pone la foto de ese grupo.
+export function mostrarGrupos(datos, cara) {
   const caja = $('grupos-inicio');
   const elegir = (filtro, titulo) => {
     const { total, animales } = datos(Object.fromEntries(new URLSearchParams(filtro)));
@@ -74,11 +69,14 @@ export function mostrarGrupos(datos) {
     $('ver-grupo').firstElementChild.textContent = `Ver los ${total}`;
     $('ver-grupo').ariaLabel = `Ver los ${total}: ${titulo}`;
   };
-  caja.append(...GRUPOS.map(([filtro, titulo], i) => {
-    const label = nodo('label'), radio = nodo('input');
+  caja.append(...GRUPOS.map(([filtro, titulo, detalle], i) => {
+    const label = nodo('label'), radio = nodo('input'), opcion = nodo('span', '', 'grupo-foto'), marco = nodo('span', '', 'cara');
+    const quien = cara(...filtro.split('=')), { total } = datos(Object.fromEntries(new URLSearchParams(filtro)));
     Object.assign(radio, { type: 'radio', name: 'grupo', value: filtro, checked: !i });
     radio.addEventListener('change', () => elegir(filtro, titulo));
-    label.append(radio, nodo('span', titulo));
+    marco.append(quien ? foto(quien) : icono(LUGAR));
+    opcion.append(marco, nodo('b', titulo), nodo('small', `${detalle}: ${total}`));
+    label.append(radio, opcion);
     return label;
   }));
   elegir(...GRUPOS[0]);
@@ -90,6 +88,7 @@ export function mostrarGrupo(datos) {
   const lista = $('grupo'), { total, animales } = datos(Object.fromEntries(new URLSearchParams(lista.dataset.filtro)), [...lista.children].map(li => li.dataset.id));
   lista.replaceChildren(...animales.map(tarjeta));
   $('ver-todos').firstElementChild.textContent = `Ver los ${total}`;
+  $('filtrar').firstElementChild.textContent = `Filtrar ${total === 1 ? 'la lista' : `los ${total}`}`;
 }
 
 const deFuente = fuente => `animales.html?${new URLSearchParams({ fuente })}`;
@@ -134,21 +133,22 @@ export function mostrarAlbergues(fuentes) {
 }
 
 // Cómo adoptar: una guía que se sigue con un animal elegido. Lo que no depende de los datos funciona desde el inicio.
-let elegido = null;
+let elegido = null, mensaje;
 const marcarHecho = (paso, hecho = true) => document.querySelector(`.g-pasos [href="#paso-${paso}"]`).classList.toggle('hecho', hecho);
 
 function escribirMensaje() {
-  const preguntas = new FormData($('armar')).getAll('pregunta'), lista = nodo('ul', '', 'preguntar');
-  lista.append(...preguntas.map(p => nodo('li', p)));
-  $('mensaje').replaceChildren(nodo('p', `Hola${elegido ? `, vi a ${elegido.nombre} y` : ','} me interesa adoptar.${preguntas.length ? ' Quisiera saber:' : ''}`),
-    ...(preguntas.length ? [lista] : []));
+  const lista = nodo('ul', '', 'preguntar');
+  mensaje = mensajePara(elegido, new FormData($('armar')).getAll('pregunta'));
+  lista.append(...mensaje.preguntas.map(p => nodo('li', p)));
+  $('mensaje').replaceChildren(nodo('p', mensaje.saludo), ...(mensaje.preguntas.length ? [lista] : []),
+    ...(mensaje.enlace ? [nodo('p', `Aquí se ve: ${mensaje.enlace}`, 'm-enlace')] : []));
 }
 
 export function prepararGuia() {
   if (!$('armar')) return;
   $('armar').addEventListener('input', escribirMensaje);
   $('copiar').addEventListener('click', e => {
-    copiar([$('mensaje').firstChild.textContent, ...[...document.querySelectorAll('#mensaje li')].map(li => `- ${li.textContent}`)].join('\n'), e.currentTarget);
+    copiar(enTexto(mensaje), e.currentTarget);
     marcarHecho(3);
   });
   const casillas = [...$('listos').elements];
@@ -183,17 +183,23 @@ function acompanar(animal) {
   $('g-animal').replaceChildren(nodo('span', '', 'sol'), nueva);
   const para = nodo('span');
   para.append('Para ', nodo('b', animal.fuente), `, sobre ${animal.nombre}`);
-  $('para').replaceChildren(foto(animal, { pronto: true }), para);
+  $('para').replaceChildren(...(animal.afiche ? [] : [foto(animal, { pronto: true })]), para);
   $('publicacion').hidden = false;
   $('publicacion').href = animal.url;
-  $('publicacion').firstElementChild.textContent = 'Ver publicación';
+  $('publicacion').firstElementChild.textContent = animal.enLista ? 'Ver su lista' : 'Ver publicación';
   escribirMensaje();
 }
 
 // buscar(filtros, vuelta) da los que se muestran, si hay más y cuántos son en total. Cada vuelta trae a los siguientes.
-export function mostrarQuienes(buscar, hayGuardados) {
+// traido: a quien la persona ya vio. pedido: llegó con "Cómo adoptar a…", así que el primer paso está hecho.
+export function mostrarQuienes(buscar, hayGuardados, traido, pedido) {
   const form = $('elegir'), caja = $('quienes');
   let vuelta = 0;
+  if (traido) acompanar(traido);
+  if (traido && pedido) {
+    marcarHecho(1);
+    document.querySelector('.g-titulo p').textContent = `Ya elegiste a ${traido.nombre}. Sigue estos pasos para adoptar.`;
+  }
   if (hayGuardados) {
     const label = nodo('label'), radio = nodo('input');
     Object.assign(radio, { type: 'radio', name: 'especie', value: 'guardados' });
@@ -203,7 +209,9 @@ export function mostrarQuienes(buscar, hayGuardados) {
   const dibujar = () => {
     const { especie, edad } = Object.fromEntries(new FormData(form));
     const filtros = Object.fromEntries(Object.entries(especie === 'guardados' ? { guardados: '1', edad } : { especie, edad }).filter(([, v]) => v));
-    const { animales, total, hayMas } = buscar(filtros, vuelta);
+    const { animales: hallados, total, hayMas } = buscar(filtros, vuelta);
+    const animales = traido && !vuelta && !Object.keys(filtros).length
+      ? [traido, ...hallados.filter(a => a !== traido)].slice(0, Math.max(1, hallados.length)) : hallados;
     caja.replaceChildren(...animales.map(a => {
       const label = nodo('label'), radio = nodo('input'), marco = nodo('span', '', 'marco'), datos = nodo('span', '', 'g-datos');
       Object.assign(radio, { type: 'radio', name: 'quien', value: a.id });

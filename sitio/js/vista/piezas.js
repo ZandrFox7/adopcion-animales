@@ -74,6 +74,12 @@ export function cuidarFoto(img, animal, campos) {
 
 export function foto(animal, { grande = false, pronto = false } = {}) {
   if (!animal.foto) return nodo('span', 'Sin foto', 'sinfoto');
+  // Un afiche se vería cortado y con el teléfono de una persona a la vista: entero, solo en la ficha.
+  if (animal.afiche) {
+    const aviso = nodo('span', '', 'sinfoto');
+    aviso.append(icono(HUELLA), nodo('span', 'Ver afiche'));
+    return aviso;
+  }
   const img = nodo('img');
   if (!pronto) img.loading = 'lazy';
   img.alt = '';
@@ -137,17 +143,36 @@ export async function copiar(texto, boton) {
   setTimeout(() => { letrero.textContent = antes; }, 3500);
 }
 
+// La ficha en esta web. La dirección sale de la etiqueta canonical, que siempre es la pública.
+const fichaDe = ({ id }) => {
+  const base = document.querySelector('link[rel=canonical]')?.href || document.baseURI;
+  return new URL(`animales.html#${new URLSearchParams({ animal: id })}`, base).href;
+};
+// Donde quien lo publicó reconoce al animal. Si su sitio solo tiene una lista general, sirve más la ficha de aquí.
+const referenciaDe = animal => animal.enLista ? fichaDe(animal) : animal.url;
+
+// El mensaje para quien lo publicó, igual en la ficha y en la guía. partes: saludo, preguntas y enlace.
+export const mensajePara = (animal, preguntas) => ({
+  saludo: `Hola${animal ? `, vi a ${animal.nombre} en ${animal.fuente} y` : ','} me interesa adoptar.${preguntas.length ? ' Quisiera saber:' : ''}`,
+  preguntas,
+  enlace: animal ? referenciaDe(animal) : '',
+});
+export const enTexto = ({ saludo, preguntas, enlace: url }) =>
+  [saludo, ...preguntas.map(p => `- ${p}`), ...(url ? ['', `Aquí se ve: ${url}`] : [])].join('\n');
+
 // Lo que se envía para que alguien conozca a un animal: solo con los datos que la fuente publica.
-function presentacion({ nombre, edad, ciudad }) {
+function presentacion(animal) {
+  const { nombre, edad, ciudad } = animal;
   const datos = [edad && `tiene ${edad.texto.toLowerCase()}`, ciudad && `está en ${ciudad}`].filter(Boolean).join(' y ');
-  return `${nombre} busca un hogar. ${datos && `${mayus(datos)}. `}Mira su publicación:`;
+  return `${nombre} busca un hogar.${datos && ` ${mayus(datos)}.`}${animal.antiguo ? ` ${antiguedad(animal)}: hay que preguntar si sigue disponible.` : ''}`;
 }
-export const porWhatsApp = animal => `https://wa.me/?text=${encodeURIComponent(`${presentacion(animal)} ${animal.url}`)}`;
+export const porWhatsApp = animal => 'https://wa.me/?text=' + encodeURIComponent(
+  `${presentacion(animal)}\n\nMira su ficha: ${fichaDe(animal)}\n\nLo publicó ${animal.fuente}: ${animal.url}`);
 
 // Los guardados, en un solo mensaje para la familia. Hasta 20, para que el enlace no sea larguísimo.
 export const listaPorWhatsApp = animales => 'https://wa.me/?text=' + encodeURIComponent([
   animales.length === 1 ? 'Me gustó este animal en adopción:' : 'Me gustaron estos animales en adopción:',
-  ...animales.slice(0, 20).map(a => `${a.nombre}, en ${a.fuente}: ${a.url}`)].join('\n\n'));
+  ...animales.slice(0, 20).map(a => `${a.nombre}, de ${a.fuente}: ${fichaDe(a)}`)].join('\n\n'));
 
 // "hembra, pequeña". La edad va aparte, sobre la foto.
 export const rasgosDe = a => [a.sexo, a.sexo === 'Hembra' ? a.tamano?.replace(/o\b/g, 'a') : a.tamano]
