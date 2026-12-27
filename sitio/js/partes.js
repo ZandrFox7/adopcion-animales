@@ -110,7 +110,9 @@
 
   // El preloader sale al llegar al sitio y al recargar. Entre una página y otra no: haría más lento pasear por la web.
   // La página 404 no tiene datos que esperar, y las de búsqueda (grupo) ya traen a sus animales escritos.
-  let primera = pagina !== 'perdida' && pagina !== 'grupo';
+  // Tampoco sale si la persona pidió menos movimiento o ahorrar datos: solo la haría esperar.
+  const sinPrisa = !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches && !globalThis.navigator?.connection?.saveData;
+  let primera = sinPrisa && pagina !== 'perdida' && pagina !== 'grupo';
   try {
     const recarga = performance.getEntriesByType('navigation')[0]?.type === 'reload';
     if (sessionStorage.getItem('visto') && !recarga) primera = false;
@@ -121,7 +123,7 @@
   // El controlador avisa con el evento "avance" cuánto va, de 1 a 5, y el anillo lo sigue. Al llegar a 5 la página
   // se abre desde el círculo, pero no antes de SE_VE: con buena conexión todo carga en un instante y el perro y el gato
   // no alcanzarían a verse. A los 3 segundos se abre aunque algo no responda.
-  const PASOS = 5, SE_VE = 1400;
+  const PASOS = 5, SE_VE = 900;
   function seguirCarga(caja) {
     const inicio = performance.now();
     let retirada = false;

@@ -5,6 +5,8 @@
 // - Escribe en las páginas de búsqueda (perros, gatos, cachorros, Lima) las tarjetas del día,
 //   para que un buscador las lea sin ejecutar la página.
 // - Escribe la cabecera y el pie en todas las páginas, para que el menú funcione aunque no cargue JavaScript.
+// - Escribe los animales de la portada de Inicio y de Ayudar dentro de <noscript>: solo se ven, y solo se descargan,
+//   si no hay JavaScript. Cada uno lleva a su publicación, porque la ficha sí lo necesita.
 // - Aligera animales.json: la web muestra una foto por animal, así que de las demás solo guarda cuántas son.
 // - Crea sitemap.xml y robots.txt.
 // - Aparta en avisos/ las fotos de avisos de particulares, y pide a los buscadores no leer esa carpeta:
@@ -32,6 +34,10 @@ function tarjeta(a, i) {
     + `<span class="pie"><b>${seguro(a.nombre)}</b><span class="datos">${seguro(mayus(rasgosDe(a)) || 'Sexo y tamaño sin indicar')}</span>`
     + `<span class="origen"><span>${seguro(a.fuente)}</span>${ciudad}</span></span><span class="marco">${foto}${edad}</span></a></li>`;
 }
+
+const figura = a => `<li><a class="figura" href="${seguro(a.url)}"><img src="${seguro(a.recorte?.foto || a.foto_grande || a.foto)}" alt=""${a.recorte ? '' : ' class="sin-recorte"'}><b>${seguro(a.nombre)}</b></a></li>`;
+const conSiluetas = (html, animales) => html.replace(/<ul id="siluetas"/, vacia =>
+  `<noscript><ul id="siluetas" aria-label="Algunos de los animales en adopción">${animales.map(figura).join('')}</ul></noscript>${vacia}`);
 
 function apartarFotos(carpeta, animales) {
   mkdirSync(join(carpeta, APARTE), { recursive: true });
@@ -87,6 +93,11 @@ const codigo = readFileSync(join(carpeta, 'js', 'partes.js'), 'utf8');
 for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && !f.startsWith('google'))) {
   const ruta = join(carpeta, pagina);
   writeFileSync(ruta, conPartes(readFileSync(ruta, 'utf8'), codigo));
+}
+const { portada, ayuda } = modelo.destacados();
+for (const [pagina, animales] of [['index.html', portada], ['ayudar.html', ayuda]]) {
+  const ruta = join(carpeta, pagina);
+  writeFileSync(ruta, conSiluetas(readFileSync(ruta, 'utf8'), animales));
 }
 const conDatosDelDia = new Set(['index.html', 'animales.html', 'albergues.html']), direcciones = [];
 for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && f !== '404.html' && !f.startsWith('google')).sort()) {
