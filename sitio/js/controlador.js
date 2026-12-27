@@ -27,7 +27,25 @@ const direccion = {
   sinAnimal: () => location.pathname + location.search,
 };
 
+// A quien se vio al final, para que la guía de adopción empiece con ese animal y no con otro.
+const ultimoVisto = {
+  leer() {
+    try {
+      return sessionStorage.getItem('ultimo');
+    } catch {
+      return null;
+    }
+  },
+  anotar({ id }) {
+    try {
+      sessionStorage.setItem('ultimo', id);
+    } catch { /* sin almacenamiento, la guía propone a otro */ }
+  },
+};
+const pedido = () => new URLSearchParams(location.search).get('animal');
+
 function abrir(animal, boton) {
+  ultimoVisto.anotar(animal);
   mostrarFicha(animal, modelo.parecidos(animal), boton);
   if (direccion.animal()) history.replaceState(history.state, '', direccion.conAnimal(animal));
   else history.pushState({ ficha: true }, '', direccion.conAnimal(animal));
@@ -41,8 +59,9 @@ function cerrar() {
 
 function seguirDireccion() {
   const animal = direccion.animal();
-  if (animal) mostrarFicha(animal, modelo.parecidos(animal));
-  else cerrarFicha();
+  if (!animal) return cerrarFicha();
+  ultimoVisto.anotar(animal);
+  mostrarFicha(animal, modelo.parecidos(animal));
 }
 
 const paginas = {
@@ -56,9 +75,10 @@ const paginas = {
 
   inicio({ portada }) {
     const fuentes = modelo.porFuente();
-    vista.mostrarPortada(portada, modelo.lista.length, fuentes.length, modelo.contar({}, 'edad', '8-mas'));
+    vista.mostrarPortada(portada, modelo.lista.length, modelo.lista.filter(a => a.antiguo).length, fuentes.length);
     vista.prepararBusqueda(modelo.ciudades(), filtros => modelo.filtrar(filtros).length);
-    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 5, portada) }));
+    vista.mostrarGrupos(filtro => ({ total: modelo.filtrar(filtro).length, animales: modelo.algunos(filtro, 5, portada) }),
+      (campo, valor) => modelo.ejemplo({}, campo, valor));
     vista.mostrarFuentes(fuentes);
   },
 
@@ -69,18 +89,23 @@ const paginas = {
     const tandaPedida = () => Math.max(1, Math.trunc(leer().get('pagina')) || 1);
     // sumar: agrega la tanda siguiente sin volver a dibujar las tarjetas que ya están.
     const dibujar = (n, sumar = false) => {
-      const filtros = buscador.leerFiltros(), animales = modelo.ordenar(modelo.filtrar(filtros), filtros.orden);
+      const filtros = buscador.leerFiltros(), hallados = modelo.filtrar(filtros);
+      const exactos = filtros.incluir && new Set(modelo.filtrar({ ...filtros, incluir: '' }));
+      const animales = modelo.ordenar(hallados, filtros.orden, exactos);
       if (sumar) {
-        buscador.sumarTanda(animales, n);
+        buscador.sumarTanda(animales, n, exactos);
         ponerVecinos(animales);
         return n;
       }
       const tandas = Math.min(n, Math.ceil(animales.length / buscador.medirTanda()) || 1);
-      buscador.mostrarLista(animales, modelo.lista.length, {
+      buscador.mostrarLista(animales, {
         tandas,
         contar: (campo, valor) => modelo.contar(filtros, campo, valor),
         ejemplo: (campo, valor) => modelo.ejemplo(filtros, campo, valor),
+        exactos,
         sinIndicar: modelo.sinIndicar(filtros),
+        ocultos: filtros.recientes ? modelo.filtrar({ ...filtros, recientes: '' }).length - animales.length : 0,
+        ideas: () => modelo.ideas(),
         sugeridos: () => modelo.algunos({}, 5),
       });
       buscador.mostrarIdos(filtros.guardados ? guardados.todos().filter(g => !modelo.buscarPorId(g.id)) : [], ids => guardados.quitar(ids));
@@ -125,7 +150,7 @@ const paginas = {
     // Los guardados salen todos, también los de particulares: ya los eligió la persona.
     if (filtros.guardados) return { total: lista.length, hayMas: lista.length > n, animales: lista.map((_, i) => lista[(vuelta * n + i) % lista.length]).slice(0, n) };
     return { total: lista.length, ...modelo.paraElegir(filtros, n, vuelta) };
-  }, guardados.cuantos() > 0),
+  }, guardados.cuantos() > 0, modelo.buscarPorId(pedido() || ultimoVisto.leer()), !!pedido()),
   ayudar({ ayuda }) {
     const [a, b, c, d, e, ...fotos] = modelo.algunos({}, 8, ayuda);
     vista.mostrarSiluetas(ayuda);
@@ -152,6 +177,7 @@ function adelantar(compania) {
 
 async function iniciar() {
   avance(1);
+  mostrarGuardados(guardados.cuantos());
   vista.prepararGuia();
   try {
     await modelo.cargar();
@@ -175,15 +201,15 @@ async function iniciar() {
   await paginas[pagina]?.(destacados);
   descubierta().then(seguirDireccion); // un enlace a un animal abre su ficha
   addEventListener('popstate', seguirDireccion);
-  avance(4);
   animar();
-  // El preloader espera un momento a las fotos que ya se ven. Con internet lento no: la página se usa mientras llegan.
-  const alaVista = [...document.images].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
-  const llegaron = Promise.allSettled(alaVista.map(i => i.decode()));
-  await Promise.race([llegaron, new Promise(seguir => setTimeout(seguir, 500))]);
+  // El preloader no espera a las fotos: la página se usa mientras llegan.
   avance(5);
-  await llegaron;
+  const alaVista = [...document.images].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight);
+  await Promise.allSettled(alaVista.map(i => i.decode()));
   adelantar(destacados.compania);
 }
 
-iniciar();
+iniciar().catch(e => {
+  console.error(e);
+  document.dispatchEvent(new Event('sin-programa'));
+});

@@ -4,6 +4,8 @@
 //
 // - Escribe en las páginas de búsqueda (perros, gatos, cachorros, Lima) las tarjetas del día,
 //   para que un buscador las lea sin ejecutar la página.
+// - Escribe la cabecera y el pie en todas las páginas, para que el menú funcione aunque no cargue JavaScript.
+// - Aligera animales.json: la web muestra una foto por animal, así que de las demás solo guarda cuántas son.
 // - Crea sitemap.xml y robots.txt.
 // - Aparta en avisos/ las fotos de avisos de particulares, y pide a los buscadores no leer esa carpeta:
 //   algunas son afiches con el teléfono de una persona.
@@ -11,6 +13,7 @@
 // Usa el mismo modelo que la web, así que filtra y calcula las edades igual.
 import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync, existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import { Animales } from './sitio/js/modelo.js';
 import { mayus, rasgosDe } from './sitio/js/vista/piezas.js';
 
@@ -22,7 +25,7 @@ const seguro = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
 // Las mismas partes que tarjeta() en sitio/js/vista/piezas.js, que la reemplaza al cargar la página.
 function tarjeta(a, i) {
-  const foto = `<img src="${seguro(a.foto)}" alt=""${i > 3 ? ' loading="lazy"' : ''}>`;
+  const foto = a.afiche ? '<span class="sinfoto">Ver afiche</span>' : `<img src="${seguro(a.foto)}" alt=""${i > 3 ? ' loading="lazy"' : ''}>`;
   const edad = a.edad ? `<span class="edad">${seguro(mayus(a.edad.texto))}</span>` : '';
   const ciudad = a.ciudad ? `<span class="ciudad">${seguro(a.ciudad)}</span>` : '';
   return `<li class="animal" data-id="${seguro(a.id)}"><a class="tarjeta" href="animales.html#${seguro(new URLSearchParams({ animal: a.id }))}">`
@@ -43,11 +46,36 @@ function apartarFotos(carpeta, animales) {
   }
 }
 
+// La cabecera y el pie salen de partes.js, igual que en el navegador, pero con lo mínimo que ese archivo necesita.
+function partesDe(pagina, codigo) {
+  const clases = {};
+  runInNewContext(codigo, {
+    document: { documentElement: { dataset: { pagina }, classList: { add() {} } }, querySelector() {}, addEventListener() {} },
+    location: { hash: '', search: '' }, URLSearchParams,
+    customElements: { define: (nombre, clase) => { clases[nombre] = clase; } },
+    HTMLElement: class { hasAttribute() { return false; } },
+    HTMLScriptElement: {}, addEventListener() {},
+  });
+  return nombre => {
+    const parte = new clases[nombre]();
+    parte.connectedCallback();
+    return parte.innerHTML;
+  };
+}
+function conPartes(html, codigo) {
+  const de = partesDe(html.match(/data-pagina="([^"]+)"/)[1], codigo);
+  return html.replace(/<(sitio-cabecera|sitio-pie)><\/\1>/g, (_, nombre) => `<${nombre} puesta>${de(nombre)}</${nombre}>`);
+}
+
 const carpeta = process.argv[2];
 if (!carpeta) throw new Error('Falta la carpeta: node posicionar.mjs publicado');
 
 const archivo = join(carpeta, 'animales.json'), datos = JSON.parse(readFileSync(archivo, 'utf8'));
 apartarFotos(carpeta, datos.animales);
+for (const a of datos.animales) {
+  a.cuantas_fotos = a.fotos.length;
+  delete a.fotos;
+}
 const texto = JSON.stringify(datos);
 writeFileSync(archivo, texto);
 
@@ -55,6 +83,11 @@ const modelo = new Animales();
 await modelo.cargar(`data:application/json,${encodeURIComponent(texto)}`);
 
 // El archivo google….html solo le demuestra a Google Search Console de quién es la web: no es una página.
+const codigo = readFileSync(join(carpeta, 'js', 'partes.js'), 'utf8');
+for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && !f.startsWith('google'))) {
+  const ruta = join(carpeta, pagina);
+  writeFileSync(ruta, conPartes(readFileSync(ruta, 'utf8'), codigo));
+}
 const conDatosDelDia = new Set(['index.html', 'animales.html', 'albergues.html']), direcciones = [];
 for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && f !== '404.html' && !f.startsWith('google')).sort()) {
   const ruta = join(carpeta, pagina), html = readFileSync(ruta, 'utf8');
