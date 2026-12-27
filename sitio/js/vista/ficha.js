@@ -58,13 +58,14 @@ function llenarFicha(animal, parecidos) {
     return fila;
   }));
   const faltan = CLAVES.filter(([, dato]) => !dato(animal)).map(([titulo]) => titulo.toLowerCase());
-  $('d-falta').hidden = !faltan.length;
-  $('d-falta').textContent = `${animal.fuente} no indica su ${enLista.format(faltan)}.`;
+  const calla = [faltan.length && `su ${enLista.format(faltan)}`, !animal.publicado && 'la fecha del aviso'].filter(Boolean);
+  $('d-falta').hidden = !calla.length;
+  $('d-falta').textContent = `${animal.fuente} no indica ${calla.join(' ni ')}.`;
   $('d-texto').textContent = animal.descripcion ||
-    `${faltan.length ? 'Tampoco' : `${animal.fuente} no`} publicó una descripción. Pregúntale por su carácter y sus cuidados.`;
+    `${calla.length ? 'Tampoco' : `${animal.fuente} no`} publicó una descripción. Pregúntale por su carácter y sus cuidados.`;
   // La fecha de los avisos antiguos ya está arriba, en grande.
   const datos = { ...animal };
-  if (!animal.antiguo) datos[animal.publicado?.length === 7 ? 'mesFoto' : 'aviso'] = animal.publicado ? mesDe(animal.publicado) : 'No indica';
+  if (animal.publicado && !animal.antiguo) datos[animal.publicado.length === 7 ? 'mesFoto' : 'aviso'] = mesDe(animal.publicado);
   $('d-datos').replaceChildren(...Object.entries(CAMPOS)
     .filter(([campo]) => datos[campo])
     .map(([campo, titulo]) => {
@@ -86,7 +87,7 @@ function llenarFicha(animal, parecidos) {
   $('d-guia').href = `como-adoptar.html?${new URLSearchParams({ animal: animal.id })}`;
   $('d-guia').textContent = `Cómo adoptar a ${animal.nombre}`;
   $('d-otros').hidden = !parecidos.length;
-  $('parecidos').replaceChildren(...parecidos.map(retrato));
+  $('parecidos').replaceChildren(...parecidos.map(a => retrato(a)));
   const i = vecinos.indexOf(animal);
   $('d-puesto').textContent = i < 0 ? '' : `${i + 1} de ${vecinos.length}`;
   $('anterior').hidden = $('siguiente').hidden = i < 0;
@@ -148,7 +149,12 @@ export function cerrarFicha() {
 }
 
 export function alCerrarFicha(accion) {
-  ficha.addEventListener('close', () => { abierto = null; accion(); });
+  ficha.addEventListener('close', () => {
+    abierto = null;
+    // Quien llegó por un enlace a la ficha no tiene una tarjeta a donde volver: sigue en los resultados.
+    if (document.activeElement === document.body) $('cuenta')?.focus({ preventScroll: true });
+    accion();
+  });
 }
 
 $('anterior').addEventListener('click', () => vecino(-1));

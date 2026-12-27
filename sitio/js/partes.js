@@ -195,7 +195,7 @@
   if (HTMLScriptElement.supports?.('speculationrules') && !navigator.connection?.saveData) {
     const reglas = document.createElement('script');
     reglas.type = 'speculationrules';
-    reglas.textContent = JSON.stringify({ prefetch: [{ where: { href_matches: './*' }, eagerness: 'moderate' }] });
+    reglas.textContent = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: './*' }, { not: { selector_matches: '.tarjeta, .grande' } }] }, eagerness: 'moderate' }] });
     document.head.append(reglas);
   }
 
