@@ -39,7 +39,7 @@ Las siluetas recortadas de la portada son opcionales. Para crearlas, instala tam
 | `perros-en-adopcion.html`, `gatos-en-adopcion.html`, `cachorros-en-adopcion.html`, `adopcion-en-lima.html` | Para quien llega desde un buscador: hasta 24 animales de ese grupo, consejos y enlace al listado completo |
 | `404.html` | Dirección que no existe |
 
-**Buscadores.** Al publicar, `posicionar.mjs` escribe los animales del día en esas cuatro páginas y crea `sitemap.xml` y `robots.txt`. También mueve las fotos de avisos de particulares (Wukta) a `avisos/`, una carpeta que `robots.txt` pide no leer, porque algunas muestran teléfonos personales. Para sumar otra página de este tipo, copia una, cambia sus textos y su `data-filtro`, y enlázala en el pie (`sitio/js/partes.js`). Toda página nueva necesita su propio `title`, `description` y `canonical`.
+**Buscadores.** Al publicar, `posicionar.mjs` escribe los animales del día en esas cuatro páginas y crea `sitemap.xml` y `robots.txt`. También mueve las fotos de avisos de particulares (Wukta) a `avisos/`, una carpeta que `robots.txt` pide no leer, porque algunas muestran teléfonos personales. Para sumar otra página de este tipo, copia una, cambia sus textos y su `data-filtro`, y enlázala en el pie (`sitio/js/partes.js`). El archivo `sitio/google3e67aa4e8ac2c93b.html` le demuestra a Google Search Console de quién es la web: no lo borres. Toda página nueva necesita su propio `title`, `description` y `canonical`.
 
 Al publicar, `versionar.py` agrega una versión a los enlaces de estilos y programas. Así, quien ya había visitado la web no recibe la página nueva con los estilos viejos que guardó su navegador.
 
