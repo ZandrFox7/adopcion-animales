@@ -142,8 +142,8 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 /* Los campos van sin caja: los separa una línea fina */
 #busqueda .campo{background:none}#busqueda .campo::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:var(--linea)}#busqueda .campo:hover{background:none}
 .campo{position:relative;display:grid;align-content:center;min-height:3.5rem;border-radius:var(--radio-s);background:var(--papel)}
-.campo span{position:absolute;left:20px;top:8px;color:var(--tenue);font-size:.875rem;line-height:1.3;pointer-events:none}
-.campo select{width:100%;height:100%;padding:1.375rem 40px 6px 20px;border:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2f29' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.500 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;font-weight:700;line-height:1.3;text-overflow:ellipsis;appearance:none;cursor:pointer}
+.campo span{position:absolute;left:20px;top:calc(8px/var(--escala,1));color:var(--tenue);font-size:.875rem;line-height:1.3;pointer-events:none}
+.campo select{width:100%;height:100%;padding:1.375rem 40px calc(6px/var(--escala,1)) 20px;border:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2f29' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.500 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;font-weight:700;line-height:1.3;text-overflow:ellipsis;appearance:none;cursor:pointer}
 #busqueda .boton{min-width:min(14.75rem,100%)}
 #b-cuantos{font-variant-numeric:tabular-nums}
 /* Si no llegan los datos, el aviso ocupa el lugar de los animales */
