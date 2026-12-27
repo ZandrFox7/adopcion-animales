@@ -102,6 +102,7 @@ Los avisos de más de seis meses quedan siempre al final, tras un letrero amaril
 **Tamaños.** Cada tramo aprovecha su pantalla; no es la misma página encogida. Los cortes por ancho van en `em`: quien agranda la letra del navegador recibe el diseño que le alcanza, en lugar de textos encimados.
 
 - **Más de 1700 px:** crecen juntos el ancho útil (`--tope`), la letra y los botones. Por eso las medidas de los controles van en `rem`.
+- **Windows al 125% o 150%:** la web se ve como al 100% (pedido de zandro, 2026-12-27). `partes.js` detecta la escala y pone `data-escala`; los estilos dividen entre ella la letra, el ancho útil y los espacios. El zoom del navegador se descuenta, para que quien amplía vea la letra crecer. En Firefox, celulares y ventanas de menos de 1100 px no actúa.
 - **Menos de 1180 px:** la cabecera deja de mostrar el buscador. El corazón lleva la palabra "Guardados" siempre que cabe.
 - **Menos de 1080 px:** los albergues van de dos en dos.
 - **Menos de 960 px:** los filtros pasan a un panel que sube desde abajo, con Todos, Perros y Gatos siempre a la vista. Las búsquedas rápidas se deslizan de lado y van sin foto, para que los animales se vean en la primera pantalla.
