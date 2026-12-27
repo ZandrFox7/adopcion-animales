@@ -1,5 +1,5 @@
 // Vista: la ficha de un animal, que se abre encima de cualquier página.
-import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar, copiar, porWhatsApp } from './piezas.js';
+import { $, mayus, nodo, icono, retrato, antiguedad, mesDe, abrir, ponerGuardar, copiar, porWhatsApp, cuidarFoto } from './piezas.js';
 
 const CAMPOS = {
   peso: 'Peso', nacimiento: 'Nacimiento', actividad: 'Actividad', salud: 'Salud', vacunas: 'Vacunas',
@@ -24,6 +24,7 @@ let abierto = null, vecinos = [];
 function ponerFoto(animal) {
   const imagen = $('d-foto'), fondo = $('d-fondo');
   for (const e of [imagen, fondo]) {
+    cuidarFoto(e, animal, ['foto', 'foto_grande']);
     e.removeAttribute('src');
     e.hidden = !animal.foto;
   }

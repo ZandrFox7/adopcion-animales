@@ -91,7 +91,7 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Movimiento.** Al entrar a Inicio suben la palabra, el círculo y los animales. Entre páginas el contenido se funde y la cabecera se queda quieta. La foto elegida crece hasta la ficha, y el siguiente animal entra desde el lado hacia el que se avanza. En pantallas táctiles no se pierde nada, y todo se desactiva, también la inercia, si la persona pide menos movimiento.
 
-**Fotos.** Se guardan en WebP, en dos tamaños: 480 px para el listado y 960 px para la ficha. Pesan 43 % menos que en JPEG y se ven igual.
+**Fotos.** Se guardan en WebP, en dos tamaños: 480 px para el listado y 960 px para la ficha. Pesan 43 % menos que en JPEG y se ven igual. Si una no llega, se busca su dirección nueva y, si tampoco, queda una huella sobre fondo claro: nunca el cuadro roto del navegador.
 
 **Accesibilidad.** Cada enlace y control tiene nombre también cuando en el celular solo se ve su icono o su palabra corta. Para revisarlo, axe-core en las seis páginas, la ficha y el panel de filtros.
 
