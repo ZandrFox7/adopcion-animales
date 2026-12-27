@@ -3,6 +3,20 @@
 (() => {
   const raiz = document.documentElement, pagina = raiz.dataset.pagina;
 
+  // Windows agranda todo al 125% o 150% en muchas laptops. Con data-escala, los estilos devuelven cada medida a su tamaño del 100%.
+  // El zoom del navegador también sube devicePixelRatio, así que se descuenta: quien amplía para leer mejor sí ve la letra más grande.
+  // Firefox no deja distinguir una cosa de la otra, y ahí la web se queda como está.
+  const conMouse = globalThis.matchMedia?.('(hover: hover) and (pointer: fine)');
+  const ajustarEscala = () => {
+    const zoom = globalThis.outerWidth / globalThis.innerWidth;
+    const escala = conMouse?.matches && zoom > 0 && !globalThis.CSS?.supports('-moz-appearance', 'none')
+      ? [1.25, 1.5].find(e => Math.abs(devicePixelRatio / zoom - e) <= .06) : undefined;
+    if (escala) raiz.dataset.escala = escala;
+    else delete raiz.dataset.escala;
+  };
+  ajustarEscala();
+  globalThis.addEventListener?.('resize', ajustarEscala);
+
   // Quien llega por un enlace antiguo con .html ve la dirección limpia. En tu computadora no cambia (direcciones.py).
   const oficial = document.querySelector('link[rel="canonical"]');
   if (oficial && location.pathname.endsWith('.html')) {
