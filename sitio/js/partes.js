@@ -108,36 +108,35 @@
 <svg class="c-anillo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.500"/><circle cx="50" cy="50" r="48.500" pathLength="1"/></svg>
 <div class="c-sol">${PERSONAJES}</div></div><p>Buscando a quienes te esperan</p></div>`;
 
-  // El preloader sale una vez, al llegar al sitio. Al recargar o entre una página y otra no: sería una espera inventada.
+  // El preloader sale al llegar al sitio y al recargar. Entre una página y otra no: haría más lento pasear por la web.
   // La página 404 no tiene datos que esperar, y las de búsqueda (grupo) ya traen a sus animales escritos.
   let primera = pagina !== 'perdida' && pagina !== 'grupo';
   try {
-    if (sessionStorage.getItem('visto')) primera = false;
+    const recarga = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    if (sessionStorage.getItem('visto') && !recarga) primera = false;
     else if (primera) sessionStorage.setItem('visto', '1');
   } catch { /* sin almacenamiento, se muestra siempre */ }
   if (primera) raiz.classList.add('cargando');
 
   // El controlador avisa con el evento "avance" cuánto va, de 1 a 5, y el anillo lo sigue. Al llegar a 5 la página
-  // se abre desde el círculo. Si llega antes de ASOMAR, el perro y el gato no alcanzan a salir y la página se abre de
-  // una vez; si ya salieron, se quedan lo justo para no parpadear. A los 3 segundos se abre aunque algo no responda.
-  const PASOS = 5, ASOMAR = 400, SE_QUEDAN = 500;
+  // se abre desde el círculo, pero no antes de SE_VE: con buena conexión todo carga en un instante y el perro y el gato
+  // no alcanzarían a verse. A los 3 segundos se abre aunque algo no responda.
+  const PASOS = 5, SE_VE = 1400;
   function seguirCarga(caja) {
     const inicio = performance.now();
     let retirada = false;
-    const abrir = clase => {
-      caja.classList.add(clase);
+    const abrir = () => {
+      caja.classList.add('sale');
       raiz.classList.remove('cargando');
       setTimeout(() => {
         caja.remove();
         document.dispatchEvent(new Event('descubierto'));
-      }, clase === 'sale' ? 460 : 200);
+      }, 460);
     };
     const retirar = () => {
       if (retirada) return;
       retirada = true;
-      const van = performance.now() - inicio;
-      if (van < ASOMAR) abrir('sale-ya');
-      else setTimeout(abrir, Math.max(0, ASOMAR + SE_QUEDAN - van), 'sale');
+      setTimeout(abrir, Math.max(0, SE_VE - (performance.now() - inicio)));
     };
     document.addEventListener('avance', e => {
       caja.style.setProperty('--van', e.detail / PASOS);

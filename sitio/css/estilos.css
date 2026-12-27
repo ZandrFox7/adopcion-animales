@@ -559,23 +559,22 @@ dt{color:var(--tenue);font-size:.9375rem;line-height:1.3}dd{overflow-wrap:anywhe
 /* Preloader: el perro y el gato del logo se asoman delante del sol de la portada, y el anillo marca lo que ya cargó.
    Al terminar se esconden y la página se abre desde ese mismo círculo (--iris). */
 @property --iris{syntax:"<length>";inherits:false;initial-value:0px}
-.cargador{--lado:min(62vw,38vh,288px);--alto:45%;position:fixed;inset:0;z-index:20;background:var(--cielo);transition:--iris .45s cubic-bezier(.6,0,.3,1),opacity .2s;-webkit-mask:var(--hueco);mask:var(--hueco);--hueco:radial-gradient(circle at 50% var(--alto),#0000 var(--iris),#000 calc(var(--iris) + 1px))}
-.sale.cargador{--iris:120vmax;pointer-events:none}.sale-ya.cargador{opacity:0;pointer-events:none}
-/* Esperan 0,4 s: si la página está lista antes, no llegan a salir */
-.c-escena,.cargador p{animation:aparecer .25s .4s backwards}@keyframes aparecer{from{opacity:0}}
+.cargador{--lado:min(62vw,38vh,288px);--alto:45%;position:fixed;inset:0;z-index:20;background:var(--cielo);transition:--iris .45s cubic-bezier(.6,0,.3,1);-webkit-mask:var(--hueco);mask:var(--hueco);--hueco:radial-gradient(circle at 50% var(--alto),#0000 var(--iris),#000 calc(var(--iris) + 1px))}
+.sale.cargador{--iris:120vmax;pointer-events:none}
+.c-escena,.cargador p{animation:aparecer .25s backwards}@keyframes aparecer{from{opacity:0}}
 .c-escena{position:absolute;left:50%;top:var(--alto);width:var(--lado);aspect-ratio:1;translate:-50% -50%}
 .c-anillo{position:absolute;inset:0;width:100%;height:100%;fill:none;rotate:-90deg}
 .c-anillo circle{stroke:rgb(255 255 255/.75);stroke-width:3}
-.c-anillo circle+circle{stroke:var(--oscuro);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--van,0));transition:stroke-dashoffset .28s ease-out}
-.c-sol{position:absolute;inset:7.5%;display:grid;align-items:end;border-radius:50%;background:var(--sol);animation:salir .5s .4s var(--suave) backwards}
+.c-anillo circle+circle{stroke:var(--oscuro);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--van,0));transition:stroke-dashoffset .7s ease-out}
+.c-sol{position:absolute;inset:7.5%;display:grid;align-items:end;border-radius:50%;background:var(--sol);animation:salir .5s var(--suave) backwards}
 /* El sol recorta a los dos por abajo, y por arriba las orejas pueden pasarse */
 .c-sol svg{display:block;width:100%;height:auto;stroke:none;overflow:visible}
 .c-sol{clip-path:inset(-20% 0 0 round 0 0 999px 999px)}
-.c-perro,.c-gato{animation:subir .5s .44s var(--suave) backwards}.c-gato{animation-delay:.5s}
+.c-perro,.c-gato{animation:subir .6s .1s var(--suave) backwards}.c-gato{animation-delay:.2s}
 .c-sol svg{transition:translate .2s cubic-bezier(.5,0,.8,.4)}.sale .c-sol svg{translate:0 100%}
-.c-cabeza{transform-origin:50px 88px;animation:mecer 1.5s .7s ease-in-out infinite alternate}
-.c-brazo{transform-origin:80px 101px;animation:palmada .42s .8s ease-in-out infinite alternate}
-.c-ojos{transform-origin:50px 51px;animation:parpadear 2.4s 1s infinite}
+.c-cabeza{transform-origin:50px 88px;animation:mecer 1.5s .5s ease-in-out infinite alternate}
+.c-brazo{transform-origin:80px 101px;animation:palmada .42s .6s ease-in-out infinite alternate}
+.c-ojos{transform-origin:50px 51px;animation:parpadear 2.4s -1.3s infinite}
 .cargador p{position:absolute;inset:calc(var(--alto) + var(--lado)/2 + 26px) 20px auto;font-size:clamp(1.25rem,1.1rem + .7vw,1.625rem);font-family:var(--titular);font-weight:500;line-height:1.2;text-align:center;transition:opacity .2s}.sale p{opacity:0}
 @keyframes subir{from{transform:translateY(170px)}}
 @keyframes mecer{from{transform:rotate(-2deg)}to{transform:rotate(4deg)}}
