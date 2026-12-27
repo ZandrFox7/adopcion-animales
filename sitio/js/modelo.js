@@ -31,7 +31,8 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 // nacimiento, se calcula y se escribe "unos 3 años"; null si no publica ninguno de los dos.
 function calcularEdad({ edad_publicada, nacimiento }, hoy) {
   const [, numero, unidad] = plano(edad_publicada).match(/(\d+)\s*(ano|mes)/) || [];
-  if (numero) {
+  // "3 meses" deja de ser cierto al mes siguiente: si también se sabe cuándo nació, manda la fecha.
+  if (numero && !(unidad === 'mes' && /20\d\d/.test(nacimiento))) {
     const aprox = /aprox/i.test(edad_publicada);
     return {
       anios: unidad === 'mes' ? numero / 12 : +numero,

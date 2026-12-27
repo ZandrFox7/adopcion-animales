@@ -1,18 +1,18 @@
 ---
 name: Animales en adopción
 colors:
-  papel: "#faf3ec"
+  papel: "#f1f5fc"
   blanco: "#ffffff"
-  tinta: "#3d2f29"
-  tenue: "#6f5e55"
-  oscuro: "#4a372e"
-  vivo: "#f8c3a3"
-  acento: "#a34a27"
-  acento-grande: "#c66a3e"
-  tono: "#fdeadf"
-  tono-2: "#e3f0f5"
-  cielo: "#d3e9f1"
-  palabra: "#8dc2d8"
+  tinta: "#16264a"
+  tenue: "#506080"
+  oscuro: "#2459c6"
+  vivo: "#ffc6a1"
+  acento: "#2459c6"
+  acento-grande: "#e8743b"
+  tono: "#e9f0fc"
+  tono-2: "#dfe9fb"
+  cielo: "#e6eefc"
+  palabra: "#2f68da"
 typography:
   titulares: Fredoka
   texto: Nunito
@@ -21,7 +21,7 @@ typography:
 
 **Idea.** Los animales son los protagonistas: salen de su foto, recortados, y se paran delante de letras enormes y círculos. La dirección viene de cuatro referencias elegidas por zandro (PawNest, Pawtify, HAUS y MindWell); se toma su lenguaje, no sus marcas, textos ni fotos.
 
-**Limpio y actual.** Zandro pidió tres veces en un día que se vea más profesional (2026-12-26). La última versión cambia la base: página blanca, fotos sin caja, líneas finas en vez de tarjetas de color, y rectángulos suaves en vez de píldoras. El color queda para pocos paneles por página, y así resaltan las fotos. La cabecera es una barra blanca de lado a lado, pegada arriba, con una línea durazno bajo la página actual: probamos una píldora flotante y zandro prefirió esta. Las sombras son suaves y solo para lo que flota (`--sombra`).
+**Limpio y actual.** Zandro pidió tres veces en un día que se vea más profesional (2026-12-26). La última versión cambia la base: página blanca, fotos sin caja, líneas finas en vez de tarjetas de color, y rectángulos suaves en vez de píldoras. El color queda para pocos paneles por página, y así resaltan las fotos. La cabecera es una barra blanca de lado a lado, pegada arriba, con una línea azul bajo la página actual: probamos una píldora flotante y zandro prefirió esta. Las sombras son suaves y solo para lo que flota (`--sombra`).
 
 **Logo.** Un cachorro feliz que abraza a un gato serio, y el nombre en letras redondeadas (Fredoka, licencia OFL, convertidas a trazos). `sitio/logo.svg` va sobre fondos claros. `sitio/icono.svg`, solo el cachorro con borde blanco, es para la pestaña del navegador y fondos oscuros.
 
@@ -31,17 +31,19 @@ typography:
 
 **Menú en el celular.** En pantallas de menos de 860 px el menú pasa a una barra blanca fija abajo, de lado a lado, con los mismos cinco destinos, al alcance del pulgar.
 
-**Color.** Colores pastel, por pedido de zandro (2026-12-26): el negro con naranja intenso le pareció demasiado llamativo para una página de adopción, y antes había descartado un verde bosque. El fondo de la página es blanco. El crema (`--papel`) rellena controles y algún panel, y las secciones con color usan un durazno (`--tono`) o un celeste (`--tono-2`) muy claros. En lugar de negro se usa marrón: `--tinta` para las letras y `--oscuro` para los botones. `--vivo`, el durazno del círculo, marca lo elegido (la página actual, la especie) y las flechas, siempre con letra oscura encima. Para letras de color sobre fondo claro se usa `--acento`, o `--acento-grande` desde 24 px. Todo texto cumple 4,5 a 1 (3 a 1 en titulares grandes). La palabra gigante de la portada es decorado y va más clara: lo que dice se repite en el titular. Los nombres de las variables dicen para qué sirve cada color, así que cambiar la paleta es cambiar el bloque del inicio del CSS.
+**Color.** Un solo color principal, el azul (2026-12-26). A zandro no lo convenció la paleta "Durazno y celeste": la crema y el durazno se parecían al pelaje y los animales no resaltaban, los botones marrones pesaban y ningún color se recordaba. Antes había descartado el verde bosque y el negro con naranja intenso. El fondo es blanco. El azul medio (`--oscuro`) marca todo lo que se pulsa o está elegido, y contrasta con cualquier pelaje. Las letras son azul noche (`--tinta`) y los fondos de apoyo, azules muy claros (`--papel`, `--tono`, `--tono-2`). El durazno del logo queda para detalles: el círculo detrás de los animales, los botones al pasar el cursor (`--vivo`), los corazones y el avance (`--acento-grande`), y los avisos que conviene leer (`--aviso`). Letras de color sobre fondo claro: `--acento`. Todo texto cumple 4,5 a 1 (3 a 1 en titulares grandes). Para cambiar la paleta basta el bloque del inicio del CSS, más `logo.svg`, `compartir.png` y la foto de reemplazo en `piezas.js`.
 
-**Franjas.** Las secciones con color son paneles de esquinas redondeadas (`--panel`), del mismo ancho que el resto del contenido. Van pocas por página, y nunca dos seguidas del mismo color.
+**Franjas.** Las secciones con color son paneles de esquinas redondeadas (`--panel`), del mismo ancho que el resto del contenido. Van pocas por página, y nunca dos seguidas del mismo color. Un solo panel por página va en azul lleno, con letras blancas: el que explica cómo funciona ("Así se adopta", "Antes de aportar").
 
 **Tipografía.** Fredoka, la letra del logo, solo para los titulares; Nunito, en negrita, para los nombres de las tarjetas, y para todo lo demás. Las dos son redondeadas, libres (OFL) y se sirven desde `sitio/tipografia/`. Reemplazan a Archivo gruesa y en mayúsculas porque a zandro le pareció que "quiere vender algo" (2026-12-26). Todo va con mayúscula solo al inicio, los titulares grandes con peso medio (500) y sin juntar las letras.
 
-**Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: "Adóptame" en celeste de lado a lado, un círculo durazno y tres animales delante. Todo va sobre un escenario celeste (`--cielo`) que termina en curva, y el buscador se apoya en ese borde. Los animales tapan solo la parte baja de las letras, para que la palabra se lea. A la izquierda, el titular con "esperando" en color, la cifra del día y un botón que explica cómo se adopta. El buscador cierra la primera pantalla y es la única entrada al listado: antes había tres que llevaban al mismo sitio. Debajo, cuatro cifras contadas en los datos del día: cuántos animales, cuántos albergues y sitios, cuántos tienen 8 años o más y cada cuánto se actualiza. Al centro va siempre Shaka, porque zandro pidió mantenerlo (2026-12-26); si deja de publicarse, lo reemplaza otro retrato de cerca que cambia cada día (`AL_CENTRO` en `sitio/js/modelo.js`). A los lados, dos animales de cuerpo entero y distinto pelaje, que van cambiando.
+**Portada de Inicio.** Zandro eligió esta composición frente a un panel naranja y frente a un solo animal en grande: "Adóptame" en azul de lado a lado, un círculo durazno y tres animales delante. Todo va sobre un escenario azul muy claro (`--cielo`) que termina en curva, y el buscador se apoya en ese borde. Los animales tapan solo la parte baja de las letras, para que la palabra se lea. A la izquierda, el titular con "esperando" en color, la cifra del día y un botón que explica cómo se adopta. El buscador cierra la primera pantalla y es la única entrada al listado: antes había tres que llevaban al mismo sitio. Al centro va siempre Shaka, porque zandro pidió mantenerlo (2026-12-26); si deja de publicarse, lo reemplaza otro retrato de cerca que cambia cada día (`AL_CENTRO` en `sitio/js/modelo.js`). A los lados, dos animales de cuerpo entero y distinto pelaje, que van cambiando.
 
-**Páginas de búsqueda.** Perros, gatos, cachorros y Lima tienen su página para quien llega desde Google (2026-12-27). Usan el encabezado celeste de Albergues, sin animal, las tarjetas del listado y tres consejos en tarjetas crema. No tienen preloader: sus animales ya vienen escritos. Se enlazan desde el pie, no desde el menú.
+**¿A quién buscas?** Debajo de la portada, cinco grupos con foto y cantidad: cachorros, adultos, mayores, gatos y en Lima. Al elegir uno cambian los animales de abajo, sin salir de Inicio. Reemplaza a una fila de cuatro cifras, que informaba pero no ayudaba a elegir, y a unas pestañas de texto. En el celular se deslizan de lado.
 
-**Pie.** Zandro pidió varias veces mejorarlo (2026-12-26); no lo convencieron las franjas con líneas, ni las dos tarjetas, ni el panel celeste con mascotas, y después preguntó por los colores del bloque marrón, que pesaba mucho en una web pastel. Ahora es durazno claro (`--tono`) con esquinas redondeadas arriba y letras marrones. A la izquierda, la marca y el siguiente paso con su botón: ver animales o, si la persona ya está en el listado, cómo adoptar. A la derecha, tres columnas: las secciones, búsquedas y quiénes publican, con la cantidad del día. Lo único oscuro es la base, con el crédito. En el celular se quitan las secciones, porque ya están en la barra de abajo.
+**Páginas de búsqueda.** Perros, gatos, cachorros y Lima tienen su página para quien llega desde Google (2026-12-27). Usan el encabezado azul claro de Albergues, sin animal, las tarjetas del listado y tres consejos en tarjetas. No tienen preloader: sus animales ya vienen escritos. Se enlazan desde el pie, no desde el menú.
+
+**Pie.** Zandro pidió varias veces mejorarlo (2026-12-26); no lo convencieron las franjas con líneas, ni las dos tarjetas, ni el panel celeste con mascotas, y después preguntó por los colores del bloque marrón, que pesaba mucho en una web pastel. Ahora es azul claro (`--tono-2`) con esquinas redondeadas arriba. A la izquierda, la marca y el siguiente paso con su botón: ver animales o, si la persona ya está en el listado, cómo adoptar. A la derecha, tres columnas: las secciones, búsquedas y quiénes publican, con la cantidad del día. Lo único oscuro es la base, con el crédito. En el celular se quitan las secciones, porque ya están en la barra de abajo.
 
 **Crédito.** Zandro quiere que se note que la web fue creada por [toca.pe](https://toca.pe/): cierra el pie en todas las páginas, con el nombre en blanco y en grande. A su lado van la fecha de los datos y de quién son las fotos. El botón de volver arriba se retira al llegar al pie, para no tapar nada.
 
@@ -63,13 +65,13 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Albergues.** En Inicio, una lista de tres por línea (una en el celular) con la cara de un animal, el nombre y cuántos tienen. Wukta lleva una huella en lugar de foto y dice que son avisos de personas. En su página, tarjetas de tres por línea: arriba una foto grande y dos chicas, después quién es, y al pie sus dos enlaces. El sitio que solo se enlaza (Patitas Felices) va al final, en una tarjeta baja.
 
-**Cómo adoptar.** Zandro pidió rehacerla pensando en UI y UX (2026-12-26). Ya no es una página para leer sino una guía que se sigue: se elige un animal del día y ese animal acompaña los cuatro pasos. En computadora queda fijo al costado, en un panel durazno, con el avance (1 Elige, 2 Revisa, 3 Escribe, 4 Conoce); en tablet y celular va arriba y el avance se vuelve una barra que acompaña al bajar. Paso 1: especie y edad, cuatro fotos y "Mostrar otros"; si la persona tiene guardados, también puede elegir entre ellos. Paso 2: cuatro cosas por conversar en casa, que se marcan. Paso 3, en el único panel celeste: qué preguntar y el mensaje con el nombre del animal, tal como se copiará, junto al enlace de su publicación. Paso 4: la visita y los primeros días. Al final, las dudas. Cada paso cumplido se marca en el avance. Nada se guarda ni se envía.
+**Cómo adoptar.** Zandro pidió rehacerla pensando en UI y UX (2026-12-26). Ya no es una página para leer sino una guía que se sigue: se elige un animal del día y ese animal acompaña los cuatro pasos. En computadora queda fijo al costado, en un panel azul claro, con el avance (1 Elige, 2 Revisa, 3 Escribe, 4 Conoce); en tablet y celular va arriba y el avance se vuelve una barra que acompaña al bajar. Paso 1: especie y edad, cuatro fotos y "Mostrar otros"; si la persona tiene guardados, también puede elegir entre ellos. Paso 2: cuatro cosas por conversar en casa, que se marcan. Paso 3, en un panel azul claro: qué preguntar y el mensaje con el nombre del animal, tal como se copiará, junto al enlace de su publicación. Paso 4: la visita y los primeros días. Al final, las dudas. Cada paso cumplido se marca en el avance. Nada se guarda ni se envía.
 
 **Ayudar.** Usa la portada de Inicio, un poco más baja: "Ayúdalos" detrás de tres animales y, donde va el buscador, cuatro accesos (compartir, apadrinar, donar, dar tu tiempo). Debajo, cinco animales con la misma tarjeta del listado y un botón para enviarlos por WhatsApp; luego las tres formas lado a lado, con foto y una lista de quién recibe, para qué y cuánto; al final, qué revisar antes de aportar. Todo queda a la vista. Zandro descartó dos versiones anteriores (2026-12-26): la de pestañas y la de cuatro paneles de color que se abrían. Los montos salen de las páginas de cada organización y están escritos en `ayudar.html` con la fecha en que se vieron: al cambiarlos, cambia también la fecha. Los números de cuenta y de Yape no se copian aquí, porque una copia vieja mandaría el dinero a otro lado.
 
 **Vista previa al compartir.** `sitio/compartir.png` (1200 x 630) usa solo la marca, sin fotos de los albergues.
 
-**Dudas comunes.** Eran desplegables y zandro pidió rediseñarlas (2026-12-26): las respuestas miden una o dos líneas, y esconderlas dejaba huecos. Ahora están todas a la vista: la que más confunde, en un panel celeste grande con el perro y el gato del logo, y las otras cuatro en tarjetas crema. Si algún día vuelve a haber desplegables, uno abierto a la vez y sin mover la página.
+**Dudas comunes.** Eran desplegables y zandro pidió rediseñarlas (2026-12-26): las respuestas miden una o dos líneas, y esconderlas dejaba huecos. Ahora están todas a la vista: la que más confunde, en un panel azul claro grande con el perro y el gato del logo, y las otras cuatro en tarjetas. Si algún día vuelve a haber desplegables, uno abierto a la vez y sin mover la página.
 
 **Siluetas.** `recolector/recortes.py` las crea con el programa libre rembg y descarta las que salen incompletas, con más de una figura o con el borde borroso. Solo de albergues, nunca de avisos de particulares (Wukta). Si un animal no tiene silueta, se muestra su foto completa. Las que pasan el filtro y aun así se ven mal (con un pedazo del fondo, una mano o una parte cortada) se anotan en `RECORTES_MALOS`, en `sitio/js/modelo.js`. En los encabezados salen solo retratos de cerca y de pelaje claro, para que se distingan de las letras oscuras. Cambian cada día. En la ficha se ve siempre la foto original, con la firma de quien la tomó.
 
@@ -81,7 +83,7 @@ Los avisos de más de seis meses quedan siempre al final. El corazón guarda ani
 
 **Ventanas.** La ficha y los filtros comparten el mismo fondo oscuro desenfocado, las esquinas de los paneles, botón de cerrar arriba a la derecha y botones de acción siempre a la vista abajo. Solo se desliza el texto, entre la barra y los botones, con una barra delgada separada del borde. En la ficha, la foto va en su propio marco y la ventana toma su forma: se ve entera, con la firma de quien la tomó, y si sobra espacio lo llena la misma foto desenfocada. Al bajar, el nombre pasa a la barra. En el celular, al deslizar la foto se pasa al siguiente animal.
 
-**Preloader.** Sobre el celeste de la portada, el perro y el gato del logo se asoman delante del mismo sol durazno que acompaña a los animales. Un anillo alrededor marca el avance real: datos leídos, página dibujada y fotos listas. Al completarse, los dos se esconden y la página se abre desde ese círculo. Zandro pidió mejorarlo (2026-12-26); antes eran huellas sobre fondo blanco y una cortina. Aparece una sola vez, al llegar al sitio; no al recargar ni entre una página y otra. A zandro le pareció que la web demoraba (2026-12-26), y casi toda la espera era esta pantalla: ahora se va apenas la página está dibujada, no espera a las fotos más de medio segundo y nunca pasa de 3.
+**Preloader.** Sobre el azul claro de la portada, el perro y el gato del logo se asoman delante del mismo sol durazno que acompaña a los animales. Un anillo alrededor marca el avance real: datos leídos, página dibujada y fotos listas. Al completarse, los dos se esconden y la página se abre desde ese círculo. Zandro pidió mejorarlo (2026-12-26); antes eran huellas sobre fondo blanco y una cortina. Aparece una sola vez, al llegar al sitio; no al recargar ni entre una página y otra. A zandro le pareció que la web demoraba (2026-12-26), y casi toda la espera era esta pantalla: ahora se va apenas la página está dibujada, no espera a las fotos más de medio segundo y nunca pasa de 3.
 
 **Desplazamiento.** La rueda del mouse mueve la página con inercia (`sitio/js/rueda.js`): cada muesca suma distancia y se recorre frenando, también dentro de la ficha y de los filtros. El panel táctil, el dedo, el teclado y la barra conservan su movimiento normal, y si alguno interviene, toma el control.
 
