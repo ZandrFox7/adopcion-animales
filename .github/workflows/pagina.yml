@@ -69,6 +69,11 @@ jobs:
           cp -r sitio publicado
           node posicionar.mjs publicado
 
+      # Para que se vea /animales y no /animales.html. Va después de crear el sitemap y antes de poner la versión.
+      - name: Quitar .html de las direcciones
+        run: |
+          python direcciones.py publicado
+
       # Para que nadie vea la página nueva con los estilos viejos que guardó su navegador.
       - name: Poner la versión en los enlaces
         run: |
