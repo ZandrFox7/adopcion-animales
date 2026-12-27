@@ -228,22 +228,22 @@ input[type=search]{width:100%;height:3.5rem;padding:0 1rem 0 3.25rem;border:1.5p
 
 /* Animales: arriba el título con el buscador; debajo, una barra con todos los filtros que acompaña al bajar */
 .cabezal{border-bottom:1px solid var(--linea)}
-.cabezal>.ancho{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px clamp(24px,5vw,88px);padding-block:clamp(16px,1.8vw,28px)}
-.cabezal h1{font-size:min(clamp(1.75rem,1.1rem + 2.4vw,3.25rem),7.7vw);font-family:var(--titular);font-weight:500;line-height:1.05}
-.cabezal input{height:3.5rem;font-size:1.125rem}
+.cabezal>.ancho{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px clamp(24px,5vw,88px);padding-block:clamp(12px,1.1vw,18px)}
+.cabezal h1{font-size:min(clamp(1.75rem,1.1rem + 2vw,2.75rem),7.7vw);font-family:var(--titular);font-weight:500;line-height:1.05}
+.cabezal input{height:3.25rem;font-size:1.125rem}
 [data-pagina=animales] #cabecera{position:static}html[data-pagina=animales]{scroll-padding-top:0}
 /* Búsquedas rápidas: la cara de un animal del grupo, qué es y cuántos hay */
-#atajos:empty{height:4.125rem} /* su lugar, mientras llegan los datos */
+#atajos:empty{height:3.25rem} /* su lugar, mientras llegan los datos */
 #atajos{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,.9vw,14px)}
-.atajo{display:flex;align-items:center;gap:12px;width:100%;padding:7px 14px 7px 7px;border-radius:var(--radio-m);background:var(--papel);line-height:1.25;transition:background-color var(--t-color),color var(--t-color)}
-.cara{flex:none;display:grid;place-items:center;width:3.25rem;height:3.25rem;overflow:hidden;border-radius:10px;background:var(--tono)}
+.atajo{display:flex;align-items:center;gap:12px;width:100%;padding:5px 14px 5px 5px;border-radius:var(--radio-m);background:var(--papel);line-height:1.25;transition:background-color var(--t-color),color var(--t-color)}
+.cara{flex:none;display:grid;place-items:center;width:2.625rem;height:2.625rem;overflow:hidden;border-radius:10px;background:var(--tono)}
 .cara img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:scale var(--t-foto) var(--calma)}
 .atajo b{display:block;font-size:1.0625rem;font-weight:800;white-space:nowrap}
 .atajo small{color:var(--tenue);font-size:.875rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .atajo:disabled{opacity:.55;cursor:default}
 /* Los filtros van en una barra que flota y acompaña al bajar. Cada uno abre sus opciones debajo. */
-.buscador{padding-top:clamp(14px,1.4vw,22px)}
-.barra{position:sticky;top:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;min-height:4.125rem;gap:8px;margin-bottom:clamp(18px,1.8vw,28px);padding:8px;border-radius:var(--radio-m);background:var(--blanco);box-shadow:0 0 0 1px var(--linea),0 14px 34px -22px rgb(var(--sombra-rgb)/.28)}
+.buscador{padding-top:clamp(12px,1vw,16px)}
+.barra{position:sticky;top:12px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;min-height:4.125rem;gap:8px;margin-bottom:clamp(12px,1.1vw,18px);padding:8px;border-radius:var(--radio-m);background:var(--blanco);box-shadow:0 0 0 1px var(--linea),0 14px 34px -22px rgb(var(--sombra-rgb)/.28)}
 #especies label>span{min-height:2.5rem;padding-inline:14px}#especies svg{width:1.25rem;height:1.25rem}#especies small{display:none}
 .f-boton{display:flex;align-items:center;gap:8px;max-width:13rem;min-height:2.875rem;padding:6px 14px 6px 18px;border-radius:var(--radio-s);font-weight:700;line-height:1.2;white-space:nowrap;transition:background-color var(--t-color),color var(--t-color)}
 .f-boton span{overflow:hidden;text-overflow:ellipsis}.f-boton svg{display:block;width:1.125rem;height:1.125rem;transition:rotate var(--t-mover) var(--calma)}
@@ -272,7 +272,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 /* La barra queda fija arriba: lo que se elige con el teclado se detiene debajo de ella y no detrás */
 #resultados :is(a,button,input,select){scroll-margin-top:calc(4.125rem + 26px)}
 #retirado,#idos{margin-bottom:16px;padding:14px 18px;border-radius:var(--radio-s);background:var(--aviso);color:var(--tinta);font-weight:700;line-height:1.4}
-.resumen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-bottom:clamp(12px,1.2vw,18px)}
+.resumen{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-bottom:clamp(8px,.8vw,12px)}
 #cuenta{flex:0 1 auto;outline:0;font-size:min(clamp(1.375rem,1.1rem + .8vw,1.75rem),8vw);font-variant-numeric:tabular-nums}
 .de-guardados{display:flex;flex-wrap:wrap;gap:0 24px;flex-basis:100%}.de-guardados:not(:has(a:not([hidden]))){display:none}
 .orden{display:flex;align-items:center;gap:10px;margin-left:auto}
@@ -280,7 +280,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 #vistas label>span{min-height:2.375rem;gap:8px}#vistas svg{position:relative;width:1.25rem;height:1.25rem}
 .orden select{min-height:2.75rem;padding:6px 40px 6px 18px;border:1.5px solid var(--control);border-radius:var(--radio-s);background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d2f29' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9.500 6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;font-weight:700;text-overflow:ellipsis;appearance:none;cursor:pointer;transition:background-color var(--t-color)}
 /* Debajo del título: avisos antiguos y animales sin el dato pedido, cada frase con su botón */
-#notas:not(:empty){display:flex;flex-wrap:wrap;gap:0 28px;margin:calc(-1*clamp(4px,.5vw,8px)) 0 14px;color:var(--tenue);line-height:1.4}#notas .enlace{margin-block:-9px;color:var(--tinta)}#notas p{padding-block:5px}
+#notas:not(:empty){display:flex;flex-wrap:wrap;gap:0 28px;margin:calc(-1*clamp(4px,.5vw,8px)) 0 10px;color:var(--tenue);line-height:1.4}#notas .enlace{margin-block:-9px;color:var(--tinta)}#notas p{padding-block:5px}
 #elegidos{display:flex;flex-wrap:wrap;gap:8px}#elegidos:not(:empty){margin-bottom:16px}
 /* En la barra ya se ve qué filtro está puesto: aquí queda solo lo escrito */
 @media(min-width:60.0625em){.elegido:not([data-campo=q]){display:none}#elegidos:not(:has([data-campo=q])){margin:0}}
@@ -343,6 +343,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 /* Páginas de búsqueda (perros, gatos, cachorros, Lima): las tarjetas del listado y tres consejos lado a lado */
 /* Son 24 animales: con cinco columnas se ven 20, para que la última fila quede completa */
 @media(min-width:85em){#grupo{grid-template-columns:repeat(5,minmax(0,1fr))}#grupo>:nth-child(n+21){display:none}}
+#nota-grupo{margin-bottom:14px;color:var(--tenue)}#nota-grupo:empty{display:none}
 #ver-todos{display:flex;width:fit-content;margin:clamp(20px,2.4vw,36px) auto 0}
 .consejos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1vw,16px);margin-block:clamp(16px,1.8vw,28px) 18px}
 .consejos li{padding:clamp(18px,1.7vw,28px);border-radius:var(--radio);background:var(--papel)}
@@ -419,7 +420,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 #armar legend{margin-bottom:8px;font-size:1.1875rem;font-weight:800}
 #armar label>span{display:flex;align-items:center;gap:12px;min-height:3rem;padding:6px 0;font-weight:600;line-height:1.25}
 .g-para{display:flex;align-items:center;gap:12px;margin-bottom:12px;line-height:1.3}.g-para img{flex:none;width:3rem;height:3rem;border-radius:50%;object-fit:cover;object-position:50% 25%}
-.g-carta{display:flex;flex-direction:column}.g-carta .mensaje{flex:1 0 auto;min-height:15rem;overflow-wrap:anywhere}.g-carta .g-acciones{gap:10px;margin-top:14px}.g-carta .boton{flex:1 1 13rem;padding-inline:1rem}
+.g-carta{display:flex;flex-direction:column}.g-carta .mensaje{flex:1 0 auto;min-height:15rem;overflow-wrap:anywhere}.g-carta .g-acciones{gap:10px;margin-top:14px}.g-como{margin-top:14px;line-height:1.45}.g-como:empty{display:none}.g-carta .boton{flex:1 1 13rem;padding-inline:1rem}
 .g-final{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,52px)}
 .g-final h3{padding-bottom:12px;border-bottom:2px solid var(--vivo);font-size:1.3125rem}
 .g-final li{padding:12px 0;border-bottom:1px solid var(--linea);line-height:1.4}.g-final li:last-child{border:0}
@@ -467,7 +468,7 @@ label:has([value=sin-dato]:not(:checked)){display:none}
 .formas i{flex:none;transition:translate var(--t-mover) var(--calma)}.formas i svg{display:block;width:1.25rem;height:1.25rem}
 .antes ol i::after{content:none}.sin-datos .f-foto{display:none}.sin-datos .portada+.franja,.sin-datos .con-datos+.franja{margin-top:var(--franja)}.sin-datos .accesos{grid-template-columns:repeat(3,minmax(0,1fr))}.sin-datos .accesos a[href="#t-compartir"]{display:none}
 
-.perdida .busqueda{width:min(34rem,100%)}.perdida p{max-width:52ch}.perdida{display:grid;justify-items:start;gap:18px;padding-block:calc(var(--bajo-cab) + clamp(24px,6vw,84px)) clamp(60px,12vw,160px)}.perdida p{color:var(--tenue)}
+.perdida .busqueda{width:min(34rem,100%)}.perdida p{max-width:52ch}.perdida{display:grid;justify-items:start;gap:18px;padding-block:calc(var(--bajo-cab) + clamp(24px,6vw,84px)) clamp(60px,12vw,160px)}.perdida p{color:var(--tenue)}.perdida .puertas{display:flex;margin-top:0}
 
 /* Pie, igual en todas las páginas */
 footer{background:var(--tono);border-radius:clamp(28px,3vw,48px) clamp(28px,3vw,48px) 0 0;overflow:hidden}
@@ -535,6 +536,8 @@ dt{color:var(--tenue);font-size:.9375rem;line-height:1.3}dd{overflow-wrap:anywhe
 #d-claves div{position:relative;flex:1 1 9.5rem;display:grid;align-content:center;gap:1px;min-height:4.25rem;padding:10px 12px 10px 60px;border-radius:var(--radio-s);background:var(--papel)}
 #d-claves i{position:absolute;left:10px;top:50%;translate:0 -50%;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radio-xs);background:var(--blanco);color:var(--acento)}
 #d-claves dd{font-size:1.0625rem;font-weight:800;line-height:1.2}
+#d-aviso.sin-fecha{padding-block:12px;background:var(--papel);font-weight:600}
+#d-como{margin-top:12px;color:var(--tenue);font-size:1rem;line-height:1.45}
 #d-falta{margin-top:12px;color:var(--tenue);font-size:.9375rem}
 #d-texto{max-width:65ch;margin-top:18px;white-space:pre-line;overflow-wrap:anywhere}
 #d-fotos{display:inline-block;margin-top:4px;padding-block:10px;font-weight:700}
@@ -803,8 +806,8 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
 @media(max-width:40em){
   #especies small{display:none}
   /* La carta en vertical: la foto arriba y lo esencial debajo */
-  .carta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(22rem,100svh - 23rem,38rem)}.c-texto{gap:10px;padding:16px 18px 18px}.c-texto h3{font-size:1.875rem}.c-historia{-webkit-line-clamp:2;font-size:1rem}.c-fuente{display:none}.c-foto img{object-position:50% 45%}.c-texto .boton{width:100%}.carta .rasgos>*{padding:4px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
-  #atajos:empty{height:3.375rem}.cara{width:2.75rem;height:2.75rem}.atajo{gap:10px;padding:5px 15px 5px 5px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
+  .carta{grid-template:minmax(0,1fr) auto/minmax(0,1fr);height:clamp(21rem,100svh - 24.75rem,38rem)}.c-texto{gap:10px;padding:16px 18px 18px}.c-texto h3{font-size:1.875rem}.c-historia{-webkit-line-clamp:2;font-size:1rem}.c-fuente{display:none}.c-foto img{object-position:50% 45%}.c-texto .boton{width:100%}.carta .rasgos>*{padding:4px 11px;font-size:.9375rem}.carta>.guardar{right:12px;top:12px}
+  #atajos:empty{height:2.75rem}.atajo{min-height:2.75rem;padding:4px 16px}.atajo .cara{display:none}.atajo>:last-child{display:flex;align-items:baseline;gap:7px}#quitar-todos{padding-block:0}.atajo b{font-size:1.0625rem}
   #lista,#grupo,#sugeridos .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#sugeridos .tarjetas>:last-child:nth-child(odd){display:none}
   .tarjeta,.tarjeta .marco{border-radius:var(--radio-m)}.pie{padding-top:9px}.pie b{font-size:1.125rem}.datos{font-size:.9375rem}.origen{font-size:.875rem}
   .animal>.guardar{right:8px;top:8px}.edad{left:8px;bottom:8px;padding:4px 10px;font-size:.875rem}.antiguo{left:6px;top:8px;max-width:calc(100% - 12px - 3rem);padding:4px 9px}
@@ -927,7 +930,10 @@ html:active-view-transition-type(pagina)::view-transition-new(root){animation:ll
   #especies label>span{padding-inline:5px;font-size:.875rem}#abrir-filtros{padding-inline:11px}
 }
 /* Celular con la letra al doble: los filtros bajan a otra línea y el menú mide su letra por el ancho */
-@media(max-width:18em){.barra{position:static;flex-wrap:wrap}#especies{flex-basis:100%}#menu a{font-size:3.1vw}}
+@media(max-width:18em){.barra{position:static;flex-wrap:wrap}#especies{flex-basis:100%}#menu a{font-size:3.1vw}
+  /* En Ayudar, el monto baja a otra línea y no se monta sobre el texto */
+  .formas a{flex-wrap:wrap;gap:4px 14px}.formas a>span{flex:1 1 100%}.formas strong{flex:1;text-align:left}#difundir .boton i{display:none}
+  .antiguo{padding:3px 5px;font-size:3.8vw}}
 /* Con el dedo, 44 px de alto para todo lo que se toca */
 @media(pointer:coarse){.segmento label>span,#especies label>span,#vistas label>span,.indice li a,.mas{min-height:2.75rem}.autor{min-height:2.75rem;align-content:center}.enlace{padding-block:10px}.marca{padding-block:1px}}
 /* Alto contraste del sistema: sin color, lo elegido se marca con el color de selección */

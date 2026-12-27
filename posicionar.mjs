@@ -17,7 +17,7 @@ import { mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync, exists
 import { basename, join } from 'node:path';
 import { runInNewContext } from 'node:vm';
 import { Animales } from './sitio/js/modelo.js';
-import { mayus, rasgosDe } from './sitio/js/vista/piezas.js';
+import { edadDe, letreroDe, mayus, rasgosDe, textosDeGrupo } from './sitio/js/vista/piezas.js';
 
 const DIRECCION = 'https://adopcion.toca.pe/';
 const APARTE = 'avisos';
@@ -28,11 +28,11 @@ const seguro = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 // Las mismas partes que tarjeta() en sitio/js/vista/piezas.js, que la reemplaza al cargar la página.
 function tarjeta(a, i) {
   const foto = a.afiche ? '<span class="sinfoto">Ver afiche</span>' : `<img src="${seguro(a.foto)}" alt=""${i > 3 ? ' loading="lazy"' : ''}>`;
-  const edad = a.edad ? `<span class="edad">${seguro(mayus(a.edad.texto))}</span>` : '';
+  const edad = edadDe(a) ? `<span class="edad">${seguro(edadDe(a))}</span>` : '', antiguo = a.antiguo ? `<span class="antiguo">${seguro(letreroDe(a))}</span>` : '';
   const ciudad = a.ciudad ? `<span class="ciudad">${seguro(a.ciudad)}</span>` : '';
   return `<li class="animal" data-id="${seguro(a.id)}"><a class="tarjeta" href="animales.html#${seguro(new URLSearchParams({ animal: a.id }))}">`
     + `<span class="pie"><b>${seguro(a.nombre)}</b><span class="datos">${seguro(mayus(rasgosDe(a)) || 'Sexo y tamaño sin indicar')}</span>`
-    + `<span class="origen"><span>${seguro(a.fuente)}</span>${ciudad}</span></span><span class="marco">${foto}${edad}</span></a></li>`;
+    + `<span class="origen"><span>${seguro(a.fuente)}</span>${ciudad}</span></span><span class="marco">${foto}${edad}${antiguo}</span></a></li>`;
 }
 
 const figura = a => `<li><a class="figura" href="${seguro(a.url)}"><img src="${seguro(a.recorte?.foto || a.foto_grande || a.foto)}" alt=""${a.recorte ? '' : ' class="sin-recorte"'}><b>${seguro(a.nombre)}</b></a></li>`;
@@ -104,13 +104,18 @@ for (const pagina of readdirSync(carpeta).filter(f => f.endsWith('.html') && f !
   const ruta = join(carpeta, pagina), html = readFileSync(ruta, 'utf8');
   const [lista, filtro] = html.match(/<ul class="tarjetas" id="grupo" data-filtro="([^"]+)">/) || [];
   if (lista) {
-    const animales = modelo.paraBuscadores(Object.fromEntries(new URLSearchParams(filtro)), POR_PAGINA);
+    const pedido = Object.fromEntries(new URLSearchParams(filtro)), animales = modelo.paraBuscadores(pedido, POR_PAGINA);
     // Una página sin nadie no le sirve a quien llega desde Google: ese día no se anuncia.
     if (!animales.length) {
       writeFileSync(ruta, html.replace('</head>', '<meta name="robots" content="noindex">\n</head>'));
       continue;
     }
-    writeFileSync(ruta, html.replace(lista, () => lista + animales.map(tarjeta).join('')));
+    const hay = modelo.filtrar(pedido);
+    let completa = html.replace(lista, () => lista + animales.map(tarjeta).join(''));
+    for (const [id, texto] of Object.entries(textosDeGrupo(hay.length, hay.filter(a => a.antiguo).length))) {
+      completa = completa.replace(new RegExp(`(id="${id}">)[^<]*`), (_, antes) => antes + seguro(texto));
+    }
+    writeFileSync(ruta, completa);
     conDatosDelDia.add(pagina);
   }
   const fecha = conDatosDelDia.has(pagina) ? `<lastmod>${datos.actualizado}</lastmod>` : '';
