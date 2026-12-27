@@ -1,5 +1,5 @@
 // Vista: lo que cambia cada día en Inicio, Albergues, Cómo adoptar y Ayudar.
-import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, LUGAR } from './piezas.js';
+import { $, mayus, cuantos, nodo, botonNuevo, enlace, icono, flecha, foto, retrato, tarjeta, protagonista, silueta, figura, abrir, copiar, porWhatsApp, cuidarFoto, LUGAR, HUELLA } from './piezas.js';
 
 // Los grupos que se pueden mirar en Inicio: el filtro que usan y su nombre. El primero empieza elegido.
 const GRUPOS = [
@@ -92,7 +92,6 @@ export function mostrarGrupo(datos) {
   $('ver-todos').firstElementChild.textContent = `Ver los ${total}`;
 }
 
-const HUELLA = 'M12 12.500c-2.800 0-5.200 2.600-5.200 4.900 0 1.600 1.200 2.600 2.700 2.600 1 0 1.600-.4 2.500-.4s1.500.4 2.500.4c1.500 0 2.700-1 2.700-2.600 0-2.300-2.400-4.900-5.200-4.900ZM3 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0M7.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M13.300 6.500a1.700 2.200 0 1 0 3.400 0 1.700 2.200 0 1 0-3.400 0M17.600 11.500a1.700 2.100 0 1 0 3.400 0 1.700 2.100 0 1 0-3.400 0';
 const deFuente = fuente => `animales.html?${new URLSearchParams({ fuente })}`;
 
 export function mostrarFuentes(fuentes) {
@@ -258,6 +257,9 @@ export function mostrarFormas(animales) {
 export function mostrarCompania(animal) {
   const caja = $('compania'), puesta = caja.firstElementChild;
   if (puesta?.dataset.animal === animal.id) {
+    const img = puesta.querySelector('img');
+    cuidarFoto(img, animal, ['recorte', 'foto_grande', 'foto']);
+    if (img.complete && !img.naturalWidth) img.src = img.getAttribute('src'); // falló antes de llegar aquí
     puesta.addEventListener('click', () => abrir(animal, puesta));
     return;
   }

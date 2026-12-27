@@ -1,7 +1,7 @@
 // Controlador: une el modelo con la vista. Cada página del sitio tiene su función en "paginas".
 import { Animales, hoy } from './modelo.js';
 import { guardados } from './guardados.js';
-import { alElegir, conGuardados, mostrarGuardados } from './vista/piezas.js';
+import { alElegir, alPerderFoto, conGuardados, mostrarGuardados } from './vista/piezas.js';
 import { mostrarFicha, cerrarFicha, alCerrarFicha, ponerVecinos } from './vista/ficha.js';
 import * as vista from './vista/paginas.js';
 import { animar } from './efectos.js';
@@ -168,6 +168,7 @@ async function iniciar() {
   conGuardados(guardados);
   guardados.alCambiar(() => mostrarGuardados(guardados.cuantos()));
   alElegir(abrir);
+  alPerderFoto(animal => modelo.ponerAlDia(animal));
   alCerrarFicha(cerrar);
   const destacados = modelo.destacados(), acompanante = destacados.compania[CON_COMPANIA.indexOf(pagina)];
   if (acompanante) vista.mostrarCompania(acompanante);

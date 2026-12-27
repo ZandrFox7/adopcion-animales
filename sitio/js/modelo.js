@@ -120,6 +120,19 @@ export class Animales {
     this.lista = [...lista.filter(a => !a.antiguo), ...lista.filter(a => a.antiguo)];
   }
 
+  // Las fotos de un animal según los datos publicados ahora. Sirve a una página que quedó abierta, o que
+  // el navegador armó con datos guardados. Si fallan varias a la vez, los datos se piden una sola vez.
+  async ponerAlDia(animal, url = 'animales.json') {
+    if (!this.nuevos || Date.now() - this.pedidos > 6e4) {
+      this.pedidos = Date.now();
+      this.nuevos = fetch(url, { cache: 'reload' }).then(r => r.ok ? r.json() : null).catch(() => null);
+    }
+    const nuevo = (await this.nuevos)?.animales.find(a => a.id === animal.id);
+    if (!nuevo) return;
+    const { foto, foto_grande, proporcion, recorte } = nuevo;
+    Object.assign(animal, { foto, foto_grande, proporcion, recorte: RECORTES_MALOS.has(animal.id) ? null : recorte });
+  }
+
   fuentes() {
     return [...new Set(this.lista.map(a => a.fuente))].sort((a, b) => a.localeCompare(b, 'es'));
   }

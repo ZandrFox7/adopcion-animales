@@ -624,6 +624,8 @@ html:not(.cargando) .lista #siluetas .figura{animation:asomar 1s .25s var(--suav
   /* Dos líneas bastan para dar una idea sin tapar al animal */
   .asoma>span{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
   .tarjeta:is(:hover,:focus-visible) .asoma{translate:0}
+  /* La edad le deja su lugar al texto */
+  .edad{transition:opacity var(--t-color)}.tarjeta:is(:hover,:focus-visible) .edad{opacity:0}
   .tarjeta:is(:hover,:focus-visible) img{scale:1.05}
   .autor:hover b{color:var(--vivo)}
   .indice li a:hover{color:var(--acento);text-decoration-color:currentColor}
